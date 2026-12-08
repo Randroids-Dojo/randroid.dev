@@ -104,10 +104,11 @@
           </div>
         </div>
         <div class="playable-card-embed">
-          <div class="embed-placeholder" onclick="loadEmbed(this)">
+          <!-- Keepsies keeps its sign-in in a cookie that browsers refuse inside another site's iframe, so it opens in its own tab. -->
+          <a class="embed-placeholder" href="https://keepsies.toyboxes.app/?utm_source=randroid.dev&amp;utm_medium=referral&amp;utm_campaign=dojo-card" target="_blank" rel="noopener">
             <div class="play-btn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
-            <span class="embed-label">Click to launch Keepsies</span>
-          </div>
+            <span class="embed-label">Play Keepsies in a new tab</span>
+          </a>
         </div>
         <div class="playable-card-footer">
           <span class="tech-tag">TypeScript</span>

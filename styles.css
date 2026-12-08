@@ -518,6 +518,11 @@ body::before {
   z-index: 2;
 }
 
+a.embed-placeholder {
+  color: inherit;
+  text-decoration: none;
+}
+
 .embed-placeholder:hover {
   background: linear-gradient(135deg, var(--bg-card), var(--bg-secondary));
 }
