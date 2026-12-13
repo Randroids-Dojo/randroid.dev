@@ -4,7 +4,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
-import { stories, discord, subscribe } from './stories.mjs';
+import { stories, discord, subscribe, spotlight } from './stories.mjs';
 
 const root = new URL('../', import.meta.url);
 const host = 'https://randroid.dev/';
@@ -13,6 +13,12 @@ const pages = ['index.html', ...stories.map(s => `stories/${s.id}.html`)];
 const home = read('index.html');
 const feed = read('feed.xml');
 execFileSync(process.execPath, [fileURLToPath(new URL('./build-stories.mjs', import.meta.url)), '--check'], { stdio: 'inherit' });
+const front = [...home.matchAll(/<h[23]><a href="stories\/([a-z0-9-]+)\.html">/g)].map(m => m[1]);
+assert.equal(front[0], stories[0].id, 'Newest story leads');
+if (spotlight) assert.ok(front.includes(spotlight), 'Spotlight is visible');
+const listed = [...home.matchAll(/class="story-entry" href="stories\/([a-z0-9-]+)\.html"/g)].map(m => m[1]);
+assert.deepEqual([...front, ...listed].sort(), stories.map(s => s.id).sort(), 'Each story appears once');
+assert.deepEqual([...feed.matchAll(/<guid isPermaLink="true">https:\/\/randroid\.dev\/stories\/([a-z0-9-]+)\.html<\/guid>/g)].map(m => m[1]), stories.map(s => s.id), 'RSS order');
 for (const [id, kind] of [['play', 'playable-card'], ['tools', 'story-card'], ['blog', 'blog-card']]) {
   const header = home.split(`id="${id}"`)[1].split('</summary>')[0];
   const total = home.split(`class="entry ${kind}"`).length - 1;
@@ -87,10 +93,13 @@ async function browserChecks(engine, width, height) {
     await page.waitForFunction(() => document.querySelector('video').currentTime > .1);
     await page.keyboard.press('Escape');
     await page.waitForFunction(() => document.querySelector('video').paused);
-    await page.click('.aquarium');
-    await page.waitForFunction(() => document.querySelector('audio').currentTime > .01);
+    const checkVoice = async () => {
+      await page.click('.aquarium');
+      await page.waitForFunction(() => document.querySelector('.fish-audio').currentTime > .01);
+    };
+    if (await page.locator('.aquarium').count()) await checkVoice();
     await page.click('.feature .stamp');
-    await page.waitForURL('**/stories/*.html');
+    await page.waitForURL(origin + '/stories/' + stories[0].id + '.html');
     await page.goBack();
     await page.fill('#search', "Jax's");
     assert.equal(await page.locator('.entry:visible').count(), 1);
@@ -107,6 +116,7 @@ async function browserChecks(engine, width, height) {
     assert.equal(posts, 1);
     for (const file of pages.slice(1)) {
       await open(file);
+      if (await page.locator('.aquarium').count()) await checkVoice();
       if (await page.locator('#pick').count()) {
         await page.locator('.handful button').first().click();
         assert.equal(await page.locator('.chosen').count(), 1);

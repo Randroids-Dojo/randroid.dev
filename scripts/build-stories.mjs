@@ -1,7 +1,7 @@
 // Run with node scripts/build-stories.mjs. No runtime or installation needed on the host.
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { stories, subscribe, discord, keepsies } from './stories.mjs';
+import { stories, subscribe, discord, keepsies, spotlight } from './stories.mjs';
 
 const origin = 'https://randroid.dev/';
 const base = fileURLToPath(new URL('../', import.meta.url));
@@ -50,10 +50,13 @@ function artwork(story, prefix = '', loading = 'lazy') {
 }
 
 function feature(story) {
-  return `      <article class="feature">
-        <a class="feature-print art" href="${link(story)}" tabindex="-1" aria-hidden="true">
+  // An interactive cover must never be nested in a link.
+  const print = story.art === 'fish' ? artwork(story) :
+    `<a class="feature-print art" href="${link(story)}" tabindex="-1" aria-hidden="true">
           ${artwork(story)}
-        </a>
+        </a>`;
+  return `      <article class="feature">
+        ${print}
         <div class="copy">
           <p class="mono kicker">${esc(story.section)}</p>
           <h2><a href="${link(story)}">${esc(story.title)}</a></h2>
@@ -84,9 +87,13 @@ function listing(s) {
           </a></li>`;
 }
 function front() {
-  return `${feature(stories[0])}
+  const [lead, ...others] = stories;
+  const picked = spotlight && spotlight !== lead.id ? get(spotlight) : null;
+  const rest = others.filter(story => story !== picked);
+  const highlights = picked ? [picked, rest.shift()] : rest.splice(0, 2);
+  return `${feature(lead)}
       <div class="highlights">
-${stories.slice(1, 3).map(highlight).join('\n')}
+${highlights.map(highlight).join('\n')}
       </div>
       <div class="more-header">
         <h2>More stories</h2>
@@ -96,7 +103,7 @@ ${stories.slice(1, 3).map(highlight).join('\n')}
         </button>
       </div>
       <ul class="more-stories">
-${stories.slice(3).map(listing).join('\n')}
+${rest.map(listing).join('\n')}
       </ul>`;
 }
 
@@ -266,7 +273,8 @@ ${stories.map(rssItem).join('\n')}
 if (new Set(stories.map(s => s.id)).size !== stories.length) throw new Error('Use a unique URL for every story');
 if (!process.argv.includes('--check')) mkdirSync(base + 'stories', { recursive: true });
 for (const [i, s] of stories.entries()) {
-  if (!/^[a-z0-9-]+$/.test(s.id) || !Number.isFinite(+date(s))) throw new Error('Invalid story ' + s.id);
+  if (!/^[a-z0-9-]+$/.test(s.id) || !Number.isFinite(+date(s)) || date(s).toISOString().slice(0, 10) !== s.date) throw new Error('Invalid story ' + s.id);
+  if (s.next === s.id) throw new Error('Choose another story to read next after ' + s.id);
   if (i && s.date > stories[i - 1].date) throw new Error('Put the newest story first');
   output(link(s), article(s).replace(/[ \t]+$/gm, ''));
 }

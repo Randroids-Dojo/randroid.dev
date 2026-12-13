@@ -3,6 +3,9 @@ export const keepsies = 'https://keepsies.toyboxes.app/?utm_source=randroid.dev&
 export const subscribe = 'https://www.youtube.com/@RandroidsDojo?sub_confirmation=1';
 export const discord = 'https://discord.gg/v48FQc5Ay8';
 
+// One hands-on story stays on the front page as new stories arrive. Set to null for chronological order.
+export const spotlight = 'talking-goldfish';
+
 export const stories = [
   {
     id: 'finding-players',

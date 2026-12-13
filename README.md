@@ -11,7 +11,7 @@ The published pages are plain HTML, CSS and JavaScript. Open [index.html](index.
 3. Run `node scripts/build-stories.mjs`. It updates the marked section in [index.html](index.html), the [full-text RSS feed](feed.xml) and each page in [stories](stories/). Make story edits in the source list so they survive the next build.
 4. Run `node scripts/verify.mjs` to check URLs, referenced assets, feed entries, metadata and archive counts. Commit the source and generated files together.
 
-The newest story leads the homepage, followed by two illustrated features. Remaining pieces appear under **More stories**. A new story gets the Dojo TV cover for sharing until its own image is available.
+The newest story leads the homepage. Set `spotlight` in `scripts/stories.mjs` to the ID of a favorite hands-on piece to keep it alongside another recent story. Set it to `null` for strict chronological order. Remaining pieces appear under **More stories**. A new story gets the Dojo TV cover for sharing until its own image is available.
 
 ## Update the archive
 
@@ -24,6 +24,10 @@ The optional visual tools use Playwright. Install it in a separate tools folder 
 - `node scripts/verify.mjs --browser` runs Chromium and WebKit against local files. The test intercepts the feedback endpoint, blocks external requests and never creates an issue.
 - `node scripts/covers.mjs` captures the social images and the four viewport previews used by the glass-break Easter egg. Run the story build again after creating new covers so the pages pick up the new images. Review each crop before publishing.
 - `node scripts/build-stories.mjs --check` fails if the generated HTML or feed is out of sync.
+
+## Release
+
+Vercel deploys `main` to `https://randroid.dev/`. After deployment, run `node scripts/verify-live.mjs` from the released revision. It compares the public pages, images, styles, scripts and RSS with the local files and checks that the trailer supports seeking. Open the live lead story, try its interaction or link and check the follow options. Keep test visits separate from audience results.
 
 ## Follow and feedback
 
