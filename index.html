@@ -1,1639 +1,894 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Randroid's Dojo - Developer Portfolio</title>
-  <meta name="description" content="Games, tools, and AI-powered dev workflows by Randroid's Dojo. Play games live, explore open-source tools, and see what happens when AI agents build software.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Randroid’s Dojo TV • Randy Lutcavich</title>
+  <meta name="author" content="Randy Lutcavich">
+  <meta name="description" content="I’m Randy. I made a card game from my phone, gave a goldfish my voice and turned my body into a game controller. Watch the experiments and try them yourself.">
+  <meta name="theme-color" content="#ebfa19">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Randroid’s Dojo TV">
+  <meta property="og:description" content="Follow Randy Lutcavich down the rabbit hole. A game made from the couch, a talking goldfish and an experiment with 22 AI agents.">
+  <meta property="og:image" content="https://randroid.dev/assets/station/cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Randy holding up his Raspberry Pi on the yellow Dojo TV cover.">
+  <meta property="og:url" content="https://randroid.dev/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://randroid.dev/">
+  <link rel="alternate" type="application/rss+xml" title="Stories from Randroid’s Dojo" href="feed.xml">
+  <link rel="icon" href="assets/station/signal.svg">
+  <link rel="preload" href="assets/type/Huge.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥋</text></svg>">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfilePage",
+      "url": "https://randroid.dev/",
+      "name": "Randroid’s Dojo TV",
+      "mainEntity": {
+        "@type": "Person",
+        "@id": "https://randroid.dev/#randy",
+        "name": "Randy Lutcavich",
+        "alternateName": "Randroid",
+        "url": "https://randroid.dev/",
+        "image": "https://randroid.dev/assets/station/cover.jpg",
+        "sameAs": ["https://www.youtube.com/@RandroidsDojo"]
+      }
+    }
+  </script>
+  <script src="main.js" defer></script>
+  <script src="easter-egg.js" defer></script>
 </head>
-<body>
-
-  <!-- ======== NAV ======== -->
-  <nav class="nav" id="nav">
-    <a href="#" class="nav-logo">randroid<span>.dev</span></a>
-    <ul class="nav-links">
-      <li><a href="#play" data-section="play">Play</a></li>
-      <li><a href="#tools" data-section="tools">Tools</a></li>
-      <li><a href="#blog" data-section="blog">Blog</a></li>
-      <li><a href="https://github.com/Randroids-Dojo" target="_blank" rel="noopener">GitHub</a></li>
-    </ul>
-    <button class="nav-hamburger" id="menuToggle" aria-label="Menu">
-      <span></span><span></span><span></span>
-    </button>
-  </nav>
-
-  <!-- Mobile Menu -->
-  <div class="mobile-menu" id="mobileMenu">
-    <button class="mobile-close" id="menuClose" aria-label="Close menu">&times;</button>
-    <a href="#play" class="mobile-link">Play</a>
-    <a href="#tools" class="mobile-link">Tools</a>
-    <a href="#blog" class="mobile-link">Blog</a>
+<body id="top">
+  <a class="skip" href="#stories">Skip to stories</a>
+  <header id="hero" data-channel="1">
+    <div class="poster">
+      <nav class="masthead" aria-label="Main">
+        <a class="station hero-badge" href="#top" aria-label="Randroid.dev home">
+          <svg aria-hidden="true" viewBox="0 0 56 36"><circle cx="28" cy="18" r="7"/><path d="M15 7q-9 11 0 22M41 7q9 11 0 22M9 2Q-4 18 9 34M47 2q13 16 0 32" fill="none" stroke="currentColor" stroke-width="4.5"/></svg>
+          Randroid.dev
+        </a>
+        <a href="#stories">Stories</a>
+        <a href="#projects">Projects</a>
+        <a class="subscribe" href="https://www.youtube.com/@RandroidsDojo?sub_confirmation=1" target="_blank" rel="noopener" aria-label="Subscribe on YouTube">
+          <svg aria-hidden="true" viewBox="0 0 28 20"><path fill="currentColor" fill-rule="evenodd" d="M4 1C10 0 18 0 24 1Q27 1.5 27.5 5a40 40 0 0 1 0 10Q27 18.5 24 19Q14 20.5 4 19Q1 18.5.5 15a40 40 0 0 1 0-10Q1 1.5 4 1M11 5.6v8.8l8-4.4z"/></svg>
+          Subscribe
+        </a>
+      </nav>
+      <div class="paste"></div>
+      <div class="portrait">
+        <img id="host" src="assets/station/randy.webp" width="1280" height="720" alt="Randy Lutcavich holding up the Raspberry Pi and AI board he’s turning into a game console." fetchpriority="high">
+      </div>
+      <h1 class="logo"><span>Randroid’s</span> Dojo <i>TV</i></h1>
+      <svg class="scribble" aria-hidden="true" viewBox="0 0 270 155" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 133 66 53C45 95 9 157 81 111L157 58C198 30 153 79 141 95Q129 112 182 76L260 24M195 33l65-9-26 58" stroke-width="6"/>
+        <path d="m2 139 64-85C52 81 14 160 86 109l74-52q36-19-13 32-24 30 54-26l61-42" stroke-width="2.5"/>
+      </svg>
+      <p class="tape" id="tagline">I’m Randy. I build weird stuff on camera.</p>
+    </div>
+    <div class="tuner wrap">
+      <div class="program" aria-live="polite" aria-atomic="true">
+        <span class="mono" id="channel">Ch 01 &nbsp;/&nbsp; Channel trailer &nbsp;/&nbsp; 0:40</span>
+        <h2 id="program-title">I let an AI introduce me.</h2>
+      </div>
+      <div class="controls">
+        <div class="dial" role="group" aria-label="Choose a channel">
+          <button type="button" aria-pressed="true" aria-label="01, channel trailer">01</button>
+          <button type="button" aria-pressed="false" aria-label="02, Keepsies music video">02</button>
+          <button type="button" aria-pressed="false" aria-label="03, Meta’s AI companion">03</button>
+        </div>
+        <a class="stamp hot" id="watch" href="assets/station/trailer.mp4">
+          <svg viewBox="0 0 20 22" aria-hidden="true"><path d="M1 1l18 10L1 21Z"/></svg>
+          <span>Watch trailer</span>
+        </a>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section id="stories" class="wrap stories" aria-label="Stories from the Dojo">
+      <!-- Start stories -->
+      <article class="feature">
+        <a class="feature-print art" href="stories/finding-players.html" tabindex="-1" aria-hidden="true">
+          <img src="assets/station/agents.webp" alt="An illustrated crew of little robots crowding around an axolotl card from Keepsies." loading="lazy">
+        </a>
+        <div class="copy">
+          <p class="mono kicker">Experiment in progress</p>
+          <h2><a href="stories/finding-players.html">Can 22 AI agents find players for my game?</a></h2>
+          <p>You’ve got a one-in-three shot at taking my axolotl. I gave a team of AI agents the much harder job of getting you to care.</p>
+          <div class="story-links">
+            <a class="stamp" href="stories/finding-players.html">Read &amp; play <span aria-hidden="true">→</span></a>
+            <a class="text-link" href="https://keepsies.toyboxes.app/?utm_source=randroid.dev&amp;utm_medium=referral&amp;utm_campaign=dojo-card" target="_blank" rel="noopener">Play Keepsies <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </article>
+      <div class="highlights">
+        <article class="highlight">
+          <button class="aquarium" type="button">
+            <span class="bubbles" aria-hidden="true"></span>
+            <img src="assets/station/goldfish.webp" alt="The orange goldfish from Animal Sounds." loading="lazy">
+            <span class="sr-only">Play the next goldfish voice clip. </span>
+            <span class="fish-voice" aria-live="polite"><svg viewBox="0 0 30 24" aria-hidden="true"><path d="M2 7h6l8-6v22l-8-6H2z"/><path d="M20 7q4 5 0 10m4-14q8 9 0 18" stroke="currentColor" fill="none" stroke-width="2.4"/></svg><span>Tap to hear me</span></span>
+          </button>
+          <audio class="fish-audio" preload="none"></audio>
+          <p class="mono">Try it here</p>
+          <h3><a href="stories/talking-goldfish.html">I gave a goldfish my voice. <span aria-hidden="true">→</span></a></h3>
+          <p>I wanted a toddler to be able to tap an animal on a tablet and hear the sound it makes. This works pretty well until you get to the goldfish.</p>
+        </article>
+        <article class="highlight">
+          <a class="art" href="stories/not-a-squirrel.html" aria-hidden="true" tabindex="-1"><img src="assets/station/too-many-legs.webp" alt="A clay-style orange squirrel with too many legs, surrounded by a tiny, adoring crowd." loading="lazy"></a>
+          <p class="mono">Making a music video</p>
+          <h3><a href="stories/not-a-squirrel.html">That’s not a squirrel. <span aria-hidden="true">→</span></a></h3>
+          <p>I made a game on my phone with a bunch of AI agents. The squirrel came out with way too many legs. So naturally I made a three-minute music video about it.</p>
+        </article>
+      </div>
+      <div class="more-header">
+        <h2>More stories</h2>
+        <button type="button" id="shuffle" hidden>
+          <svg viewBox="0 0 24 22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M1 5h2q4 0 9 7t8 6h2m-5-4 5 4-5 4M1 18h2q3 0 6-4m4-6q3-4 6-4h3m-5-4 5 4-5 4"/></svg>
+          Surprise me
+        </button>
+      </div>
+      <ul class="more-stories">
+          <li><a class="story-entry" href="stories/muse.html">
+            <div class="thumb muse-art" aria-hidden="true"><img src="assets/station/muse.webp" alt="Randy’s face on the screen of the little AI device he is holding up to the camera." loading="lazy"></div>
+            <div><span class="mono">Gadget test</span><h3>I asked an AI where it lived. It told me where I live.</h3></div>
+            <span aria-hidden="true">→</span>
+          </a></li>
+          <li><a class="story-entry" href="stories/tv-remote.html">
+            <div class="thumb remote-art" aria-hidden="true"><img src="assets/station/remote.webp" alt="The pause menu in the TV build of Joker’s Run. A yellow rectangle shows which option the remote will select." loading="lazy"></div>
+            <div><span class="mono">Living room test</span><h3>Can I play my own game with a TV remote?</h3></div>
+            <span aria-hidden="true">→</span>
+          </a></li>
+          <li><a class="story-entry" href="stories/what-changed.html">
+            <div class="thumb revision-art" aria-hidden="true"><div class="drawing revision" role="img" aria-label="A note written at revision 33 collides with a new decision at revision 38."><b>33</b><i>38</i></div></div>
+            <div><span class="mono">Inside a prototype</span><h3>My AI agents keep missing meetings.</h3></div>
+            <span aria-hidden="true">→</span>
+          </a></li>
+          <li><a class="story-entry" href="stories/splitshot.html">
+            <div class="thumb splitshot-art" aria-hidden="true"><img src="assets/station/splitshot.webp" alt="SplitShot puts an article beside a marked-up copy so the original text stays visible." loading="lazy"></div>
+            <div><span class="mono">A tiny app</span><h3>I drew an arrow over the thing I was pointing at.</h3></div>
+            <span aria-hidden="true">→</span>
+          </a></li>
+          <li><a class="story-entry" href="stories/ten-recipes.html">
+            <div class="thumb recipes-art" aria-hidden="true"><div class="drawing recipes" role="img" aria-label="The 76,964 catalog records in Crafting Atlas beside the ten recipes in One More Craft."><b>76,964</b><i>10</i></div></div>
+            <div><span class="mono">Game design</span><h3>76,964 recipes. One game with ten.</h3></div>
+            <span aria-hidden="true">→</span>
+          </a></li>
+          <li><a class="story-entry" href="stories/theseus.html">
+            <div class="thumb theseus-art" aria-hidden="true"><img src="assets/station/theseus.webp" alt="The original-looking Theseus VS. The Minotaur menu, where the player walks through a door to start a game." loading="lazy"></div>
+            <div><span class="mono">Out of the vault</span><h3>We brought back the first game we ever published.</h3></div>
+            <span aria-hidden="true">→</span>
+          </a></li>
+          <li><a class="story-entry" href="stories/race-the-setting-sun.html">
+            <div class="thumb sunset-art" aria-hidden="true"><img src="assets/station/sunset.webp" alt="Randy in the grandstand overlooking the track at the United States Grand Prix." loading="lazy"></div>
+            <div><span class="mono">Off the clock</span><h3>An old friend, a race weekend and 58 photos.</h3></div>
+            <span aria-hidden="true">→</span>
+          </a></li>
+          <li><a class="story-entry" href="stories/moving-the-world.html">
+            <div class="thumb highway-art" aria-hidden="true"><img src="assets/station/highway.webp" alt="Six views of a blue coupe on a test road in my driving game prototype." loading="lazy"></div>
+            <div><span class="mono">Inside a prototype</span><h3>Every kilometer, I move the entire world.</h3></div>
+            <span aria-hidden="true">→</span>
+          </a></li>
+          <li><a class="story-entry" href="stories/model-kit.html">
+            <div class="thumb model-art" aria-hidden="true"><img src="assets/station/model.webp" alt="The white Atelier GT coupe in the Model Crafter workbench with Randy in the corner of the screen." loading="lazy"></div>
+            <div><span class="mono">Prototype on camera</span><h3>I tried to open a door. The car came apart.</h3></div>
+            <span aria-hidden="true">→</span>
+          </a></li>
+          <li><a class="story-entry" href="stories/body-controller.html">
+            <div class="thumb randy-art" aria-hidden="true"><img src="assets/station/randy.webp" alt="Randy holds up the board for his Raspberry Pi console beside a line drawing of the body the camera tracks." loading="lazy"></div>
+            <div><span class="mono">Hardware</span><h3>That board in my hand? I’m making a game console.</h3></div>
+            <span aria-hidden="true">→</span>
+          </a></li>
+      </ul>
+      <!-- End stories -->
+    </section>
+    <section class="invitation" id="follow">
+      <div class="wrap">
+        <div class="invite-text">
+          <p class="hand">Your turn.</p>
+          <h2>What should I<br>try next?</h2>
+          <p>I’m Randy Lutcavich. I build games, test gadgets and occasionally make a music video about a squirrel. Bring me a strange idea on Discord. You might see me build it on YouTube.</p>
+          <div class="follow-links">
+            <a class="stamp" href="https://www.youtube.com/@RandroidsDojo?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="https://discord.gg/v48FQc5Ay8" target="_blank" rel="noopener">Pitch me an idea on Discord <span aria-hidden="true">↗</span></a>
+          </div>
+          <p class="feed-line">Prefer to read? <a href="feed.xml" class="feed-link">Get the stories by RSS</a></p>
+        </div>
+        <figure class="snapshot">
+          <img src="assets/station/race.webp" loading="lazy" width="1024" height="766" alt="Randy grinning from the grandstand at the Austin Grand Prix.">
+          <figcaption>Still a work in progress.</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="wrap library" id="projects" aria-labelledby="archive-title">
+      <div class="library-heading">
+        <div>
+          <p class="mono">Games, tools &amp; the back catalog</p>
+          <h2 id="archive-title">The archive</h2>
+        </div>
+        <label class="search">
+          <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m17 17 9 9"/></svg>
+          <input type="search" placeholder="Find a project or post" aria-label="Search all projects and earlier posts" id="search" autocomplete="off">
+        </label>
+      </div>
+      <p id="matches" role="status"></p>
+      <details id="play" class="shelf">
+        <summary>Play now <span class="count">40</span></summary>
+        <div class="playable-grid">
+          <article class="entry playable-card" data-url="https://jaxs-jailbreak.vercel.app/">
+            <div>
+              <h3>Jax’s Jailbreak</h3>
+              <p>A two-thumb escape through twelve rooms across six wings.</p>
+            </div>
+            <span class="medium">TypeScript · Arcade</span>
+            <div class="destinations"><a class="launch" data-embed href="https://jaxs-jailbreak.vercel.app/" target="_blank" rel="noopener" aria-label="Play Jax’s Jailbreak">Play</a></div>
+          </article>
+          <article class="entry playable-card" data-url="https://one-more-craft.vercel.app/">
+            <div>
+              <h3>One More Craft</h3>
+              <p>Ten recipes, twelve deliveries and five minutes to fill three orders.</p>
+            </div>
+            <span class="medium">TypeScript · Crafting</span>
+            <div class="destinations"><a class="launch" data-embed href="https://one-more-craft.vercel.app/" target="_blank" rel="noopener" aria-label="Play One More Craft">Play</a></div>
+          </article>
+          <article class="entry playable-card" data-url="https://spacechakra.github.io/Theseus/">
+            <div>
+              <h3>Theseus VS. The Minotaur</h3>
+              <p>The first game Santiago Salvador and I published together. A labyrinth of timed puzzles, back in the browser.</p>
+            </div>
+            <span class="medium">JavaScript · Puzzle</span>
+            <div class="destinations"><a class="launch" data-embed href="https://spacechakra.github.io/Theseus/" target="_blank" rel="noopener" aria-label="Play Theseus VS. The Minotaur">Play</a></div>
+          </article>
+          <article class="entry playable-card" data-url="https://vibecoded.games/">
+            <div>
+              <h3>VibeCoded.Games</h3>
+              <p>Walk through an arcade museum where you can play the games inside the cabinets.</p>
+            </div>
+            <span class="medium">3D · Arcade</span>
+            <div class="destinations"><a class="launch" href="https://vibecoded.games/" target="_blank" rel="noopener" aria-label="Play VibeCoded.Games">Play ↗</a></div>
+          </article>
+          <article class="entry playable-card" data-url="https://keepsies.toyboxes.app/?utm_source=randroid.dev&amp;utm_medium=referral&amp;utm_campaign=dojo-card">
+            <div>
+              <h3>Keepsies</h3>
+              <p>A card game played for keeps: open packs, put three cards on the line, and the loser gives one up</p>
+            </div>
+            <span class="medium">TypeScript · Card Game · Multiplayer</span>
+            <div class="destinations"><a class="launch" href="https://keepsies.toyboxes.app/?utm_source=randroid.dev&amp;utm_medium=referral&amp;utm_campaign=dojo-card" target="_blank" rel="noopener" aria-label="Play Keepsies">Play ↗</a></div>
+          </article>
+          <article class="entry playable-card" data-url="https://three-acres.vercel.app">
+            <div>
+              <h3>Three Acres</h3>
+              <p>Three farming games: a creature ranch, a homestead and a seed deckbuilder</p>
+            </div>
+            <span class="medium">TypeScript · Farming · Deckbuilder</span>
+            <div class="destinations"><a href="https://github.com/Randroids-Dojo/ThreeAcres" target="_blank" rel="noopener" aria-label="Source code for Three Acres">Code ↗</a><a class="launch" data-embed href="https://three-acres.vercel.app" target="_blank" rel="noopener" aria-label="Play Three Acres">Play</a></div>
+          </article>
+          <article class="entry playable-card" data-url="https://six-guitar.vercel.app">
+            <div>
+              <h3>Six</h3>
+              <p>Six hands-on guitar lessons for your first strings, shapes, and progression</p>
+            </div>
+            <span class="medium">HTML · Guitar · Audio</span>
+            <div class="destinations"><a href="https://github.com/Randroids-Dojo/Six" target="_blank" rel="noopener" aria-label="Source code for Six">Code ↗</a><a class="launch" data-embed href="https://six-guitar.vercel.app" target="_blank" rel="noopener" aria-label="Play Six">Play</a></div>
+          </article>
+          <article class="entry playable-card" data-url="https://botbox-game.vercel.app">
+            <div>
+              <h3>BotBox</h3>
+              <p>Build a heavyweight robot, then fight your way through a televised combat bracket</p>
+            </div>
+            <span class="medium">TypeScript · Robot Combat · Physics</span>
+            <div class="destinations"><a href="https://github.com/Randroids-Dojo/BotBox" target="_blank" rel="noopener" aria-label="Source code for BotBox">Code ↗</a><a class="launch" data-embed href="https://botbox-game.vercel.app" target="_blank" rel="noopener" aria-label="Play BotBox">Play</a></div>
+          </article>
+          <article class="entry playable-card" data-url="https://toyboxes.games">
+            <div>
+              <h3>Toyboxes</h3>
+              <p>Explore a playful 3D town, make a room your own, and sketch the next game</p>
+            </div>
+            <span class="medium">TypeScript · 3D Town · Playground</span>
+            <div class="destinations"><a href="https://github.com/Randroids-Dojo/Toyboxes" target="_blank" rel="noopener" aria-label="Source code for Toyboxes">Code ↗</a><a class="launch" href="https://toyboxes.games" target="_blank" rel="noopener" aria-label="Play Toyboxes">Play ↗</a></div>
+          </article>
+          <article class="entry playable-card" data-url="https://perspective-sol.vercel.app">
+            <div>
+              <h3>Perspective Sol</h3>
+              <p>Fold and unfold a floating world as you carry a little sun through six observatories</p>
+            </div>
+            <span class="medium">TypeScript · Platformer · 2D / 3D</span>
+            <div class="destinations"><a href="https://github.com/Randroids-Dojo/PerspectiveSol" target="_blank" rel="noopener" aria-label="Source code for Perspective Sol">Code ↗</a><a class="launch" data-embed href="https://perspective-sol.vercel.app" target="_blank" rel="noopener" aria-label="Play Perspective Sol">Play</a></div>
+          </article>
+          <article class="entry playable-card" data-url="https://perspective-opus.vercel.app">
+            <div>
+              <h3>Perspective Opus</h3>
+              <p>Turn between a hand-inked page and a lit 3D stage to restore a scattered symphony</p>
+            </div>
+            <span class="medium">TypeScript · Puzzle Platformer · 2D / 3D</span>
+            <div class="destinations"><a href="https://github.com/Randroids-Dojo/PerspectiveOpus" target="_blank" rel="noopener" aria-label="Source code for Perspective Opus">Code ↗</a><a class="launch" data-embed href="https://perspective-opus.vercel.app" target="_blank" rel="noopener" aria-label="Play Perspective Opus">Play</a></div>
+          </article>
+          <article class="entry playable-card" data-url="https://pole-line.vercel.app">
+            <div>
+              <h3>PoleLine</h3>
+              <p>Draw a racing line around real F1 circuits, then chase pole position</p>
+            </div>
+            <span class="medium">TypeScript · Racing · Leaderboard</span>
+            <div class="destinations"><a href="https://github.com/Randroids-Dojo/PoleLine" target="_blank" rel="noopener" aria-label="Source code for PoleLine">Code ↗</a><a class="launch" data-embed href="https://pole-line.vercel.app" target="_blank" rel="noopener" aria-label="Play PoleLine">Play</a></div>
+          </article>
+          <article class="entry playable-card" data-url="https://jokers-run-arcade.vercel.app">
+            <div>
+              <h3>Joker's Run</h3>
+              <p>Launch from the carrier and stop enemy scouts in arcade flight combat</p>
+            </div>
+            <span class="medium">TypeScript · Flight Combat · Three.js</span>
+            <div class="destinations"><a href="https://github.com/Randroids-Dojo/JokersRunArcade" target="_blank" rel="noopener" aria-label="Source code for Joker's Run">Code ↗</a><a class="launch" data-embed href="https://jokers-run-arcade.vercel.app" target="_blank" rel="noopener" aria-label="Play Joker's Run">Play</a></div>
+          </article>
+          <article class="entry playable-card" data-url="https://money-inc-dev.vercel.app">
+            <div>
+              <h3>Money Inc.</h3>
+              <p>Steer a simulated banking economy through booms, crises, and bank runs</p>
+            </div>
+            <span class="medium">TypeScript · Management Sim · Economy</span>
+            <div class="destinations"><a href="https://github.com/Randroids-Dojo/Money-Inc" target="_blank" rel="noopener" aria-label="Source code for Money Inc.">Code ↗</a><a class="launch" data-embed href="https://money-inc-dev.vercel.app" target="_blank" rel="noopener" aria-label="Play Money Inc.">Play</a></div>
+          </article>
+          <article class="entry playable-card" data-url="https://animal-sounds-beta.vercel.app">
+            <div>
+              <h3>Animal Sounds</h3>
+              <p>A talking goldfish, a musical barn and a whole bunch of animals, puzzles and games for little hands.</p>
+            </div>
+            <span class="medium">JavaScript · Audio · Family</span>
+            <div class="destinations"><a href="https://github.com/Randroids-Dojo/Animal-Sounds" target="_blank" rel="noopener" aria-label="Source code for Animal Sounds">Code ↗</a><a class="launch" data-embed href="https://animal-sounds-beta.vercel.app" target="_blank" rel="noopener" aria-label="Play Animal Sounds">Play</a></div>
+          </article>
+          <article class="entry playable-card" data-url="https://let-go-kappa.vercel.app">
+            <div>
+              <h3>LetGo</h3>
+              <p>A new Flatline fork: endless single-room shooter pressure with hand-drawn swarms</p>
+            </div>
+            <span class="medium">TypeScript · Fork · Doom-like</span>
+            <div class="destinations"><a href="https://github.com/Randroids-Dojo/LetGo" target="_blank" rel="noopener" aria-label="Source code for LetGo">Code ↗</a><a class="launch" data-embed href="https://let-go-kappa.vercel.app" target="_blank" rel="noopener" aria-label="Play LetGo">Play</a></div>
+          </article>
+          <article class="entry playable-card" data-url="https://vibebots.randroid.dev">
+            <div>
+              <h3>VibeBots</h3>
+              <p>Build, battle, and mine with customizable robots in the arena</p>
+            </div>
+            <span class="medium">TypeScript · Robots · Battler</span>
+            <div class="destinations"><a href="https://github.com/Randroids-Dojo/VibeBots" target="_blank" rel="noopener" aria-label="Source code for VibeBots">Code ↗</a><a class="launch" data-embed href="https://vibebots.randroid.dev" target="_blank" rel="noopener" aria-label="Play VibeBots">Play</a></div>
+          </article>
+          <article class="entry playable-card" data-url="https://vibe-pinball.vercel.app">
+            <div>
+              <h3>VibePinball</h3>
+              <p>A web-native pinball game, vibe-coded live on stream with Claude Fable 5</p>
+            </div>
+            <span class="medium">TypeScript · Pinball · Arcade</span>
+            <div class="destinations"><a href="https://github.com/Randroids-Dojo/VibePinball" target="_blank" rel="noopener" aria-label="Source code for VibePinball">Code ↗</a><a class="launch" data-embed href="https://vibe-pinball.vercel.app" target="_blank" rel="noopener" aria-label="Play VibePinball">Play</a></div>
+          </article>
+          <article class="entry playable-card" data-url="https://vibe-racer-three.vercel.app">
+            <div>
+              <h3>VibeRacer</h3>
+              <p>Build your own tracks and challenge friends to beat your lap time</p>
+            </div>
+            <span class="medium">TypeScript · Racing · Track Builder</span>
+            <div class="destinations"><a href="https://github.com/Randroids-Dojo/VibeRacer" target="_blank" rel="noopener" aria-label="Source code for VibeRacer">Code ↗</a><a class="launch" data-embed href="https://vibe-racer-three.vercel.app" target="_blank" rel="noopener" aria-label="Play VibeRacer">Play</a></div>
+          </article>
+          <article class="entry playable-card" data-url="https://vibe-pins.vercel.app">
+            <div>
+              <h3>VibePins</h3>
+              <p>A duckpin bowling game with satisfying throws and arcade lane feel</p>
+            </div>
+            <span class="medium">TypeScript · Bowling · Arcade</span>
+            <div class="destinations"><a href="https://github.com/Randroids-Dojo/VibePins" target="_blank" rel="noopener" aria-label="Source code for VibePins">Code ↗</a><a class="launch" data-embed href="https://vibe-pins.vercel.app" target="_blank" rel="noopener" aria-label="Play VibePins">Play</a></div>
+          </article>
+          <article class="entry playable-card" data-url="https://fracking-asteroids.vercel.app">
+            <div>
+              <h3>Fracking Asteroids</h3>
+              <p>Blast asteroids and mine resources in this retro space shooter</p>
+            </div>
+            <span class="medium">TypeScript · Arcade · Space</span>
+            <div class="destinations"><a href="https://github.com/Randroids-Dojo/FrackingAsteroids" target="_blank" rel="noopener" aria-label="Source code for Fracking Asteroids">Code ↗</a><a class="launch" data-embed href="https://fracking-asteroids.vercel.app" target="_blank" rel="noopener" aria-label="Play Fracking Asteroids">Play</a></div>
+          </article>
+          <article class="entry playable-card" data-url="https://hoops-kappa.vercel.app">
+            <div>
+              <h3>Hoops</h3>
+              <p>Set a high score in this arcade-style basketball shooter</p>
+            </div>
+            <span class="medium">JavaScript · HTML5 Canvas · Arcade</span>
+            <div class="destinations"><a href="https://github.com/Randroids-Dojo/Hoops" target="_blank" rel="noopener" aria-label="Source code for Hoops">Code ↗</a><a class="launch" data-embed href="https://hoops-kappa.vercel.app" target="_blank" rel="noopener" aria-label="Play Hoops">Play</a></div>
+          </article>
+          <article class="entry playable-card" data-url="https://mi-casa-es-su-casa.vercel.app">
+            <div>
+              <h3>Mi Casa Es Su Casa</h3>
+              <p>Persistent dollhouse life sim - visit anyone's home by name</p>
+              <form class="visit"><input type="text" name="home" maxlength="20" pattern="[A-Za-z0-9_\-]{1,20}" title="Use 1 to 20 letters, numbers, underscores or hyphens." aria-label="Visit a home by name" placeholder="Home name" autocomplete="off" required><button type="submit">Visit</button></form>
+            </div>
+            <span class="medium">Three.js · Life Sim · Persistent</span>
+            <div class="destinations"><a href="https://github.com/Randroids-Dojo/mi-casa-es-su-casa" target="_blank" rel="noopener" aria-label="Source code for Mi Casa Es Su Casa">Code ↗</a><a class="launch" data-embed href="https://mi-casa-es-su-casa.vercel.app" target="_blank" rel="noopener" aria-label="Play Mi Casa Es Su Casa">Play</a></div>
+          </article>
+          <article class="entry playable-card" data-url="https://block-punch-kick.vercel.app">
+            <div>
+              <h3>Block Punch Kick</h3>
+              <p>Minimalist 3D skeleton fighter - surgical precision, crunchy hits</p>
+            </div>
+            <span class="medium">JavaScript · Fighter · 3D</span>
+            <div class="destinations"><a href="https://github.com/Randroids-Dojo/BlockPunchKick" target="_blank" rel="noopener" aria-label="Source code for Block Punch Kick">Code ↗</a><a class="launch" data-embed href="https://block-punch-kick.vercel.app" target="_blank" rel="noopener" aria-label="Play Block Punch Kick">Play</a></div>
+          </article>
+          <article class="entry playable-card" data-url="https://epoch-theta.vercel.app">
+            <div>
+              <h3>Epoch</h3>
+              <p>A Real-Time Strategy Game of Cycles, Not Clicks</p>
+            </div>
+            <span class="medium">TypeScript · RTS · Strategy</span>
+            <div class="destinations"><a href="https://github.com/Randroids-Dojo/epoch" target="_blank" rel="noopener" aria-label="Source code for Epoch">Code ↗</a><a class="launch" data-embed href="https://epoch-theta.vercel.app" target="_blank" rel="noopener" aria-label="Play Epoch">Play</a></div>
+          </article>
+          <article class="entry playable-card" data-url="https://game-tape.vercel.app">
+            <div>
+              <h3>GameTape</h3>
+              <p>Study agent workflows like a coach studies game tape</p>
+            </div>
+            <span class="medium">HTML · Agent Analytics · Workflow Replay</span>
+            <div class="destinations"><a href="https://github.com/Randroids-Dojo/GameTape" target="_blank" rel="noopener" aria-label="Source code for GameTape">Code ↗</a><a class="launch" data-embed href="https://game-tape.vercel.app" target="_blank" rel="noopener" aria-label="Play GameTape">Play</a></div>
+          </article>
+          <article class="entry playable-card" data-url="https://go-pit.vercel.app">
+            <div>
+              <h3>GoPit</h3>
+              <p>Mobile arcade - fire projectiles at waves of descending slimes</p>
+            </div>
+            <span class="medium">Godot 4.5 · GDScript · Wave Survival</span>
+            <div class="destinations"><a href="https://github.com/Randroids-Dojo/GoPit" target="_blank" rel="noopener" aria-label="Source code for GoPit">Code ↗</a><a class="launch" data-embed href="https://go-pit.vercel.app" target="_blank" rel="noopener" aria-label="Play GoPit">Play</a></div>
+          </article>
+          <article class="entry playable-card" data-url="https://block-you.vercel.app">
+            <div>
+              <h3>Block-You</h3>
+              <p>A block-based puzzle game in the browser</p>
+            </div>
+            <span class="medium">JavaScript · Browser Game</span>
+            <div class="destinations"><a href="https://github.com/Randroids-Dojo/Block-You" target="_blank" rel="noopener" aria-label="Source code for Block-You">Code ↗</a><a class="launch" data-embed href="https://block-you.vercel.app" target="_blank" rel="noopener" aria-label="Play Block-You">Play</a></div>
+          </article>
+          <article class="entry playable-card" data-url="https://determined-khaki.vercel.app">
+            <div>
+              <h3>Determined</h3>
+              <p>An LLM-enabled web game - AI meets interactive fiction</p>
+            </div>
+            <span class="medium">JavaScript · LLM-Powered · Interactive Fiction</span>
+            <div class="destinations"><a href="https://github.com/Randroids-Dojo/Determined" target="_blank" rel="noopener" aria-label="Source code for Determined">Code ↗</a><a class="launch" data-embed href="https://determined-khaki.vercel.app" target="_blank" rel="noopener" aria-label="Play Determined">Play</a></div>
+          </article>
+          <article class="entry playable-card" data-url="https://software-dev-sim.vercel.app">
+            <div>
+              <h3>SoftwareDevSim</h3>
+              <p>A collaboratively agentic coded game about software development</p>
+            </div>
+            <span class="medium">TypeScript · Simulation · Strategy</span>
+            <div class="destinations"><a href="https://github.com/Randroids-Dojo/SoftwareDevSim" target="_blank" rel="noopener" aria-label="Source code for SoftwareDevSim">Code ↗</a><a class="launch" data-embed href="https://software-dev-sim.vercel.app" target="_blank" rel="noopener" aria-label="Play SoftwareDevSim">Play</a></div>
+          </article>
+          <article class="entry playable-card" data-url="https://baby-piano-eight.vercel.app">
+            <div>
+              <h3>Baby Piano</h3>
+              <p>A tiny piano to teach little ones their first lullabies</p>
+            </div>
+            <span class="medium">TypeScript · Music · Educational</span>
+            <div class="destinations"><a href="https://github.com/Randroids-Dojo/BabyPiano" target="_blank" rel="noopener" aria-label="Source code for Baby Piano">Code ↗</a><a class="launch" data-embed href="https://baby-piano-eight.vercel.app" target="_blank" rel="noopener" aria-label="Play Baby Piano">Play</a></div>
+          </article>
+          <article class="entry playable-card" data-url="https://clankers-mocha.vercel.app">
+            <div>
+              <h3>Clankers</h3>
+              <p>Humans vs machines on a scorched Earth in an open-source card battler</p>
+            </div>
+            <span class="medium">JavaScript · Card Battler · Strategy</span>
+            <div class="destinations"><a href="https://github.com/Randroids-Dojo/Clankers" target="_blank" rel="noopener" aria-label="Source code for Clankers">Code ↗</a><a class="launch" data-embed href="https://clankers-mocha.vercel.app" target="_blank" rel="noopener" aria-label="Play Clankers">Play</a></div>
+          </article>
+          <article class="entry playable-card" data-url="https://vibe-city-weld.vercel.app">
+            <div>
+              <h3>VibeCity</h3>
+              <p>A fully vibed city builder you can actually drive around in</p>
+            </div>
+            <span class="medium">TypeScript · City Builder · 3D Driving</span>
+            <div class="destinations"><a href="https://github.com/Randroids-Dojo/VibeCity" target="_blank" rel="noopener" aria-label="Source code for VibeCity">Code ↗</a><a class="launch" data-embed href="https://vibe-city-weld.vercel.app" target="_blank" rel="noopener" aria-label="Play VibeCity">Play</a></div>
+          </article>
+          <article class="entry playable-card" data-url="https://pseudo-paradox.vercel.app">
+            <div>
+              <h3>Pseudo Paradox</h3>
+              <p>Escape a locked room by coordinating with your own past selves</p>
+            </div>
+            <span class="medium">TypeScript · Time Travel · Puzzle</span>
+            <div class="destinations"><a href="https://github.com/Randroids-Dojo/PseudoParadox" target="_blank" rel="noopener" aria-label="Source code for Pseudo Paradox">Code ↗</a><a class="launch" data-embed href="https://pseudo-paradox.vercel.app" target="_blank" rel="noopener" aria-label="Play Pseudo Paradox">Play</a></div>
+          </article>
+          <article class="entry playable-card" data-url="https://flatline-gamma.vercel.app">
+            <div>
+              <h3>Flatline</h3>
+              <p>An endless single-room Doom-like shooter where hand-drawn flat enemies swarm you from every angle</p>
+            </div>
+            <span class="medium">TypeScript · Doom-like · Endless Shooter</span>
+            <div class="destinations"><a href="https://github.com/Randroids-Dojo/Flatline" target="_blank" rel="noopener" aria-label="Source code for Flatline">Code ↗</a><a class="launch" data-embed href="https://flatline-gamma.vercel.app" target="_blank" rel="noopener" aria-label="Play Flatline">Play</a></div>
+          </article>
+          <article class="entry playable-card" data-url="https://vibe-gear2.vercel.app">
+            <div>
+              <h3>VibeGear2</h3>
+              <p>Open-sourced and vibed spiritual successor to Top Gear 2</p>
+            </div>
+            <span class="medium">TypeScript · Racing · Retro Revival</span>
+            <div class="destinations"><a href="https://github.com/Randroids-Dojo/VibeGear2" target="_blank" rel="noopener" aria-label="Source code for VibeGear2">Code ↗</a><a class="launch" data-embed href="https://vibe-gear2.vercel.app" target="_blank" rel="noopener" aria-label="Play VibeGear2">Play</a></div>
+          </article>
+          <article class="entry playable-card" data-url="https://text-racer.vercel.app">
+            <div>
+              <h3>Text Racer</h3>
+              <p>Race against the clock in this fast-paced typing speed game</p>
+            </div>
+            <span class="medium">TypeScript · Typing · Racing</span>
+            <div class="destinations"><a href="https://github.com/Randroids-Dojo/text-racer" target="_blank" rel="noopener" aria-label="Source code for Text Racer">Code ↗</a><a class="launch" data-embed href="https://text-racer.vercel.app" target="_blank" rel="noopener" aria-label="Play Text Racer">Play</a></div>
+          </article>
+          <article class="entry playable-card" data-url="https://drop-dead-keep.vercel.app">
+            <div>
+              <h3>Drop Dead Keep</h3>
+              <p>Fling boulders from your castle walls to shatter bridges and stop the undead</p>
+            </div>
+            <span class="medium">JavaScript · Tower Defense · Medieval</span>
+            <div class="destinations"><a href="https://github.com/Randroids-Dojo/drop-dead-keep" target="_blank" rel="noopener" aria-label="Source code for Drop Dead Keep">Code ↗</a><a class="launch" data-embed href="https://drop-dead-keep.vercel.app" target="_blank" rel="noopener" aria-label="Play Drop Dead Keep">Play</a></div>
+          </article>
+          <article class="entry playable-card" data-url="https://streamer-billboard.vercel.app">
+            <div>
+              <h3>Streamer Billboard</h3>
+              <p>Let Chat control animations on the big screen behind you</p>
+            </div>
+            <span class="medium">TypeScript · Streaming · Chat-Controlled</span>
+            <div class="destinations"><a href="https://github.com/Randroids-Dojo/StreamerBillboard" target="_blank" rel="noopener" aria-label="Source code for Streamer Billboard">Code ↗</a><a class="launch" data-embed href="https://streamer-billboard.vercel.app" target="_blank" rel="noopener" aria-label="Play Streamer Billboard">Play</a></div>
+          </article>
+          <article class="entry playable-card" data-url="https://go-dig.vercel.app">
+            <div>
+              <h3>GoDig</h3>
+              <p>A digging game built with Godot 4.x in portrait mode</p>
+            </div>
+            <span class="medium">Godot 4.x · GDScript · PlayGodot Tested</span>
+            <div class="destinations"><a href="https://github.com/Randroids-Dojo/GoDig" target="_blank" rel="noopener" aria-label="Source code for GoDig">Code ↗</a><a class="launch" data-embed href="https://go-dig.vercel.app" target="_blank" rel="noopener" aria-label="Play GoDig">Play</a></div>
+          </article>
+        </div>
+      </details>
+      <details id="tools" class="shelf">
+        <summary>Tools &amp; experiments <span class="count">30</span></summary>
+        <div class="tools-grid">
+          <article class="entry story-card">
+            <div>
+              <h3>Cannonball</h3>
+              <p>A coast-to-coast driving prototype where the road moves under you every kilometer.</p>
+            </div>
+            <span class="medium">Godot · C#</span>
+            <div class="destinations"><a class="launch" href="stories/moving-the-world.html" aria-label="Read the story about Cannonball">Read the story</a></div>
+          </article>
+          <article class="entry story-card">
+            <div>
+              <h3>Growth</h3>
+              <p>I gave 22 AI agents different jobs to see whether they could find players for Keepsies.</p>
+            </div>
+            <span class="medium">Experiment</span>
+            <div class="destinations"><a class="launch" href="stories/finding-players.html" aria-label="Read the story Growth">Read the story</a></div>
+          </article>
+          <article class="entry story-card">
+            <div>
+              <h3>Confunction</h3>
+              <p>How does an AI agent find out that a decision changed while it was busy? A two-office test case.</p>
+            </div>
+            <span class="medium">Prototype</span>
+            <div class="destinations"><a class="launch" href="stories/what-changed.html" aria-label="Read the story Confunction">Read the story</a></div>
+          </article>
+          <article class="entry story-card">
+            <div>
+              <h3>SplitShot</h3>
+              <p>Mark up a screenshot and keep the clean original right beside the notes in one PNG.</p>
+            </div>
+            <span class="medium">Android</span>
+            <div class="destinations"><a class="launch" href="https://play.google.com/store/apps/details?id=com.randroids.splitshot" target="_blank" rel="noopener" aria-label="Google Play SplitShot">Google Play ↗</a></div>
+          </article>
+          <article class="entry story-card">
+            <div>
+              <h3>Crafting Atlas</h3>
+              <p>A research archive of crafting recipes and progression systems from video games.</p>
+            </div>
+            <span class="medium">Research</span>
+            <div class="destinations"><a class="launch" href="https://crafting-atlas.vercel.app/" target="_blank" rel="noopener" aria-label="Browse Crafting Atlas">Browse ↗</a></div>
+          </article>
+          <article class="entry story-card">
+            <div>
+              <h3>Model Crafter</h3>
+              <p>A digital model kit with tiny parts you can clip, smooth and fit together.</p>
+            </div>
+            <span class="medium">Prototype</span>
+            <div class="destinations"><a class="launch" href="https://youtu.be/iCxKjYuY-Kg" target="_blank" rel="noopener" aria-label="Watch the build Model Crafter">Watch the build ↗</a></div>
+          </article>
+          <article class="entry story-card">
+            <div>
+              <h3>Sloppy Games</h3>
+              <p>The studio behind my game prototypes.</p>
+            </div>
+            <span class="medium">Game studio</span>
+            <div class="destinations"><a class="launch" href="https://sloppygames.ai/" target="_blank" rel="noopener" aria-label="Visit Sloppy Games">Visit ↗</a></div>
+          </article>
+          <article class="entry story-card">
+            <div>
+              <h3>VCG Console</h3>
+              <p>I’m building a motion-controlled home console around a Raspberry Pi and a camera.</p>
+            </div>
+            <span class="medium">Rust</span>
+            <div class="destinations"><a class="launch" href="https://github.com/Randroids-Dojo/VCG-Console" target="_blank" rel="noopener" aria-label="GitHub VCG Console">GitHub ↗</a></div>
+          </article>
+          <article class="entry story-card">
+            <div>
+              <h3>Toyboxes App</h3>
+              <p>The home for Toyboxes mobile games: a focused storefront for Joker's Run and Perspective Opus on Android, with game details, support, and privacy information kept alongside the releases.</p>
+            </div>
+            <span class="medium">JavaScript</span>
+            <div class="destinations"><a class="launch" href="https://toyboxes.app" target="_blank" rel="noopener" aria-label="Visit Toyboxes App">Visit ↗</a></div>
+          </article>
+          <article class="entry story-card">
+            <div>
+              <h3>LocalLLM Dashboard</h3>
+              <p>A public benchmark-results dashboard for the LocalLLM macOS app. It ingests raw benchmark evidence, re-derives the scoring server-side, and turns scattered local runs into a shared leaderboard for comparing how coding models perform across real machines.</p>
+            </div>
+            <span class="medium">TypeScript</span>
+            <div class="destinations"><a class="launch" href="https://github.com/Randroids-Dojo/LocalLLM-Dashboard" target="_blank" rel="noopener" aria-label="GitHub LocalLLM Dashboard">GitHub ↗</a></div>
+          </article>
+          <article class="entry story-card">
+            <div>
+              <h3>LocalLLM</h3>
+              <p>A native macOS menu bar app for running local coding models without leaving the desktop. LocalLLM wraps Ollama workflows, local benchmarks, and opt-in shared results into a small agentic cockpit for testing how far private on-device coding assistants can go before you need the cloud.</p>
+            </div>
+            <span class="medium">Swift</span>
+            <div class="destinations"><a class="launch" href="https://github.com/Randroids-Dojo/LocalLLM" target="_blank" rel="noopener" aria-label="GitHub LocalLLM">GitHub ↗</a></div>
+          </article>
+          <article class="entry story-card">
+            <div>
+              <h3>VibeReview</h3>
+              <p>A macOS playtest capture tool for vibe-coded games. VibeReview bundles screenshots, reviewer notes, and live game state into structured Spiral-HTML artifacts so agents can turn human playtest sessions into follow-ups, open questions, and concrete next steps instead of leaving feedback stranded in chat.</p>
+            </div>
+            <span class="medium">Swift</span>
+            <div class="destinations"><a class="launch" href="https://github.com/Randroids-Dojo/VibeReview" target="_blank" rel="noopener" aria-label="GitHub VibeReview">GitHub ↗</a></div>
+          </article>
+          <article class="entry story-card">
+            <div>
+              <h3>VibeTCG</h3>
+              <p>A spec-only ghost library for card battlers. VibeTCG turns a detailed GDD into a playable browser game through any coding agent, then anchors the implementation with 38 test cases and a golden trace so independent builds stay rule-identical. Clankers is the first proof that the spec can become a real game without becoming a one-off.</p>
+            </div>
+            <span class="medium">Spec + Tests</span>
+            <div class="destinations"><a class="launch" href="https://github.com/Randroids-Dojo/VibeTCG" target="_blank" rel="noopener" aria-label="GitHub VibeTCG">GitHub ↗</a></div>
+          </article>
+          <article class="entry story-card">
+            <div>
+              <h3>dots-html</h3>
+              <p>A Zig fork of the dots task tracker that swaps Markdown ledgers for HTML-backed task files. It keeps the tiny command-line workflow that makes dots useful for long agent runs, while testing whether richer document structure can make status, dependencies, and completion reasons easier to audit across sessions.</p>
+            </div>
+            <span class="medium">Zig</span>
+            <div class="destinations"><a class="launch" href="https://github.com/Randroids-Dojo/dots-html" target="_blank" rel="noopener" aria-label="GitHub dots-html">GitHub ↗</a></div>
+          </article>
+          <article class="entry story-card">
+            <div>
+              <h3>VibeKit</h3>
+              <p>The reusable starter kit behind faster vibe-coded games and apps. VibeKit collects the components, conventions, and bootstrap pieces that kept recurring across projects, turning ad hoc setup work into a shared TypeScript foundation for the next experiment.</p>
+            </div>
+            <span class="medium">TypeScript</span>
+            <div class="destinations"><a class="launch" href="https://github.com/Randroids-Dojo/VibeKit" target="_blank" rel="noopener" aria-label="GitHub VibeKit">GitHub ↗</a></div>
+          </article>
+          <article class="entry story-card">
+            <div>
+              <h3>CutScript</h3>
+              <p>An open-source AI-powered video editor where text becomes the editing surface. CutScript explores the workflow of editing video by editing words: trim, rearrange, and shape the final cut through a script-first interface instead of dragging clips around a timeline.</p>
+            </div>
+            <span class="medium">TypeScript</span>
+            <div class="destinations"><a class="launch" href="https://github.com/Randroids-Dojo/CutScript" target="_blank" rel="noopener" aria-label="GitHub CutScript">GitHub ↗</a></div>
+          </article>
+          <article class="entry story-card">
+            <div>
+              <h3>MagicDesktop</h3>
+              <p>A Swift macOS experiment in making the desktop feel scriptable and agent-friendly. MagicDesktop sits in the same family as CopyPath and the Mac automation work: small native utilities that reduce friction in the daily loop between developer, operating system, and AI assistant.</p>
+            </div>
+            <span class="medium">Swift</span>
+            <div class="destinations"><a class="launch" href="https://github.com/Randroids-Dojo/MagicDesktop" target="_blank" rel="noopener" aria-label="GitHub MagicDesktop">GitHub ↗</a></div>
+          </article>
+          <article class="entry story-card">
+            <div>
+              <h3>Spiral</h3>
+              <p>The methodology that lets autonomous PR loops run for weeks without losing context. Spiral writes ten canonical ledger files into a fresh repo - GDD tree, coverage rows, progress log, open questions, fun-factor gate - so the agent's job collapses to read ledgers, pick the next slice, ship, update ledgers. The substrate half of the autonomous-loop trio (with randroid-loop and task-tracking-dots), shaped by three case studies: VibeRacer shipped, VibeGear2 still shipping, Flatline self-terminated un-fun. Spiral is the audit that catches the failure mode before it lands.</p>
+            </div>
+            <span class="medium">Shell + Markdown</span>
+            <div class="destinations"><a class="launch" href="https://github.com/Randroids-Dojo/skills/tree/main/plugins/spiral" target="_blank" rel="noopener" aria-label="GitHub Spiral">GitHub ↗</a></div>
+          </article>
+          <article class="entry story-card">
+            <div>
+              <h3>SlipBox</h3>
+              <p>A Zettelkasten-style semantic thinking engine for building a private second brain. SlipBox captures atomic notes, generates embeddings, auto-links related ideas, clusters them into themes, and surfaces conceptual tensions. The core model is simple: the engine is public, the knowledge stays private in your own GitHub repo.</p>
+            </div>
+            <span class="medium">TypeScript</span>
+            <div class="destinations"><a class="launch" href="https://github.com/Randroids-Dojo/SlipBox" target="_blank" rel="noopener" aria-label="GitHub SlipBox">GitHub ↗</a></div>
+          </article>
+          <article class="entry story-card">
+            <div>
+              <h3>UnrealFrog</h3>
+              <p>A 3D Frogger arcade game built in Unreal Engine 5.4 by an 8-agent mob. Not playable in the browser - it's native Unreal - but it served a dual purpose: the proving ground for building out the PlayUnreal tooling, and a stress test for Claude Code's Agent Teams. Eight AI agents coordinating C++ and Blueprint work in a single UE5 project pushed both the engine automation and the multi-agent workflow to their limits.</p>
+            </div>
+            <span class="medium">C++</span>
+            <div class="destinations"><a class="launch" href="https://github.com/Randroids-Dojo/UnrealFrog" target="_blank" rel="noopener" aria-label="GitHub UnrealFrog">GitHub ↗</a></div>
+          </article>
+          <article class="entry story-card">
+            <div>
+              <h3>PlayUnreal</h3>
+              <p>If PlayGodot proved the model, PlayUnreal is the next frontier. The same external automation philosophy - control Unreal Engine games from Python, run tests outside the engine, capture and compare screenshots - adapted to the beast that is UE5. Born from the UnrealFrog project's need for reliable CI/CD testing of a 3D game built by AI agents.</p>
+            </div>
+            <span class="medium">Python</span>
+            <div class="destinations"><a class="launch" href="https://github.com/Randroids-Dojo/PlayUnreal" target="_blank" rel="noopener" aria-label="GitHub PlayUnreal">GitHub ↗</a></div>
+          </article>
+          <article class="entry story-card">
+            <div>
+              <h3>CopyPath</h3>
+              <p>The tool that shouldn't need to exist but does. macOS Finder has never had a native &quot;copy path&quot; option in the right-click menu. CopyPath adds it - full path and quoted path for terminal-safe pasting, plus copy from empty folder space. A tiny Swift extension for macOS Ventura+ that scratches the itch every developer has felt but Apple never fixed.</p>
+            </div>
+            <span class="medium">Swift</span>
+            <div class="destinations"><a class="launch" href="https://github.com/Randroids-Dojo/CopyPath" target="_blank" rel="noopener" aria-label="GitHub CopyPath">GitHub ↗</a></div>
+          </article>
+          <article class="entry story-card">
+            <div>
+              <h3>Skills</h3>
+              <p>When AI coding agents kept making the same mistakes - wrong build commands, broken test patterns, missing engine conventions - skills became the fix. This collection gives Claude Code, Codex CLI, and OpenCode deep knowledge of Godot, Unreal Engine, autonomous dev loops, and task tracking. One npx skills add command turns a general-purpose LLM into a specialized game dev partner that knows how to export, test, and deploy your project.</p>
+            </div>
+            <span class="medium">Python</span>
+            <div class="destinations"><a class="launch" href="https://github.com/Randroids-Dojo/skills" target="_blank" rel="noopener" aria-label="GitHub Skills">GitHub ↗</a></div>
+          </article>
+          <article class="entry story-card">
+            <div>
+              <h3>VibeGo</h3>
+              <p>The couch coding dream: kick back, grab your phone, and orchestrate AI agents running on your Mac. VibeGo connects your Android phone to Claude Code and Codex CLI over local WiFi via SSH and tmux. Push notifications ping you when the AI needs input or finishes a task. Multiple parallel sessions, jj VCS integration, and an optional auto-responder that handles safe operations while you stay in the loop on the important calls.</p>
+            </div>
+            <span class="medium">TypeScript</span>
+            <div class="destinations"><a class="launch" href="https://github.com/Randroids-Dojo/VibeGo" target="_blank" rel="noopener" aria-label="GitHub VibeGo">GitHub ↗</a></div>
+          </article>
+          <article class="entry story-card">
+            <div>
+              <h3>TeddyBot</h3>
+              <p>A proof-of-concept that bridges the Microsoft AI stack with the Model Context Protocol. TeddyBot combines Semantic Kernel and Microsoft.Extensions.AI with MCP tool integration - 14 filesystem tools let the agent read, write, search, and navigate files through natural conversation. Built on .NET 10, it's a blueprint for adding MCP-powered file operations to any .NET AI application.</p>
+            </div>
+            <span class="medium">C#</span>
+            <div class="destinations"><a class="launch" href="https://github.com/Randroids-Dojo/TeddyBot" target="_blank" rel="noopener" aria-label="GitHub TeddyBot">GitHub ↗</a></div>
+          </article>
+          <article class="entry story-card">
+            <div>
+              <h3>PlayGodot</h3>
+              <p>Every game engine had automated testing - except Godot. Traditional frameworks ran inside the engine, crashing tests along with your game. PlayGodot flipped the model: Playwright, but for games. It controls Godot externally over a custom binary protocol, capturing screenshots, simulating input, and querying scene trees - all from Python. With 210+ tests and a PyPI package, it's the foundation that GoDig and GoPit are tested on, and the reason those games ship with confidence.</p>
+            </div>
+            <span class="medium">Python</span>
+            <div class="destinations"><a class="launch" href="https://github.com/Randroids-Dojo/PlayGodot" target="_blank" rel="noopener" aria-label="GitHub PlayGodot">GitHub ↗</a></div>
+          </article>
+          <article class="entry story-card">
+            <div>
+              <h3>Logo Remix</h3>
+              <p>Generative art meets brand identity. Take a vector image and endlessly reconfigure it - shifting colors, morphing shapes, remixing composition. A creative coding experiment that turns static SVGs into a living canvas of procedural variations. Part tool, part art piece, entirely mesmerizing.</p>
+            </div>
+            <span class="medium">HTML</span>
+            <div class="destinations"><a class="launch" href="https://github.com/Randroids-Dojo/Logo-Remix" target="_blank" rel="noopener" aria-label="GitHub Logo Remix">GitHub ↗</a></div>
+          </article>
+          <article class="entry story-card">
+            <div>
+              <h3>GPT-5 Fullstack Bootstrap</h3>
+              <p>An experiment in letting AI build the whole stack. This project was built entirely by ChatGPT and Cursor CLI - React TypeScript frontend, FastAPI backend, PostgreSQL database, all wired together in Docker. A snapshot of what pure AI-driven development looks like: no human code, only prompts. The result is a clean, deployable fullstack template that actually works.</p>
+            </div>
+            <span class="medium">Python + TypeScript</span>
+            <div class="destinations"><a class="launch" href="https://github.com/Randroids-Dojo/gpt5-fullstack-bootstrap" target="_blank" rel="noopener" aria-label="GitHub GPT-5 Fullstack Bootstrap">GitHub ↗</a></div>
+          </article>
+          <article class="entry story-card">
+            <div>
+              <h3>Dev Mac Setup</h3>
+              <p>The &quot;new Mac day&quot; companion. A complete macOS development environment setup with Hammerspoon workspace management, automation scripts, and developer tooling. One-command bootstrapping that takes a fresh Mac from unboxed to fully configured dev machine - terminal, editors, compilers, containers, and custom window management all dialed in.</p>
+            </div>
+            <span class="medium">Shell</span>
+            <div class="destinations"><a class="launch" href="https://github.com/Randroids-Dojo/dev-mac-setup" target="_blank" rel="noopener" aria-label="GitHub Dev Mac Setup">GitHub ↗</a></div>
+          </article>
+          <article class="entry story-card">
+            <div>
+              <h3>MCP Desktop DVR</h3>
+              <p>What if your AI agent could watch what's happening on screen? MCP Desktop DVR is a Model Context Protocol server that gives AI agents the ability to capture, replay, and analyze desktop video on macOS. Record a session, ask Claude what happened, let the agent see errors you can't describe. Built for the edge cases where text logs aren't enough and you need the AI to actually witness the problem.</p>
+            </div>
+            <span class="medium">TypeScript</span>
+            <div class="destinations"><a class="launch" href="https://github.com/Randroids-Dojo/mcp-desktop-dvr" target="_blank" rel="noopener" aria-label="GitHub MCP Desktop DVR">GitHub ↗</a></div>
+          </article>
+        </div>
+      </details>
+      <details id="blog" class="shelf">
+        <summary>Earlier writing <span class="count">6</span></summary>
+        <div class="blog-grid">
+          <article class="entry blog-card" data-post="post-6">
+            <time class="mono" datetime="2026-07-30">2026-07-30</time>
+            <h3><a href="#blog/post-6">I Was Researching OpenPuck for Xbox. It Simplified Halo on PC First.</a></h3>
+          </article>
+          <article class="entry blog-card" data-post="post-1">
+            <time class="mono" datetime="2025-05-24">2025-05-24</time>
+            <h3><a href="#blog/post-1">Vibe Coding + Software Engineering: A Partnership, Not a Competition</a></h3>
+          </article>
+          <article class="entry blog-card" data-post="post-2">
+            <time class="mono" datetime="2025-05-09">2025-05-09</time>
+            <h3><a href="#blog/post-2">The Fog of Now: Living Through the AI Revolution</a></h3>
+          </article>
+          <article class="entry blog-card" data-post="post-3">
+            <time class="mono" datetime="2024-03-13">2024-03-13</time>
+            <h3><a href="#blog/post-3">Exploring Curiosities with ChatGPT: The Judgment-Free Path to Understanding</a></h3>
+          </article>
+          <article class="entry blog-card" data-post="post-4">
+            <time class="mono" datetime="2023-10-29">2023-10-29</time>
+            <h3><a href="#blog/post-4">Thom Clanzy's Software Engineering Conductor</a></h3>
+          </article>
+          <article class="entry blog-card" data-post="post-5">
+            <time class="mono" datetime="2023-09-10">2023-09-10</time>
+            <h3><a href="#blog/post-5">Be Humble!</a></h3>
+          </article>
+        </div>
+      </details>
+    </section>
+  </main>
+  <footer class="wrap site-footer">
+    <a class="station" href="#top">↑ Randroid.dev</a>
+    <a href="https://www.youtube.com/@RandroidsDojo" target="_blank" rel="noopener">YouTube</a>
+    <a href="https://discord.gg/v48FQc5Ay8" target="_blank" rel="noopener">Discord</a>
     <a href="https://github.com/Randroids-Dojo" target="_blank" rel="noopener">GitHub</a>
-  </div>
+    <a href="feed.xml" class="feed-link">RSS</a>
+    <a id="feedback" href="https://github.com/Randroids-Dojo/randroid.dev/issues/new" target="_blank" rel="noopener">Send feedback</a>
+  </footer>
 
-  <!-- ======== HERO ======== -->
-  <section class="hero" id="hero">
-    <div class="hero-grid-bg"></div>
-    <div class="hero-orb hero-orb-1"></div>
-    <div class="hero-orb hero-orb-2"></div>
-    <div class="hero-orb hero-orb-3"></div>
-
-    <div class="hero-content">
-      <div class="hero-badge">
-        <span class="pulse-dot"></span>
-        building with AI agents
-      </div>
-      <h1>
-        Games, Tools &amp;<br>
-        <span class="gradient-text">Agent Workflows</span>
-      </h1>
-      <p class="hero-subtitle">
-        Open-source projects from Randroid's Dojo - where AI agents mob-program games, automate game engines, and push the boundaries of what dev tools can do.
-      </p>
-      <div class="hero-stats">
-        <div class="hero-stat">
-          <div class="hero-stat-number" data-count="58">0</div>
-          <div class="hero-stat-label">Projects</div>
-        </div>
-        <div class="hero-stat">
-          <div class="hero-stat-number" data-count="36">0</div>
-          <div class="hero-stat-label">Playable</div>
-        </div>
-        <div class="hero-stat">
-          <div class="hero-stat-number" data-count="10">0</div>
-          <div class="hero-stat-label">Languages</div>
-        </div>
-      </div>
+  <dialog id="theater" class="screen" aria-labelledby="theater-title">
+    <div class="dialog-bar">
+      <h2 class="mono" id="theater-title">Dojo TV / Trailer / 0:40</h2>
+      <button type="button" data-close aria-label="Close trailer">×</button>
     </div>
-
-    <div class="hero-scroll-cue">
-      <span>Scroll to explore</span>
-      <div class="scroll-arrow"></div>
+    <video playsinline controls preload="none" src="assets/station/trailer.mp4" aria-label="Randroid’s Dojo channel trailer with open captions"></video>
+    <div class="after-show">
+      <details>
+        <summary>Read the transcript</summary>
+        <p><b>Meta’s AI</b> “Hey everyone. Welcome back to Randroid’s Dojo for another unboxing of tech.”</p>
+        <p><b>Randy</b> “Stop, stop, stop, stop. That was the driest intro ever. Really hype it up, man. Go!”</p>
+        <p><b>The Keepsies song</b> “I made a game on my phone with a bunch of robots I have never met. It’s called Keepsies, and it’s out in the world, and I’m not quite done with it yet.”</p>
+        <p>A model car comes together and a camera tracks me as I move.</p>
+        <p>“You can call it slop, that’s fine by me. I made a weird little thing people get to see. And tomorrow I’ll wake up with an idea or three and make my robots fix the squirrel for me.”</p>
+        <p>A team of little robots inspects a many-legged squirrel. “What should I make next?”</p>
+        <p><b>Goldfish</b> “Blub, blub, blub!”</p>
+      </details>
+      <a class="text-link" href="https://discord.gg/v48FQc5Ay8" target="_blank" rel="noopener">Pitch me an idea ↗</a>
+      <a class="text-link" href="https://www.youtube.com/@RandroidsDojo?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube ↗</a>
     </div>
-  </section>
-
-  <!-- ======== PLAYABLE PROJECTS ======== -->
-  <div class="section-divider"><hr></div>
-
-  <section class="section" id="play">
-    <div class="section-header fade-in">
-      <span class="section-label">// Interactive</span>
-      <h2 class="section-title">Play Live</h2>
-      <p class="section-desc">These projects run right here in your browser. Click play to launch them - no installs, no downloads.</p>
+  </dialog>
+  <dialog id="player" class="screen" aria-labelledby="game-name">
+    <div class="dialog-bar">
+      <h2 class="mono" id="game-name">Play</h2>
+      <a id="pop-out" href="#play" target="_blank" rel="noopener">Open in new tab ↗</a>
+      <button type="button" data-close aria-label="Close game">×</button>
     </div>
-
-    <div class="playable-grid">
-
-      <!-- Keepsies -->
-      <div class="playable-card" data-url="https://keepsies.toyboxes.app/?utm_source=randroid.dev&amp;utm_medium=referral&amp;utm_campaign=dojo-card">
-        <div class="playable-card-header">
-          <div class="playable-card-info">
-            <div class="playable-card-icon" style="background: rgba(253, 121, 168, 0.15);">&#x1F0CF;</div>
-            <div>
-              <div class="playable-card-title">Keepsies</div>
-              <div class="playable-card-tagline">A card game played for keeps: open packs, put three cards on the line, and the loser gives one up</div>
-            </div>
-          </div>
-          <div class="playable-card-actions">
-            <a href="https://keepsies.toyboxes.app/?utm_source=randroid.dev&amp;utm_medium=referral&amp;utm_campaign=dojo-card" target="_blank" rel="noopener" class="btn-icon" title="Open in new tab">&#x2197;</a>
-          </div>
-        </div>
-        <div class="playable-card-embed">
-          <!-- Keepsies keeps its sign-in in a cookie that browsers refuse inside another site's iframe, so it opens in its own tab. -->
-          <a class="embed-placeholder" href="https://keepsies.toyboxes.app/?utm_source=randroid.dev&amp;utm_medium=referral&amp;utm_campaign=dojo-card" target="_blank" rel="noopener">
-            <div class="play-btn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
-            <span class="embed-label">Play Keepsies in a new tab</span>
-          </a>
-        </div>
-        <div class="playable-card-footer">
-          <span class="tech-tag">TypeScript</span>
-          <span class="tech-tag teal">Card Game</span>
-          <span class="tech-tag pink">Multiplayer</span>
-        </div>
-      </div>
-
-      <!-- Three Acres -->
-      <div class="playable-card" data-url="https://three-acres.vercel.app">
-        <div class="playable-card-header">
-          <div class="playable-card-info">
-            <div class="playable-card-icon" style="background: rgba(46, 204, 113, 0.15);">&#x1F33E;</div>
-            <div>
-              <div class="playable-card-title">Three Acres</div>
-              <div class="playable-card-tagline">Three farming games: a creature ranch, a homestead and a seed deckbuilder</div>
-            </div>
-          </div>
-          <div class="playable-card-actions">
-            <a href="https://three-acres.vercel.app" target="_blank" rel="noopener" class="btn-icon" title="Open in new tab">&#x2197;</a>
-            <a href="https://github.com/Randroids-Dojo/ThreeAcres" target="_blank" rel="noopener" class="btn-icon" title="Source code">&lt;/&gt;</a>
-          </div>
-        </div>
-        <div class="playable-card-embed">
-          <div class="embed-placeholder" onclick="loadEmbed(this)">
-            <div class="play-btn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
-            <span class="embed-label">Click to launch Three Acres</span>
-          </div>
-        </div>
-        <div class="playable-card-footer">
-          <span class="tech-tag">TypeScript</span>
-          <span class="tech-tag teal">Farming</span>
-          <span class="tech-tag gold">Deckbuilder</span>
-        </div>
-      </div>
-
-      <!-- Six -->
-      <div class="playable-card" data-url="https://six-guitar.vercel.app">
-        <div class="playable-card-header">
-          <div class="playable-card-info">
-            <div class="playable-card-icon" style="background: rgba(253, 203, 110, 0.15);">&#x1F3B8;</div>
-            <div>
-              <div class="playable-card-title">Six</div>
-              <div class="playable-card-tagline">Six hands-on guitar lessons for your first strings, shapes, and progression</div>
-            </div>
-          </div>
-          <div class="playable-card-actions">
-            <a href="https://six-guitar.vercel.app" target="_blank" rel="noopener" class="btn-icon" title="Open in new tab">&#x2197;</a>
-            <a href="https://github.com/Randroids-Dojo/Six" target="_blank" rel="noopener" class="btn-icon" title="Source code">&lt;/&gt;</a>
-          </div>
-        </div>
-        <div class="playable-card-embed">
-          <div class="embed-placeholder" onclick="loadEmbed(this)">
-            <div class="play-btn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
-            <span class="embed-label">Click to launch Six</span>
-          </div>
-        </div>
-        <div class="playable-card-footer">
-          <span class="tech-tag">HTML</span>
-          <span class="tech-tag teal">Guitar</span>
-          <span class="tech-tag gold">Audio</span>
-        </div>
-      </div>
-
-      <!-- BotBox -->
-      <div class="playable-card" data-url="https://botbox-game.vercel.app">
-        <div class="playable-card-header">
-          <div class="playable-card-info">
-            <div class="playable-card-icon" style="background: rgba(231, 76, 60, 0.15);">&#x1F916;</div>
-            <div>
-              <div class="playable-card-title">BotBox</div>
-              <div class="playable-card-tagline">Build a heavyweight robot, then fight your way through a televised combat bracket</div>
-            </div>
-          </div>
-          <div class="playable-card-actions">
-            <a href="https://botbox-game.vercel.app" target="_blank" rel="noopener" class="btn-icon" title="Open in new tab">&#x2197;</a>
-            <a href="https://github.com/Randroids-Dojo/BotBox" target="_blank" rel="noopener" class="btn-icon" title="Source code">&lt;/&gt;</a>
-          </div>
-        </div>
-        <div class="playable-card-embed">
-          <div class="embed-placeholder" onclick="loadEmbed(this)">
-            <div class="play-btn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
-            <span class="embed-label">Click to launch BotBox</span>
-          </div>
-        </div>
-        <div class="playable-card-footer">
-          <span class="tech-tag">TypeScript</span>
-          <span class="tech-tag teal">Robot Combat</span>
-          <span class="tech-tag pink">Physics</span>
-        </div>
-      </div>
-
-      <!-- Toyboxes -->
-      <div class="playable-card" data-url="https://toyboxes.games">
-        <div class="playable-card-header">
-          <div class="playable-card-info">
-            <div class="playable-card-icon" style="background: rgba(253, 203, 110, 0.15);">&#x1F3E1;</div>
-            <div>
-              <div class="playable-card-title">Toyboxes</div>
-              <div class="playable-card-tagline">Explore a playful 3D town, make a room your own, and sketch the next game</div>
-            </div>
-          </div>
-          <div class="playable-card-actions">
-            <a href="https://toyboxes.games" target="_blank" rel="noopener" class="btn-icon" title="Open in new tab">&#x2197;</a>
-            <a href="https://github.com/Randroids-Dojo/Toyboxes" target="_blank" rel="noopener" class="btn-icon" title="Source code">&lt;/&gt;</a>
-          </div>
-        </div>
-        <div class="playable-card-embed">
-          <div class="embed-placeholder" onclick="loadEmbed(this)">
-            <div class="play-btn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
-            <span class="embed-label">Click to launch Toyboxes</span>
-          </div>
-        </div>
-        <div class="playable-card-footer">
-          <span class="tech-tag">TypeScript</span>
-          <span class="tech-tag teal">3D Town</span>
-          <span class="tech-tag gold">Playground</span>
-        </div>
-      </div>
-
-      <!-- Perspective Sol -->
-      <div class="playable-card" data-url="https://perspective-sol.vercel.app">
-        <div class="playable-card-header">
-          <div class="playable-card-info">
-            <div class="playable-card-icon" style="background: rgba(253, 203, 110, 0.15);">&#x2600;&#xFE0F;</div>
-            <div>
-              <div class="playable-card-title">Perspective Sol</div>
-              <div class="playable-card-tagline">Fold and unfold a floating world as you carry a little sun through six observatories</div>
-            </div>
-          </div>
-          <div class="playable-card-actions">
-            <a href="https://perspective-sol.vercel.app" target="_blank" rel="noopener" class="btn-icon" title="Open in new tab">&#x2197;</a>
-            <a href="https://github.com/Randroids-Dojo/PerspectiveSol" target="_blank" rel="noopener" class="btn-icon" title="Source code">&lt;/&gt;</a>
-          </div>
-        </div>
-        <div class="playable-card-embed">
-          <div class="embed-placeholder" onclick="loadEmbed(this)">
-            <div class="play-btn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
-            <span class="embed-label">Click to launch Perspective Sol</span>
-          </div>
-        </div>
-        <div class="playable-card-footer">
-          <span class="tech-tag">TypeScript</span>
-          <span class="tech-tag teal">Platformer</span>
-          <span class="tech-tag pink">2D / 3D</span>
-        </div>
-      </div>
-
-      <!-- Perspective Opus -->
-      <div class="playable-card" data-url="https://perspective-opus.vercel.app">
-        <div class="playable-card-header">
-          <div class="playable-card-info">
-            <div class="playable-card-icon" style="background: rgba(155, 120, 240, 0.15);">&#x1F3B5;</div>
-            <div>
-              <div class="playable-card-title">Perspective Opus</div>
-              <div class="playable-card-tagline">Turn between a hand-inked page and a lit 3D stage to restore a scattered symphony</div>
-            </div>
-          </div>
-          <div class="playable-card-actions">
-            <a href="https://perspective-opus.vercel.app" target="_blank" rel="noopener" class="btn-icon" title="Open in new tab">&#x2197;</a>
-            <a href="https://github.com/Randroids-Dojo/PerspectiveOpus" target="_blank" rel="noopener" class="btn-icon" title="Source code">&lt;/&gt;</a>
-          </div>
-        </div>
-        <div class="playable-card-embed">
-          <div class="embed-placeholder" onclick="loadEmbed(this)">
-            <div class="play-btn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
-            <span class="embed-label">Click to launch Perspective Opus</span>
-          </div>
-        </div>
-        <div class="playable-card-footer">
-          <span class="tech-tag">TypeScript</span>
-          <span class="tech-tag teal">Puzzle Platformer</span>
-          <span class="tech-tag pink">2D / 3D</span>
-        </div>
-      </div>
-
-      <!-- PoleLine -->
-      <div class="playable-card" data-url="https://pole-line.vercel.app">
-        <div class="playable-card-header">
-          <div class="playable-card-info">
-            <div class="playable-card-icon" style="background: rgba(231, 76, 60, 0.15);">&#x1F3CE;&#xFE0F;</div>
-            <div>
-              <div class="playable-card-title">PoleLine</div>
-              <div class="playable-card-tagline">Draw a racing line around real F1 circuits, then chase pole position</div>
-            </div>
-          </div>
-          <div class="playable-card-actions">
-            <a href="https://pole-line.vercel.app" target="_blank" rel="noopener" class="btn-icon" title="Open in new tab">&#x2197;</a>
-            <a href="https://github.com/Randroids-Dojo/PoleLine" target="_blank" rel="noopener" class="btn-icon" title="Source code">&lt;/&gt;</a>
-          </div>
-        </div>
-        <div class="playable-card-embed">
-          <div class="embed-placeholder" onclick="loadEmbed(this)">
-            <div class="play-btn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
-            <span class="embed-label">Click to launch PoleLine</span>
-          </div>
-        </div>
-        <div class="playable-card-footer">
-          <span class="tech-tag">TypeScript</span>
-          <span class="tech-tag teal">Racing</span>
-          <span class="tech-tag gold">Leaderboard</span>
-        </div>
-      </div>
-
-      <!-- Joker's Run -->
-      <div class="playable-card" data-url="https://jokers-run-arcade.vercel.app">
-        <div class="playable-card-header">
-          <div class="playable-card-info">
-            <div class="playable-card-icon" style="background: rgba(52, 152, 219, 0.15);">&#x2708;&#xFE0F;</div>
-            <div>
-              <div class="playable-card-title">Joker's Run</div>
-              <div class="playable-card-tagline">Launch from the carrier and stop enemy scouts in arcade flight combat</div>
-            </div>
-          </div>
-          <div class="playable-card-actions">
-            <a href="https://jokers-run-arcade.vercel.app" target="_blank" rel="noopener" class="btn-icon" title="Open in new tab">&#x2197;</a>
-            <a href="https://github.com/Randroids-Dojo/JokersRunArcade" target="_blank" rel="noopener" class="btn-icon" title="Source code">&lt;/&gt;</a>
-          </div>
-        </div>
-        <div class="playable-card-embed">
-          <div class="embed-placeholder" onclick="loadEmbed(this)">
-            <div class="play-btn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
-            <span class="embed-label">Click to launch Joker's Run</span>
-          </div>
-        </div>
-        <div class="playable-card-footer">
-          <span class="tech-tag">TypeScript</span>
-          <span class="tech-tag teal">Flight Combat</span>
-          <span class="tech-tag pink">Three.js</span>
-        </div>
-      </div>
-
-      <!-- Money Inc. -->
-      <div class="playable-card" data-url="https://money-inc-dev.vercel.app">
-        <div class="playable-card-header">
-          <div class="playable-card-info">
-            <div class="playable-card-icon" style="background: rgba(46, 204, 113, 0.15);">&#x1F3E6;</div>
-            <div>
-              <div class="playable-card-title">Money Inc.</div>
-              <div class="playable-card-tagline">Steer a simulated banking economy through booms, crises, and bank runs</div>
-            </div>
-          </div>
-          <div class="playable-card-actions">
-            <a href="https://money-inc-dev.vercel.app" target="_blank" rel="noopener" class="btn-icon" title="Open in new tab">&#x2197;</a>
-            <a href="https://github.com/Randroids-Dojo/Money-Inc" target="_blank" rel="noopener" class="btn-icon" title="Source code">&lt;/&gt;</a>
-          </div>
-        </div>
-        <div class="playable-card-embed">
-          <div class="embed-placeholder" onclick="loadEmbed(this)">
-            <div class="play-btn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
-            <span class="embed-label">Click to launch Money Inc.</span>
-          </div>
-        </div>
-        <div class="playable-card-footer">
-          <span class="tech-tag">TypeScript</span>
-          <span class="tech-tag teal">Management Sim</span>
-          <span class="tech-tag gold">Economy</span>
-        </div>
-      </div>
-
-      <!-- Animal Sounds -->
-      <div class="playable-card" data-url="https://animal-sounds-beta.vercel.app">
-        <div class="playable-card-header">
-          <div class="playable-card-info">
-            <div class="playable-card-icon" style="background: rgba(46, 204, 113, 0.15);">&#x1F42E;</div>
-            <div>
-              <div class="playable-card-title">Animal Sounds</div>
-              <div class="playable-card-tagline">A kid-friendly learning hub with animal sounds, dinosaurs, foods, alphabet, puzzles, a goldfish, and word games</div>
-            </div>
-          </div>
-          <div class="playable-card-actions">
-            <a href="https://animal-sounds-beta.vercel.app" target="_blank" rel="noopener" class="btn-icon" title="Open in new tab">&#x2197;</a>
-            <a href="https://github.com/Randroids-Dojo/Animal-Sounds" target="_blank" rel="noopener" class="btn-icon" title="Source code">&lt;/&gt;</a>
-          </div>
-        </div>
-        <div class="playable-card-embed">
-          <div class="embed-placeholder" onclick="loadEmbed(this)">
-            <div class="play-btn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
-            <span class="embed-label">Click to launch Animal Sounds</span>
-          </div>
-        </div>
-        <div class="playable-card-footer">
-          <span class="tech-tag">JavaScript</span>
-          <span class="tech-tag teal">Audio</span>
-          <span class="tech-tag gold">Family</span>
-        </div>
-      </div>
-
-      <!-- LetGo -->
-      <div class="playable-card" data-url="https://let-go-kappa.vercel.app">
-        <div class="playable-card-header">
-          <div class="playable-card-info">
-            <div class="playable-card-icon" style="background: rgba(231, 76, 60, 0.15);">&#x1FA82;</div>
-            <div>
-              <div class="playable-card-title">LetGo</div>
-              <div class="playable-card-tagline">A new Flatline fork: endless single-room shooter pressure with hand-drawn swarms</div>
-            </div>
-          </div>
-          <div class="playable-card-actions">
-            <a href="https://let-go-kappa.vercel.app" target="_blank" rel="noopener" class="btn-icon" title="Open in new tab">&#x2197;</a>
-            <a href="https://github.com/Randroids-Dojo/LetGo" target="_blank" rel="noopener" class="btn-icon" title="Source code">&lt;/&gt;</a>
-          </div>
-        </div>
-        <div class="playable-card-embed">
-          <div class="embed-placeholder" onclick="loadEmbed(this)">
-            <div class="play-btn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
-            <span class="embed-label">Click to launch LetGo</span>
-          </div>
-        </div>
-        <div class="playable-card-footer">
-          <span class="tech-tag">TypeScript</span>
-          <span class="tech-tag teal">Fork</span>
-          <span class="tech-tag pink">Doom-like</span>
-        </div>
-      </div>
-
-      <!-- VibeBots -->
-      <div class="playable-card" data-url="https://vibebots.randroid.dev">
-        <div class="playable-card-header">
-          <div class="playable-card-info">
-            <div class="playable-card-icon" style="background: rgba(120, 200, 180, 0.15);">&#x1F916;</div>
-            <div>
-              <div class="playable-card-title">VibeBots</div>
-              <div class="playable-card-tagline">Build, battle, and mine with customizable robots in the arena</div>
-            </div>
-          </div>
-          <div class="playable-card-actions">
-            <a href="https://vibebots.randroid.dev" target="_blank" rel="noopener" class="btn-icon" title="Open in new tab">&#x2197;</a>
-            <a href="https://github.com/Randroids-Dojo/VibeBots" target="_blank" rel="noopener" class="btn-icon" title="Source code">&lt;/&gt;</a>
-          </div>
-        </div>
-        <div class="playable-card-embed">
-          <div class="embed-placeholder" onclick="loadEmbed(this)">
-            <div class="play-btn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
-            <span class="embed-label">Click to launch VibeBots</span>
-          </div>
-        </div>
-        <div class="playable-card-footer">
-          <span class="tech-tag">TypeScript</span>
-          <span class="tech-tag teal">Robots</span>
-          <span class="tech-tag gold">Battler</span>
-        </div>
-      </div>
-
-      <!-- VibePinball -->
-      <div class="playable-card" data-url="https://vibe-pinball.vercel.app">
-        <div class="playable-card-header">
-          <div class="playable-card-info">
-            <div class="playable-card-icon" style="background: rgba(155, 120, 240, 0.15);">&#x1F579;&#xFE0F;</div>
-            <div>
-              <div class="playable-card-title">VibePinball</div>
-              <div class="playable-card-tagline">A web-native pinball game, vibe-coded live on stream with Claude Fable 5</div>
-            </div>
-          </div>
-          <div class="playable-card-actions">
-            <a href="https://vibe-pinball.vercel.app" target="_blank" rel="noopener" class="btn-icon" title="Open in new tab">&#x2197;</a>
-            <a href="https://github.com/Randroids-Dojo/VibePinball" target="_blank" rel="noopener" class="btn-icon" title="Source code">&lt;/&gt;</a>
-          </div>
-        </div>
-        <div class="playable-card-embed">
-          <div class="embed-placeholder" onclick="loadEmbed(this)">
-            <div class="play-btn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
-            <span class="embed-label">Click to launch VibePinball</span>
-          </div>
-        </div>
-        <div class="playable-card-footer">
-          <span class="tech-tag">TypeScript</span>
-          <span class="tech-tag teal">Pinball</span>
-          <span class="tech-tag gold">Arcade</span>
-        </div>
-      </div>
-
-      <!-- VibeRacer -->
-      <div class="playable-card" data-url="https://vibe-racer-three.vercel.app">
-        <div class="playable-card-header">
-          <div class="playable-card-info">
-            <div class="playable-card-icon" style="background: rgba(255, 99, 132, 0.15);">&#x1F3C1;</div>
-            <div>
-              <div class="playable-card-title">VibeRacer</div>
-              <div class="playable-card-tagline">Build your own tracks and challenge friends to beat your lap time</div>
-            </div>
-          </div>
-          <div class="playable-card-actions">
-            <a href="https://vibe-racer-three.vercel.app" target="_blank" rel="noopener" class="btn-icon" title="Open in new tab">&#x2197;</a>
-            <a href="https://github.com/Randroids-Dojo/VibeRacer" target="_blank" rel="noopener" class="btn-icon" title="Source code">&lt;/&gt;</a>
-          </div>
-        </div>
-        <div class="playable-card-embed">
-          <div class="embed-placeholder" onclick="loadEmbed(this)">
-            <div class="play-btn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
-            <span class="embed-label">Click to launch VibeRacer</span>
-          </div>
-        </div>
-        <div class="playable-card-footer">
-          <span class="tech-tag">TypeScript</span>
-          <span class="tech-tag teal">Racing</span>
-          <span class="tech-tag gold">Track Builder</span>
-        </div>
-      </div>
-
-      <!-- VibePins -->
-      <div class="playable-card" data-url="https://vibe-pins.vercel.app">
-        <div class="playable-card-header">
-          <div class="playable-card-info">
-            <div class="playable-card-icon" style="background: rgba(253, 203, 110, 0.15);">&#x1F3B3;</div>
-            <div>
-              <div class="playable-card-title">VibePins</div>
-              <div class="playable-card-tagline">A duckpin bowling game with satisfying throws and arcade lane feel</div>
-            </div>
-          </div>
-          <div class="playable-card-actions">
-            <a href="https://vibe-pins.vercel.app" target="_blank" rel="noopener" class="btn-icon" title="Open in new tab">&#x2197;</a>
-            <a href="https://github.com/Randroids-Dojo/VibePins" target="_blank" rel="noopener" class="btn-icon" title="Source code">&lt;/&gt;</a>
-          </div>
-        </div>
-        <div class="playable-card-embed">
-          <div class="embed-placeholder" onclick="loadEmbed(this)">
-            <div class="play-btn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
-            <span class="embed-label">Click to launch VibePins</span>
-          </div>
-        </div>
-        <div class="playable-card-footer">
-          <span class="tech-tag">TypeScript</span>
-          <span class="tech-tag teal">Bowling</span>
-          <span class="tech-tag gold">Arcade</span>
-        </div>
-      </div>
-
-      <!-- FrackingAsteroids -->
-      <div class="playable-card" data-url="https://fracking-asteroids.vercel.app">
-        <div class="playable-card-header">
-          <div class="playable-card-info">
-            <div class="playable-card-icon" style="background: rgba(255, 160, 50, 0.15);">&#x2604;</div>
-            <div>
-              <div class="playable-card-title">Fracking Asteroids</div>
-              <div class="playable-card-tagline">Blast asteroids and mine resources in this retro space shooter</div>
-            </div>
-          </div>
-          <div class="playable-card-actions">
-            <a href="https://fracking-asteroids.vercel.app" target="_blank" rel="noopener" class="btn-icon" title="Open in new tab">&#x2197;</a>
-            <a href="https://github.com/Randroids-Dojo/FrackingAsteroids" target="_blank" rel="noopener" class="btn-icon" title="Source code">&lt;/&gt;</a>
-          </div>
-        </div>
-        <div class="playable-card-embed">
-          <div class="embed-placeholder" onclick="loadEmbed(this)">
-            <div class="play-btn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
-            <span class="embed-label">Click to launch Fracking Asteroids</span>
-          </div>
-        </div>
-        <div class="playable-card-footer">
-          <span class="tech-tag">TypeScript</span>
-          <span class="tech-tag teal">Arcade</span>
-          <span class="tech-tag gold">Space</span>
-        </div>
-      </div>
-
-      <!-- Hoops -->
-      <div class="playable-card" data-url="https://hoops-kappa.vercel.app">
-        <div class="playable-card-header">
-          <div class="playable-card-info">
-            <div class="playable-card-icon" style="background: rgba(255, 165, 0, 0.15);">&#x1F3C0;</div>
-            <div>
-              <div class="playable-card-title">Hoops</div>
-              <div class="playable-card-tagline">Set a high score in this arcade-style basketball shooter</div>
-            </div>
-          </div>
-          <div class="playable-card-actions">
-            <a href="https://hoops-kappa.vercel.app" target="_blank" rel="noopener" class="btn-icon" title="Open in new tab">&#x2197;</a>
-            <a href="https://github.com/Randroids-Dojo/Hoops" target="_blank" rel="noopener" class="btn-icon" title="Source code">&lt;/&gt;</a>
-          </div>
-        </div>
-        <div class="playable-card-embed">
-          <div class="embed-placeholder" onclick="loadEmbed(this)">
-            <div class="play-btn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
-            <span class="embed-label">Click to launch Hoops</span>
-          </div>
-        </div>
-        <div class="playable-card-footer">
-          <span class="tech-tag">JavaScript</span>
-          <span class="tech-tag teal">HTML5 Canvas</span>
-          <span class="tech-tag pink">Arcade</span>
-        </div>
-      </div>
-
-      <!-- Mi Casa Es Su Casa -->
-      <div class="playable-card" data-url="https://mi-casa-es-su-casa.vercel.app">
-        <div class="playable-card-header">
-          <div class="playable-card-info">
-            <div class="playable-card-icon" style="background: rgba(210, 160, 90, 0.15);">&#x1F3E0;</div>
-            <div>
-              <div class="playable-card-title">Mi Casa Es Su Casa</div>
-              <div class="playable-card-tagline">Persistent dollhouse life sim - visit anyone's home by name</div>
-            </div>
-          </div>
-          <div class="playable-card-actions">
-            <a href="https://mi-casa-es-su-casa.vercel.app" target="_blank" rel="noopener" class="btn-icon" title="Open in new tab">&#x2197;</a>
-            <a href="https://github.com/Randroids-Dojo/mi-casa-es-su-casa" target="_blank" rel="noopener" class="btn-icon" title="Source code">&lt;/&gt;</a>
-          </div>
-        </div>
-        <div class="playable-card-embed">
-          <div class="embed-placeholder mcesc-placeholder">
-            <div class="mcesc-prompt">
-              <div class="mcesc-play" onclick="loadEmbed(this.closest('.embed-placeholder'))">
-                <div class="play-btn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
-                <span class="embed-label">Click to launch</span>
-              </div>
-              <div class="mcesc-divider">or visit a specific home</div>
-              <form class="mcesc-form" onsubmit="loadMiCasa(event, this)">
-                <input class="mcesc-input" type="text" placeholder="Enter a name…" maxlength="20" autocomplete="off" spellcheck="false" />
-                <button class="mcesc-btn" type="submit">Visit</button>
-              </form>
-            </div>
-          </div>
-        </div>
-        <div class="playable-card-footer">
-          <span class="tech-tag">Three.js</span>
-          <span class="tech-tag teal">Life Sim</span>
-          <span class="tech-tag gold">Persistent</span>
-        </div>
-      </div>
-
-      <!-- BlockPunchKick -->
-      <div class="playable-card" data-url="https://block-punch-kick.vercel.app">
-        <div class="playable-card-header">
-          <div class="playable-card-info">
-            <div class="playable-card-icon" style="background: rgba(231, 76, 60, 0.15);">&#x1F94A;</div>
-            <div>
-              <div class="playable-card-title">Block Punch Kick</div>
-              <div class="playable-card-tagline">Minimalist 3D skeleton fighter - surgical precision, crunchy hits</div>
-            </div>
-          </div>
-          <div class="playable-card-actions">
-            <a href="https://block-punch-kick.vercel.app" target="_blank" rel="noopener" class="btn-icon" title="Open in new tab">&#x2197;</a>
-            <a href="https://github.com/Randroids-Dojo/BlockPunchKick" target="_blank" rel="noopener" class="btn-icon" title="Source code">&lt;/&gt;</a>
-          </div>
-        </div>
-        <div class="playable-card-embed">
-          <div class="embed-placeholder" onclick="loadEmbed(this)">
-            <div class="play-btn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
-            <span class="embed-label">Click to launch Block Punch Kick</span>
-          </div>
-        </div>
-        <div class="playable-card-footer">
-          <span class="tech-tag">JavaScript</span>
-          <span class="tech-tag teal">Fighter</span>
-          <span class="tech-tag pink">3D</span>
-        </div>
-      </div>
-
-      <!-- Epoch -->
-      <div class="playable-card" data-url="https://epoch-theta.vercel.app">
-        <div class="playable-card-header">
-          <div class="playable-card-info">
-            <div class="playable-card-icon" style="background: rgba(100, 120, 200, 0.15);">&#x2694;&#xFE0F;</div>
-            <div>
-              <div class="playable-card-title">Epoch</div>
-              <div class="playable-card-tagline">A Real-Time Strategy Game of Cycles, Not Clicks</div>
-            </div>
-          </div>
-          <div class="playable-card-actions">
-            <a href="https://epoch-theta.vercel.app" target="_blank" rel="noopener" class="btn-icon" title="Open in new tab">&#x2197;</a>
-            <a href="https://github.com/Randroids-Dojo/epoch" target="_blank" rel="noopener" class="btn-icon" title="Source code">&lt;/&gt;</a>
-          </div>
-        </div>
-        <div class="playable-card-embed">
-          <div class="embed-placeholder" onclick="loadEmbed(this)">
-            <div class="play-btn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
-            <span class="embed-label">Click to launch Epoch</span>
-          </div>
-        </div>
-        <div class="playable-card-footer">
-          <span class="tech-tag">TypeScript</span>
-          <span class="tech-tag teal">RTS</span>
-          <span class="tech-tag gold">Strategy</span>
-        </div>
-      </div>
-
-      <!-- GameTape -->
-      <div class="playable-card" data-url="https://game-tape.vercel.app">
-        <div class="playable-card-header">
-          <div class="playable-card-info">
-            <div class="playable-card-icon" style="background: rgba(0, 206, 201, 0.15);">&#x1F3AC;</div>
-            <div>
-              <div class="playable-card-title">GameTape</div>
-              <div class="playable-card-tagline">Study agent workflows like a coach studies game tape</div>
-            </div>
-          </div>
-          <div class="playable-card-actions">
-            <a href="https://game-tape.vercel.app" target="_blank" rel="noopener" class="btn-icon" title="Open in new tab">&#x2197;</a>
-            <a href="https://github.com/Randroids-Dojo/GameTape" target="_blank" rel="noopener" class="btn-icon" title="Source code">&lt;/&gt;</a>
-          </div>
-        </div>
-        <div class="playable-card-embed">
-          <div class="embed-placeholder" onclick="loadEmbed(this)">
-            <div class="play-btn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
-            <span class="embed-label">Click to launch GameTape</span>
-          </div>
-        </div>
-        <div class="playable-card-footer">
-          <span class="tech-tag">HTML</span>
-          <span class="tech-tag teal">Agent Analytics</span>
-          <span class="tech-tag gold">Workflow Replay</span>
-        </div>
-      </div>
-
-      <!-- GoPit -->
-      <div class="playable-card" data-url="https://go-pit.vercel.app">
-        <div class="playable-card-header">
-          <div class="playable-card-info">
-            <div class="playable-card-icon" style="background: rgba(253, 121, 168, 0.15);">&#x1F525;</div>
-            <div>
-              <div class="playable-card-title">GoPit</div>
-              <div class="playable-card-tagline">Mobile arcade - fire projectiles at waves of descending slimes</div>
-            </div>
-          </div>
-          <div class="playable-card-actions">
-            <a href="https://go-pit.vercel.app" target="_blank" rel="noopener" class="btn-icon" title="Open in new tab">&#x2197;</a>
-            <a href="https://github.com/Randroids-Dojo/GoPit" target="_blank" rel="noopener" class="btn-icon" title="Source code">&lt;/&gt;</a>
-          </div>
-        </div>
-        <div class="playable-card-embed">
-          <div class="embed-placeholder" onclick="loadEmbed(this)">
-            <div class="play-btn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
-            <span class="embed-label">Click to launch GoPit</span>
-          </div>
-        </div>
-        <div class="playable-card-footer">
-          <span class="tech-tag gold">Godot 4.5</span>
-          <span class="tech-tag">GDScript</span>
-          <span class="tech-tag pink">Wave Survival</span>
-        </div>
-      </div>
-
-      <!-- Block-You -->
-      <div class="playable-card" data-url="https://block-you.vercel.app">
-        <div class="playable-card-header">
-          <div class="playable-card-info">
-            <div class="playable-card-icon" style="background: rgba(231, 76, 60, 0.15);">&#x1F9F1;</div>
-            <div>
-              <div class="playable-card-title">Block-You</div>
-              <div class="playable-card-tagline">A block-based puzzle game in the browser</div>
-            </div>
-          </div>
-          <div class="playable-card-actions">
-            <a href="https://block-you.vercel.app" target="_blank" rel="noopener" class="btn-icon" title="Open in new tab">&#x2197;</a>
-            <a href="https://github.com/Randroids-Dojo/Block-You" target="_blank" rel="noopener" class="btn-icon" title="Source code">&lt;/&gt;</a>
-          </div>
-        </div>
-        <div class="playable-card-embed">
-          <div class="embed-placeholder" onclick="loadEmbed(this)">
-            <div class="play-btn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
-            <span class="embed-label">Click to launch Block-You</span>
-          </div>
-        </div>
-        <div class="playable-card-footer">
-          <span class="tech-tag">JavaScript</span>
-          <span class="tech-tag teal">Browser Game</span>
-        </div>
-      </div>
-
-      <!-- Determined -->
-      <div class="playable-card" data-url="https://determined-khaki.vercel.app">
-        <div class="playable-card-header">
-          <div class="playable-card-info">
-            <div class="playable-card-icon" style="background: rgba(231, 76, 60, 0.15);">🧠</div>
-            <div>
-              <div class="playable-card-title">Determined</div>
-              <div class="playable-card-tagline">An LLM-enabled web game - AI meets interactive fiction</div>
-            </div>
-          </div>
-          <div class="playable-card-actions">
-            <a href="https://determined-khaki.vercel.app" target="_blank" rel="noopener" class="btn-icon" title="Open in new tab">&#x2197;</a>
-            <a href="https://github.com/Randroids-Dojo/Determined" target="_blank" rel="noopener" class="btn-icon" title="Source code">&lt;/&gt;</a>
-          </div>
-        </div>
-        <div class="playable-card-embed">
-          <div class="embed-placeholder" onclick="loadEmbed(this)">
-            <div class="play-btn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
-            <span class="embed-label">Click to launch Determined</span>
-          </div>
-        </div>
-        <div class="playable-card-footer">
-          <span class="tech-tag">JavaScript</span>
-          <span class="tech-tag teal">LLM-Powered</span>
-          <span class="tech-tag pink">Interactive Fiction</span>
-        </div>
-      </div>
-
-      <!-- SoftwareDevSim -->
-      <div class="playable-card" data-url="https://software-dev-sim.vercel.app">
-        <div class="playable-card-header">
-          <div class="playable-card-info">
-            <div class="playable-card-icon" style="background: rgba(100, 180, 255, 0.15);">&#x1F4BB;</div>
-            <div>
-              <div class="playable-card-title">SoftwareDevSim</div>
-              <div class="playable-card-tagline">A collaboratively agentic coded game about software development</div>
-            </div>
-          </div>
-          <div class="playable-card-actions">
-            <a href="https://software-dev-sim.vercel.app" target="_blank" rel="noopener" class="btn-icon" title="Open in new tab">&#x2197;</a>
-            <a href="https://github.com/Randroids-Dojo/SoftwareDevSim" target="_blank" rel="noopener" class="btn-icon" title="Source code">&lt;/&gt;</a>
-          </div>
-        </div>
-        <div class="playable-card-embed">
-          <div class="embed-placeholder" onclick="loadEmbed(this)">
-            <div class="play-btn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
-            <span class="embed-label">Click to launch SoftwareDevSim</span>
-          </div>
-        </div>
-        <div class="playable-card-footer">
-          <span class="tech-tag">TypeScript</span>
-          <span class="tech-tag teal">Simulation</span>
-          <span class="tech-tag gold">Strategy</span>
-        </div>
-      </div>
-
-      <!-- BabyPiano -->
-      <div class="playable-card" data-url="https://baby-piano-eight.vercel.app">
-        <div class="playable-card-header">
-          <div class="playable-card-info">
-            <div class="playable-card-icon" style="background: rgba(253, 203, 110, 0.15);">&#x1F3B9;</div>
-            <div>
-              <div class="playable-card-title">Baby Piano</div>
-              <div class="playable-card-tagline">A tiny piano to teach little ones their first lullabies</div>
-            </div>
-          </div>
-          <div class="playable-card-actions">
-            <a href="https://baby-piano-eight.vercel.app" target="_blank" rel="noopener" class="btn-icon" title="Open in new tab">&#x2197;</a>
-            <a href="https://github.com/Randroids-Dojo/BabyPiano" target="_blank" rel="noopener" class="btn-icon" title="Source code">&lt;/&gt;</a>
-          </div>
-        </div>
-        <div class="playable-card-embed">
-          <div class="embed-placeholder" onclick="loadEmbed(this)">
-            <div class="play-btn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
-            <span class="embed-label">Click to launch Baby Piano</span>
-          </div>
-        </div>
-        <div class="playable-card-footer">
-          <span class="tech-tag">TypeScript</span>
-          <span class="tech-tag teal">Music</span>
-          <span class="tech-tag gold">Educational</span>
-        </div>
-      </div>
-
-      <!-- Clankers -->
-      <div class="playable-card" data-url="https://clankers-mocha.vercel.app">
-        <div class="playable-card-header">
-          <div class="playable-card-info">
-            <div class="playable-card-icon" style="background: rgba(231, 76, 60, 0.15);">&#x1F0CF;</div>
-            <div>
-              <div class="playable-card-title">Clankers</div>
-              <div class="playable-card-tagline">Humans vs machines on a scorched Earth in an open-source card battler</div>
-            </div>
-          </div>
-          <div class="playable-card-actions">
-            <a href="https://clankers-mocha.vercel.app" target="_blank" rel="noopener" class="btn-icon" title="Open in new tab">&#x2197;</a>
-            <a href="https://github.com/Randroids-Dojo/Clankers" target="_blank" rel="noopener" class="btn-icon" title="Source code">&lt;/&gt;</a>
-          </div>
-        </div>
-        <div class="playable-card-embed">
-          <div class="embed-placeholder" onclick="loadEmbed(this)">
-            <div class="play-btn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
-            <span class="embed-label">Click to launch Clankers</span>
-          </div>
-        </div>
-        <div class="playable-card-footer">
-          <span class="tech-tag">JavaScript</span>
-          <span class="tech-tag teal">Card Battler</span>
-          <span class="tech-tag pink">Strategy</span>
-        </div>
-      </div>
-
-      <!-- VibeCity -->
-      <div class="playable-card" data-url="https://vibe-city-weld.vercel.app">
-        <div class="playable-card-header">
-          <div class="playable-card-info">
-            <div class="playable-card-icon" style="background: rgba(96, 165, 250, 0.15);">&#x1F3D9;&#xFE0F;</div>
-            <div>
-              <div class="playable-card-title">VibeCity</div>
-              <div class="playable-card-tagline">A fully vibed city builder you can actually drive around in</div>
-            </div>
-          </div>
-          <div class="playable-card-actions">
-            <a href="https://vibe-city-weld.vercel.app" target="_blank" rel="noopener" class="btn-icon" title="Open in new tab">&#x2197;</a>
-            <a href="https://github.com/Randroids-Dojo/VibeCity" target="_blank" rel="noopener" class="btn-icon" title="Source code">&lt;/&gt;</a>
-          </div>
-        </div>
-        <div class="playable-card-embed">
-          <div class="embed-placeholder" onclick="loadEmbed(this)">
-            <div class="play-btn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
-            <span class="embed-label">Click to launch VibeCity</span>
-          </div>
-        </div>
-        <div class="playable-card-footer">
-          <span class="tech-tag">TypeScript</span>
-          <span class="tech-tag teal">City Builder</span>
-          <span class="tech-tag gold">3D Driving</span>
-        </div>
-      </div>
-
-      <!-- Pseudo Paradox -->
-      <div class="playable-card" data-url="https://pseudo-paradox.vercel.app">
-        <div class="playable-card-header">
-          <div class="playable-card-info">
-            <div class="playable-card-icon" style="background: rgba(122, 90, 255, 0.15);">&#x23F3;</div>
-            <div>
-              <div class="playable-card-title">Pseudo Paradox</div>
-              <div class="playable-card-tagline">Escape a locked room by coordinating with your own past selves</div>
-            </div>
-          </div>
-          <div class="playable-card-actions">
-            <a href="https://pseudo-paradox.vercel.app" target="_blank" rel="noopener" class="btn-icon" title="Open in new tab">&#x2197;</a>
-            <a href="https://github.com/Randroids-Dojo/PseudoParadox" target="_blank" rel="noopener" class="btn-icon" title="Source code">&lt;/&gt;</a>
-          </div>
-        </div>
-        <div class="playable-card-embed">
-          <div class="embed-placeholder" onclick="loadEmbed(this)">
-            <div class="play-btn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
-            <span class="embed-label">Click to launch Pseudo Paradox</span>
-          </div>
-        </div>
-        <div class="playable-card-footer">
-          <span class="tech-tag">TypeScript</span>
-          <span class="tech-tag teal">Time Travel</span>
-          <span class="tech-tag gold">Puzzle</span>
-        </div>
-      </div>
-
-      <!-- Flatline -->
-      <div class="playable-card" data-url="https://flatline-gamma.vercel.app">
-        <div class="playable-card-header">
-          <div class="playable-card-info">
-            <div class="playable-card-icon" style="background: rgba(231, 76, 60, 0.15);">&#x1F480;</div>
-            <div>
-              <div class="playable-card-title">Flatline</div>
-              <div class="playable-card-tagline">An endless single-room Doom-like shooter where hand-drawn flat enemies swarm you from every angle</div>
-            </div>
-          </div>
-          <div class="playable-card-actions">
-            <a href="https://flatline-gamma.vercel.app" target="_blank" rel="noopener" class="btn-icon" title="Open in new tab">&#x2197;</a>
-            <a href="https://github.com/Randroids-Dojo/Flatline" target="_blank" rel="noopener" class="btn-icon" title="Source code">&lt;/&gt;</a>
-          </div>
-        </div>
-        <div class="playable-card-embed">
-          <div class="embed-placeholder" onclick="loadEmbed(this)">
-            <div class="play-btn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
-            <span class="embed-label">Click to launch Flatline</span>
-          </div>
-        </div>
-        <div class="playable-card-footer">
-          <span class="tech-tag">TypeScript</span>
-          <span class="tech-tag teal">Doom-like</span>
-          <span class="tech-tag pink">Endless Shooter</span>
-        </div>
-      </div>
-
-      <!-- VibeGear2 -->
-      <div class="playable-card" data-url="https://vibe-gear2.vercel.app">
-        <div class="playable-card-header">
-          <div class="playable-card-info">
-            <div class="playable-card-icon" style="background: rgba(255, 99, 132, 0.15);">&#x1F697;</div>
-            <div>
-              <div class="playable-card-title">VibeGear2</div>
-              <div class="playable-card-tagline">Open-sourced and vibed spiritual successor to Top Gear 2</div>
-            </div>
-          </div>
-          <div class="playable-card-actions">
-            <a href="https://vibe-gear2.vercel.app" target="_blank" rel="noopener" class="btn-icon" title="Open in new tab">&#x2197;</a>
-            <a href="https://github.com/Randroids-Dojo/VibeGear2" target="_blank" rel="noopener" class="btn-icon" title="Source code">&lt;/&gt;</a>
-          </div>
-        </div>
-        <div class="playable-card-embed">
-          <div class="embed-placeholder" onclick="loadEmbed(this)">
-            <div class="play-btn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
-            <span class="embed-label">Click to launch VibeGear2</span>
-          </div>
-        </div>
-        <div class="playable-card-footer">
-          <span class="tech-tag">TypeScript</span>
-          <span class="tech-tag teal">Racing</span>
-          <span class="tech-tag gold">Retro Revival</span>
-        </div>
-      </div>
-
-      <!-- TextRacer -->
-      <div class="playable-card" data-url="https://text-racer.vercel.app">
-        <div class="playable-card-header">
-          <div class="playable-card-info">
-            <div class="playable-card-icon" style="background: rgba(46, 204, 113, 0.15);">&#x1F3CE;&#xFE0F;</div>
-            <div>
-              <div class="playable-card-title">Text Racer</div>
-              <div class="playable-card-tagline">Race against the clock in this fast-paced typing speed game</div>
-            </div>
-          </div>
-          <div class="playable-card-actions">
-            <a href="https://text-racer.vercel.app" target="_blank" rel="noopener" class="btn-icon" title="Open in new tab">&#x2197;</a>
-            <a href="https://github.com/Randroids-Dojo/text-racer" target="_blank" rel="noopener" class="btn-icon" title="Source code">&lt;/&gt;</a>
-          </div>
-        </div>
-        <div class="playable-card-embed">
-          <div class="embed-placeholder" onclick="loadEmbed(this)">
-            <div class="play-btn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
-            <span class="embed-label">Click to launch Text Racer</span>
-          </div>
-        </div>
-        <div class="playable-card-footer">
-          <span class="tech-tag">TypeScript</span>
-          <span class="tech-tag teal">Typing</span>
-          <span class="tech-tag gold">Racing</span>
-        </div>
-      </div>
-
-      <!-- Drop Dead Keep -->
-      <div class="playable-card" data-url="https://drop-dead-keep.vercel.app">
-        <div class="playable-card-header">
-          <div class="playable-card-info">
-            <div class="playable-card-icon" style="background: rgba(108, 92, 231, 0.15);">&#x1F3F0;</div>
-            <div>
-              <div class="playable-card-title">Drop Dead Keep</div>
-              <div class="playable-card-tagline">Fling boulders from your castle walls to shatter bridges and stop the undead</div>
-            </div>
-          </div>
-          <div class="playable-card-actions">
-            <a href="https://drop-dead-keep.vercel.app" target="_blank" rel="noopener" class="btn-icon" title="Open in new tab">&#x2197;</a>
-            <a href="https://github.com/Randroids-Dojo/drop-dead-keep" target="_blank" rel="noopener" class="btn-icon" title="Source code">&lt;/&gt;</a>
-          </div>
-        </div>
-        <div class="playable-card-embed">
-          <div class="embed-placeholder" onclick="loadEmbed(this)">
-            <div class="play-btn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
-            <span class="embed-label">Click to launch Drop Dead Keep</span>
-          </div>
-        </div>
-        <div class="playable-card-footer">
-          <span class="tech-tag">JavaScript</span>
-          <span class="tech-tag teal">Tower Defense</span>
-          <span class="tech-tag gold">Medieval</span>
-        </div>
-      </div>
-
-      <!-- StreamerBillboard -->
-      <div class="playable-card" data-url="https://streamer-billboard.vercel.app">
-        <div class="playable-card-header">
-          <div class="playable-card-info">
-            <div class="playable-card-icon" style="background: rgba(145, 70, 255, 0.15);">&#x1F4FA;</div>
-            <div>
-              <div class="playable-card-title">Streamer Billboard</div>
-              <div class="playable-card-tagline">Let Chat control animations on the big screen behind you</div>
-            </div>
-          </div>
-          <div class="playable-card-actions">
-            <a href="https://streamer-billboard.vercel.app" target="_blank" rel="noopener" class="btn-icon" title="Open in new tab">&#x2197;</a>
-            <a href="https://github.com/Randroids-Dojo/StreamerBillboard" target="_blank" rel="noopener" class="btn-icon" title="Source code">&lt;/&gt;</a>
-          </div>
-        </div>
-        <div class="playable-card-embed">
-          <div class="embed-placeholder" onclick="loadEmbed(this)">
-            <div class="play-btn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
-            <span class="embed-label">Click to launch Streamer Billboard</span>
-          </div>
-        </div>
-        <div class="playable-card-footer">
-          <span class="tech-tag">TypeScript</span>
-          <span class="tech-tag teal">Streaming</span>
-          <span class="tech-tag pink">Chat-Controlled</span>
-        </div>
-      </div>
-
-      <!-- GoDig -->
-      <div class="playable-card" data-url="https://go-dig.vercel.app">
-        <div class="playable-card-header">
-          <div class="playable-card-info">
-            <div class="playable-card-icon" style="background: rgba(253, 203, 110, 0.15);">&#x26CF;&#xFE0F;</div>
-            <div>
-              <div class="playable-card-title">GoDig</div>
-              <div class="playable-card-tagline">A digging game built with Godot 4.x in portrait mode</div>
-            </div>
-          </div>
-          <div class="playable-card-actions">
-            <a href="https://go-dig.vercel.app" target="_blank" rel="noopener" class="btn-icon" title="Open in new tab">&#x2197;</a>
-            <a href="https://github.com/Randroids-Dojo/GoDig" target="_blank" rel="noopener" class="btn-icon" title="Source code">&lt;/&gt;</a>
-          </div>
-        </div>
-        <div class="playable-card-embed">
-          <div class="embed-placeholder" onclick="loadEmbed(this)">
-            <div class="play-btn"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
-            <span class="embed-label">Click to launch GoDig</span>
-          </div>
-        </div>
-        <div class="playable-card-footer">
-          <span class="tech-tag gold">Godot 4.x</span>
-          <span class="tech-tag">GDScript</span>
-          <span class="tech-tag teal">PlayGodot Tested</span>
-        </div>
-      </div>
-
-
-
+  </dialog>
+  <dialog id="reader" aria-label="Post from the archive">
+    <div class="dialog-bar">
+      <button type="button" data-close>← Back to the archive</button>
     </div>
-  </section>
-
-  <!-- ======== DEV TOOLS ======== -->
-  <section class="tools-section" id="tools">
-    <div class="section-header fade-in" style="max-width: 1200px; margin: 0 auto; padding: 0 2rem 4rem;">
-      <span class="section-label">// Open Source</span>
-      <h2 class="section-title">Dev Tools &amp; Frameworks</h2>
-      <p class="section-desc">The infrastructure behind the games. Automation frameworks, AI agent skills, and developer utilities born from real projects.</p>
+    <article class="prose"></article>
+  </dialog>
+  <dialog id="feedback-panel" class="paper-dialog" aria-labelledby="feedback-title">
+    <div class="dialog-bar">
+      <h2 id="feedback-title">Site feedback</h2>
+      <button type="button" data-close aria-label="Close feedback">×</button>
     </div>
+    <form id="feedback-form" class="dialog-body">
+      <p>This will create a <strong>public issue</strong> on GitHub. Leave out personal or sensitive details.</p>
+      <label>Name (optional)<input type="text" name="name" autocomplete="off" maxlength="80"></label>
+      <label>Message<textarea name="message" rows="5" maxlength="4000" required></textarea></label>
+      <button type="submit" class="stamp">Post public feedback</button>
+    </form>
+    <p id="feedback-status" role="status"></p>
+  </dialog>
 
-    <div class="tools-grid">
-
-      <!-- Toyboxes App -->
-      <div class="story-card">
-        <div class="story-card-glow"></div>
-        <div class="story-card-header">
-          <div class="story-card-icon" style="background: rgba(253, 203, 110, 0.15);">&#x1F3AE;</div>
-        </div>
-        <h3>Toyboxes App</h3>
-        <p class="story-card-narrative">
-          The home for Toyboxes mobile games: a focused storefront for <span class="highlight">Joker's Run and Perspective Opus on Android</span>, with game details, support, and privacy information kept alongside the releases.
-        </p>
-        <div class="story-card-footer">
-          <span class="story-card-lang"><span class="lang-dot lang-html"></span> JavaScript</span>
-          <a href="https://toyboxes.app" target="_blank" rel="noopener" class="story-card-link">Visit Toyboxes.app <span>&rarr;</span></a>
-        </div>
-      </div>
-
-      <!-- LocalLLM Dashboard -->
-      <div class="story-card">
-        <div class="story-card-glow"></div>
-        <div class="story-card-header">
-          <div class="story-card-icon" style="background: rgba(0, 206, 201, 0.15);">&#x1F4CA;</div>
-        </div>
-        <h3>LocalLLM Dashboard</h3>
-        <p class="story-card-narrative">
-          A public benchmark-results dashboard for the LocalLLM macOS app. It ingests raw benchmark evidence, <span class="highlight">re-derives the scoring server-side</span>, and turns scattered local runs into a shared leaderboard for comparing how coding models perform across real machines.
-        </p>
-        <div class="story-card-footer">
-          <span class="story-card-lang"><span class="lang-dot lang-typescript"></span> TypeScript</span>
-          <a href="https://github.com/Randroids-Dojo/LocalLLM-Dashboard" target="_blank" rel="noopener" class="story-card-link">View on GitHub <span>&rarr;</span></a>
-        </div>
-      </div>
-
-      <!-- LocalLLM -->
-      <div class="story-card">
-        <div class="story-card-glow"></div>
-        <div class="story-card-header">
-          <div class="story-card-icon" style="background: rgba(52, 152, 219, 0.15);">&#x1F5A5;&#xFE0F;</div>
-        </div>
-        <h3>LocalLLM</h3>
-        <p class="story-card-narrative">
-          A native macOS menu bar app for running local coding models without leaving the desktop. LocalLLM wraps Ollama workflows, local benchmarks, and opt-in shared results into a <span class="highlight">small agentic cockpit</span> for testing how far private on-device coding assistants can go before you need the cloud.
-        </p>
-        <div class="story-card-footer">
-          <span class="story-card-lang"><span class="lang-dot lang-swift"></span> Swift</span>
-          <a href="https://github.com/Randroids-Dojo/LocalLLM" target="_blank" rel="noopener" class="story-card-link">View on GitHub <span>&rarr;</span></a>
-        </div>
-      </div>
-
-      <!-- VibeReview -->
-      <div class="story-card">
-        <div class="story-card-glow"></div>
-        <div class="story-card-header">
-          <div class="story-card-icon" style="background: rgba(46, 204, 113, 0.15);">&#x1F4DD;</div>
-        </div>
-        <h3>VibeReview</h3>
-        <p class="story-card-narrative">
-          A macOS playtest capture tool for vibe-coded games. VibeReview bundles screenshots, reviewer notes, and live game state into <span class="highlight">structured Spiral-HTML artifacts</span> so agents can turn human playtest sessions into follow-ups, open questions, and concrete next steps instead of leaving feedback stranded in chat.
-        </p>
-        <div class="story-card-footer">
-          <span class="story-card-lang"><span class="lang-dot lang-swift"></span> Swift</span>
-          <a href="https://github.com/Randroids-Dojo/VibeReview" target="_blank" rel="noopener" class="story-card-link">View on GitHub <span>&rarr;</span></a>
-        </div>
-      </div>
-
-      <!-- VibeTCG -->
-      <div class="story-card">
-        <div class="story-card-glow"></div>
-        <div class="story-card-header">
-          <div class="story-card-icon" style="background: rgba(231, 76, 60, 0.15);">&#x1F0CF;</div>
-        </div>
-        <h3>VibeTCG</h3>
-        <p class="story-card-narrative">
-          A spec-only ghost library for card battlers. VibeTCG turns a detailed GDD into a playable browser game through any coding agent, then anchors the implementation with <span class="highlight">38 test cases and a golden trace</span> so independent builds stay rule-identical. Clankers is the first proof that the spec can become a real game without becoming a one-off.
-        </p>
-        <div class="story-card-footer">
-          <span class="story-card-lang"><span class="lang-dot lang-html"></span> Spec + Tests</span>
-          <a href="https://github.com/Randroids-Dojo/VibeTCG" target="_blank" rel="noopener" class="story-card-link">View on GitHub <span>&rarr;</span></a>
-        </div>
-      </div>
-
-      <!-- dots-html -->
-      <div class="story-card">
-        <div class="story-card-glow"></div>
-        <div class="story-card-header">
-          <div class="story-card-icon" style="background: rgba(236, 194, 64, 0.15);">&#x25CF;</div>
-        </div>
-        <h3>dots-html</h3>
-        <p class="story-card-narrative">
-          A Zig fork of the dots task tracker that swaps Markdown ledgers for <span class="highlight">HTML-backed task files</span>. It keeps the tiny command-line workflow that makes dots useful for long agent runs, while testing whether richer document structure can make status, dependencies, and completion reasons easier to audit across sessions.
-        </p>
-        <div class="story-card-footer">
-          <span class="story-card-lang"><span class="lang-dot lang-zig"></span> Zig</span>
-          <a href="https://github.com/Randroids-Dojo/dots-html" target="_blank" rel="noopener" class="story-card-link">View on GitHub <span>&rarr;</span></a>
-        </div>
-      </div>
-
-      <!-- VibeKit -->
-      <div class="story-card">
-        <div class="story-card-glow"></div>
-        <div class="story-card-header">
-          <div class="story-card-icon" style="background: rgba(49, 120, 198, 0.15);">&#x1F9F0;</div>
-        </div>
-        <h3>VibeKit</h3>
-        <p class="story-card-narrative">
-          The reusable starter kit behind faster vibe-coded games and apps. VibeKit collects the components, conventions, and bootstrap pieces that kept recurring across projects, turning ad hoc setup work into a <span class="highlight">shared TypeScript foundation</span> for the next experiment.
-        </p>
-        <div class="story-card-footer">
-          <span class="story-card-lang"><span class="lang-dot lang-typescript"></span> TypeScript</span>
-          <a href="https://github.com/Randroids-Dojo/VibeKit" target="_blank" rel="noopener" class="story-card-link">View on GitHub <span>&rarr;</span></a>
-        </div>
-      </div>
-
-      <!-- CutScript -->
-      <div class="story-card">
-        <div class="story-card-glow"></div>
-        <div class="story-card-header">
-          <div class="story-card-icon" style="background: rgba(0, 206, 201, 0.15);">&#x2702;&#xFE0F;</div>
-        </div>
-        <h3>CutScript</h3>
-        <p class="story-card-narrative">
-          An open-source AI-powered video editor where text becomes the editing surface. CutScript explores the workflow of <span class="highlight">editing video by editing words</span>: trim, rearrange, and shape the final cut through a script-first interface instead of dragging clips around a timeline.
-        </p>
-        <div class="story-card-footer">
-          <span class="story-card-lang"><span class="lang-dot lang-typescript"></span> TypeScript</span>
-          <a href="https://github.com/Randroids-Dojo/CutScript" target="_blank" rel="noopener" class="story-card-link">View on GitHub <span>&rarr;</span></a>
-        </div>
-      </div>
-
-      <!-- MagicDesktop -->
-      <div class="story-card">
-        <div class="story-card-glow"></div>
-        <div class="story-card-header">
-          <div class="story-card-icon" style="background: rgba(240, 81, 56, 0.15);">&#x1FA84;</div>
-        </div>
-        <h3>MagicDesktop</h3>
-        <p class="story-card-narrative">
-          A Swift macOS experiment in making the desktop feel scriptable and agent-friendly. MagicDesktop sits in the same family as CopyPath and the Mac automation work: small native utilities that reduce friction in the daily loop between developer, operating system, and AI assistant.
-        </p>
-        <div class="story-card-footer">
-          <span class="story-card-lang"><span class="lang-dot lang-swift"></span> Swift</span>
-          <a href="https://github.com/Randroids-Dojo/MagicDesktop" target="_blank" rel="noopener" class="story-card-link">View on GitHub <span>&rarr;</span></a>
-        </div>
-      </div>
-
-      <!-- Spiral -->
-      <div class="story-card">
-        <div class="story-card-glow"></div>
-        <div class="story-card-header">
-          <div class="story-card-icon" style="background: rgba(155, 89, 182, 0.15);">&#x1F300;</div>
-        </div>
-        <h3>Spiral</h3>
-        <p class="story-card-narrative">
-          The methodology that lets autonomous PR loops run for <span class="highlight">weeks without losing context</span>. Spiral writes ten canonical ledger files into a fresh repo - GDD tree, coverage rows, progress log, open questions, fun-factor gate - so the agent's job collapses to <span class="highlight">read ledgers, pick the next slice, ship, update ledgers</span>. The substrate half of the autonomous-loop trio (with <code>randroid-loop</code> and <code>task-tracking-dots</code>), shaped by three case studies: VibeRacer shipped, VibeGear2 still shipping, Flatline self-terminated un-fun. Spiral is the audit that catches the failure mode before it lands.
-        </p>
-        <div class="story-card-footer">
-          <span class="story-card-lang"><span class="lang-dot lang-shell"></span> Shell + Markdown</span>
-          <a href="https://github.com/Randroids-Dojo/skills/tree/main/plugins/spiral" target="_blank" rel="noopener" class="story-card-link">View on GitHub <span>&rarr;</span></a>
-        </div>
-      </div>
-
-      <!-- SlipBox -->
-      <div class="story-card">
-        <div class="story-card-glow"></div>
-        <div class="story-card-header">
-          <div class="story-card-icon" style="background: rgba(46, 204, 113, 0.15);">&#x1F4E6;</div>
-        </div>
-        <h3>SlipBox</h3>
-        <p class="story-card-narrative">
-          A Zettelkasten-style semantic thinking engine for building a private second brain. SlipBox captures atomic notes, generates embeddings, auto-links related ideas, clusters them into themes, and surfaces conceptual tensions. The core model is simple: <span class="highlight">the engine is public, the knowledge stays private</span> in your own GitHub repo.
-        </p>
-        <div class="story-card-footer">
-          <span class="story-card-lang"><span class="lang-dot lang-typescript"></span> TypeScript</span>
-          <a href="https://github.com/Randroids-Dojo/SlipBox" target="_blank" rel="noopener" class="story-card-link">View on GitHub <span>&rarr;</span></a>
-        </div>
-      </div>
-
-      <!-- UnrealFrog -->
-      <div class="story-card">
-        <div class="story-card-glow"></div>
-        <div class="story-card-header">
-          <div class="story-card-icon" style="background: rgba(0, 206, 201, 0.15);">&#x1F438;</div>
-        </div>
-        <h3>UnrealFrog</h3>
-        <p class="story-card-narrative">
-          A 3D Frogger arcade game built in Unreal Engine 5.4 by an <span class="highlight">8-agent mob</span>. Not playable in the browser - it's native Unreal - but it served a dual purpose: the proving ground for building out the <span class="highlight">PlayUnreal tooling</span>, and a stress test for <span class="highlight">Claude Code's Agent Teams</span>. Eight AI agents coordinating C++ and Blueprint work in a single UE5 project pushed both the engine automation and the multi-agent workflow to their limits.
-        </p>
-        <div class="story-card-footer">
-          <span class="story-card-lang"><span class="lang-dot lang-cpp"></span> C++</span>
-          <a href="https://github.com/Randroids-Dojo/UnrealFrog" target="_blank" rel="noopener" class="story-card-link">View on GitHub <span>&rarr;</span></a>
-        </div>
-      </div>
-
-      <!-- PlayUnreal -->
-      <div class="story-card">
-        <div class="story-card-glow"></div>
-        <div class="story-card-header">
-          <div class="story-card-icon" style="background: rgba(231, 76, 60, 0.15);">&#x1F3AE;</div>
-        </div>
-        <h3>PlayUnreal</h3>
-        <p class="story-card-narrative">
-          If PlayGodot proved the model, PlayUnreal is the next frontier. <span class="highlight">The same external automation philosophy</span> - control Unreal Engine games from Python, run tests outside the engine, capture and compare screenshots - adapted to the beast that is UE5. Born from the UnrealFrog project's need for <span class="highlight">reliable CI/CD testing</span> of a 3D game built by AI agents.
-        </p>
-        <div class="story-card-footer">
-          <span class="story-card-lang"><span class="lang-dot lang-python"></span> Python</span>
-          <a href="https://github.com/Randroids-Dojo/PlayUnreal" target="_blank" rel="noopener" class="story-card-link">View on GitHub <span>&rarr;</span></a>
-        </div>
-      </div>
-
-      <!-- CopyPath -->
-      <div class="story-card">
-        <div class="story-card-glow"></div>
-        <div class="story-card-header">
-          <div class="story-card-icon" style="background: rgba(240, 81, 56, 0.15);">&#x1F4CB;</div>
-          <div class="story-card-stars">&#9733; 2</div>
-        </div>
-        <h3>CopyPath</h3>
-        <p class="story-card-narrative">
-          The tool that shouldn't need to exist but does. macOS Finder has never had a native "copy path" option in the right-click menu. CopyPath adds it - <span class="highlight">full path and quoted path</span> for terminal-safe pasting, plus copy from empty folder space. A tiny Swift extension for macOS Ventura+ that scratches the itch <span class="highlight">every developer has felt</span> but Apple never fixed.
-        </p>
-        <div class="story-card-footer">
-          <span class="story-card-lang"><span class="lang-dot lang-swift"></span> Swift</span>
-          <a href="https://github.com/Randroids-Dojo/CopyPath" target="_blank" rel="noopener" class="story-card-link">View on GitHub <span>&rarr;</span></a>
-        </div>
-      </div>
-
-      <!-- Skills -->
-      <div class="story-card">
-        <div class="story-card-glow"></div>
-        <div class="story-card-header">
-          <div class="story-card-icon" style="background: rgba(231, 76, 60, 0.15);">&#x1F9E0;</div>
-          <div class="story-card-stars">&#9733; 47</div>
-        </div>
-        <h3>Skills</h3>
-        <p class="story-card-narrative">
-          When AI coding agents kept making the same mistakes - wrong build commands, broken test patterns, missing engine conventions - skills became the fix. This collection gives <span class="highlight">Claude Code, Codex CLI, and OpenCode</span> deep knowledge of Godot, Unreal Engine, autonomous dev loops, and task tracking. One <code>npx skills add</code> command turns a general-purpose LLM into a <span class="highlight">specialized game dev partner</span> that knows how to export, test, and deploy your project.
-        </p>
-        <div class="story-card-footer">
-          <span class="story-card-lang"><span class="lang-dot lang-python"></span> Python</span>
-          <a href="https://github.com/Randroids-Dojo/skills" target="_blank" rel="noopener" class="story-card-link">View on GitHub <span>&rarr;</span></a>
-        </div>
-      </div>
-
-      <!-- VibeGo -->
-      <div class="story-card">
-        <div class="story-card-glow"></div>
-        <div class="story-card-header">
-          <div class="story-card-icon" style="background: rgba(0, 206, 201, 0.15);">&#x1F4F1;</div>
-        </div>
-        <h3>VibeGo</h3>
-        <p class="story-card-narrative">
-          The couch coding dream: kick back, grab your phone, and orchestrate AI agents running on your Mac. VibeGo connects your Android phone to <span class="highlight">Claude Code and Codex CLI</span> over local WiFi via SSH and tmux. Push notifications ping you when the AI needs input or finishes a task. Multiple parallel sessions, <span class="highlight">jj VCS integration</span>, and an optional auto-responder that handles safe operations while you stay in the loop on the important calls.
-        </p>
-        <div class="story-card-footer">
-          <span class="story-card-lang"><span class="lang-dot lang-typescript"></span> TypeScript</span>
-          <a href="https://github.com/Randroids-Dojo/VibeGo" target="_blank" rel="noopener" class="story-card-link">View on GitHub <span>&rarr;</span></a>
-        </div>
-      </div>
-
-      <!-- TeddyBot -->
-      <div class="story-card">
-        <div class="story-card-glow"></div>
-        <div class="story-card-header">
-          <div class="story-card-icon" style="background: rgba(104, 33, 122, 0.15);">&#x1F9F8;</div>
-          <div class="story-card-stars">&#9733; 1</div>
-        </div>
-        <h3>TeddyBot</h3>
-        <p class="story-card-narrative">
-          A proof-of-concept that bridges the Microsoft AI stack with the Model Context Protocol. TeddyBot combines <span class="highlight">Semantic Kernel</span> and <span class="highlight">Microsoft.Extensions.AI</span> with MCP tool integration - 14 filesystem tools let the agent read, write, search, and navigate files through natural conversation. Built on .NET 10, it's a blueprint for adding <span class="highlight">MCP-powered file operations</span> to any .NET AI application.
-        </p>
-        <div class="story-card-footer">
-          <span class="story-card-lang"><span class="lang-dot lang-csharp"></span> C#</span>
-          <a href="https://github.com/Randroids-Dojo/TeddyBot" target="_blank" rel="noopener" class="story-card-link">View on GitHub <span>&rarr;</span></a>
-        </div>
-      </div>
-
-      <!-- PlayGodot -->
-      <div class="story-card">
-        <div class="story-card-glow"></div>
-        <div class="story-card-header">
-          <div class="story-card-icon" style="background: rgba(53, 114, 165, 0.15);">&#x1F3AD;</div>
-          <div class="story-card-stars">&#9733; 40</div>
-        </div>
-        <h3>PlayGodot</h3>
-        <p class="story-card-narrative">
-          Every game engine had automated testing - except Godot. Traditional frameworks ran <em>inside</em> the engine, crashing tests along with your game. PlayGodot flipped the model: <span class="highlight">Playwright, but for games.</span> It controls Godot externally over a custom binary protocol, capturing screenshots, simulating input, and querying scene trees - all from Python. With <span class="highlight">210+ tests</span> and a PyPI package, it's the foundation that GoDig and GoPit are tested on, and the reason those games ship with confidence.
-        </p>
-        <div class="story-card-footer">
-          <span class="story-card-lang"><span class="lang-dot lang-python"></span> Python</span>
-          <a href="https://github.com/Randroids-Dojo/PlayGodot" target="_blank" rel="noopener" class="story-card-link">View on GitHub <span>&rarr;</span></a>
-        </div>
-      </div>
-
-      <!-- Logo-Remix -->
-      <div class="story-card">
-        <div class="story-card-glow"></div>
-        <div class="story-card-header">
-          <div class="story-card-icon" style="background: rgba(253, 121, 168, 0.15);">&#x1F3A8;</div>
-        </div>
-        <h3>Logo Remix</h3>
-        <p class="story-card-narrative">
-          Generative art meets brand identity. Take a vector image and <span class="highlight">endlessly reconfigure it</span> - shifting colors, morphing shapes, remixing composition. A creative coding experiment that turns static SVGs into a <span class="highlight">living canvas</span> of procedural variations. Part tool, part art piece, entirely mesmerizing.
-        </p>
-        <div class="story-card-footer">
-          <span class="story-card-lang"><span class="lang-dot lang-html"></span> HTML</span>
-          <a href="https://github.com/Randroids-Dojo/Logo-Remix" target="_blank" rel="noopener" class="story-card-link">View on GitHub <span>&rarr;</span></a>
-        </div>
-      </div>
-
-
-
-
-
-
-      <!-- gpt5-fullstack-bootstrap -->
-      <div class="story-card">
-        <div class="story-card-glow"></div>
-        <div class="story-card-header">
-          <div class="story-card-icon" style="background: rgba(253, 203, 110, 0.15);">&#x1F680;</div>
-          <div class="story-card-stars">&#9733; 2</div>
-        </div>
-        <h3>GPT-5 Fullstack Bootstrap</h3>
-        <p class="story-card-narrative">
-          An experiment in letting AI build the whole stack. This project was <span class="highlight">built entirely by ChatGPT and Cursor CLI</span> - React TypeScript frontend, FastAPI backend, PostgreSQL database, all wired together in Docker. A snapshot of what pure AI-driven development looks like: <span class="highlight">no human code, only prompts.</span> The result is a clean, deployable fullstack template that actually works.
-        </p>
-        <div class="story-card-footer">
-          <span class="story-card-lang"><span class="lang-dot lang-python"></span> Python + TypeScript</span>
-          <a href="https://github.com/Randroids-Dojo/gpt5-fullstack-bootstrap" target="_blank" rel="noopener" class="story-card-link">View on GitHub <span>&rarr;</span></a>
-        </div>
-      </div>
-
-      <!-- dev-mac-setup -->
-      <div class="story-card">
-        <div class="story-card-glow"></div>
-        <div class="story-card-header">
-          <div class="story-card-icon" style="background: rgba(137, 224, 81, 0.15);">&#x1F5A5;&#xFE0F;</div>
-        </div>
-        <h3>Dev Mac Setup</h3>
-        <p class="story-card-narrative">
-          The "new Mac day" companion. A <span class="highlight">complete macOS development environment setup</span> with Hammerspoon workspace management, automation scripts, and developer tooling. One-command bootstrapping that takes a fresh Mac from unboxed to <span class="highlight">fully configured dev machine</span> - terminal, editors, compilers, containers, and custom window management all dialed in.
-        </p>
-        <div class="story-card-footer">
-          <span class="story-card-lang"><span class="lang-dot lang-shell"></span> Shell</span>
-          <a href="https://github.com/Randroids-Dojo/dev-mac-setup" target="_blank" rel="noopener" class="story-card-link">View on GitHub <span>&rarr;</span></a>
-        </div>
-      </div>
-
-      <!-- mcp-desktop-dvr -->
-      <div class="story-card">
-        <div class="story-card-glow"></div>
-        <div class="story-card-header">
-          <div class="story-card-icon" style="background: rgba(0, 206, 201, 0.15);">&#x1F4F9;</div>
-          <div class="story-card-stars">&#9733; 4</div>
-        </div>
-        <h3>MCP Desktop DVR</h3>
-        <p class="story-card-narrative">
-          What if your AI agent could watch what's happening on screen? MCP Desktop DVR is a <span class="highlight">Model Context Protocol server</span> that gives AI agents the ability to capture, replay, and analyze desktop video on macOS. Record a session, ask Claude what happened, let the agent <span class="highlight">see errors you can't describe</span>. Built for the edge cases where text logs aren't enough and you need the AI to actually witness the problem.
-        </p>
-        <div class="story-card-footer">
-          <span class="story-card-lang"><span class="lang-dot lang-typescript"></span> TypeScript</span>
-          <a href="https://github.com/Randroids-Dojo/mcp-desktop-dvr" target="_blank" rel="noopener" class="story-card-link">View on GitHub <span>&rarr;</span></a>
-        </div>
-      </div>
-
-
-
-
-    </div>
-  </section>
-
-  <!-- ======== BLOG ======== -->
-  <div class="section-divider"><hr></div>
-
-  <section class="section blog-section" id="blog">
-    <div class="section-header fade-in">
-      <span class="section-label">// Thoughts</span>
-      <h2 class="section-title">From the Dojo</h2>
-      <p class="section-desc">Writing about AI, vibe coding, and what it's like to build software when the tools keep changing under your feet.</p>
-    </div>
-
-    <div class="blog-timeline">
-
-      <!-- Post 6 -->
-      <article class="blog-card" data-post="post-6">
-        <div class="blog-card-date-col">
-          <div class="blog-card-date-pip"></div>
-          <time class="blog-card-date" datetime="2026-07-30">July 30, 2026</time>
-        </div>
-        <div class="blog-card-body">
-          <img class="blog-card-thumb blog-card-thumb-full" src="assets/blog/steam-controller/openpuck-halo-thumbnail.png" alt="Halo gameplay beside the new Steam Controller and the question Steam Controller fixed" loading="lazy">
-          <h3 class="blog-card-title">I Was Researching OpenPuck for Xbox. It Simplified Halo on PC First.</h3>
-          <p class="blog-card-excerpt">I already had Halo working through a software bridge. The surprise was that OpenPuck made the PC setup cleaner before it ever reached Series X.</p>
-          <div class="blog-card-meta">
-            <span class="blog-card-read-time">5 min read</span>
-            <span class="blog-card-cta">Read post <span class="arrow">&rarr;</span></span>
-          </div>
-        </div>
-      </article>
-
-      <!-- Post 1 -->
-      <article class="blog-card" data-post="post-1">
-        <div class="blog-card-date-col">
-          <div class="blog-card-date-pip"></div>
-          <time class="blog-card-date" datetime="2025-05-24">May 24, 2025</time>
-        </div>
-        <div class="blog-card-body">
-          <img class="blog-card-thumb" src="https://images.squarespace-cdn.com/content/v1/5f29c42a3868f93715346525/1748074847558-PBSW9BNID7RB9H68H2EQ/vibe-coding.png" alt="Vibe Coding illustration" loading="lazy">
-          <h3 class="blog-card-title">Vibe Coding + Software Engineering: A Partnership, Not a Competition</h3>
-          <p class="blog-card-excerpt">I'm hoping we can move past the "true vibe coding means you don't care about the code" debates.</p>
-          <div class="blog-card-meta">
-            <span class="blog-card-read-time">5 min read</span>
-            <span class="blog-card-cta">Read post <span class="arrow">&rarr;</span></span>
-          </div>
-        </div>
-      </article>
-
-      <!-- Post 2 -->
-      <article class="blog-card" data-post="post-2">
-        <div class="blog-card-date-col">
-          <div class="blog-card-date-pip"></div>
-          <time class="blog-card-date" datetime="2025-05-09">May 9, 2025</time>
-        </div>
-        <div class="blog-card-body">
-          <img class="blog-card-thumb" src="https://images.squarespace-cdn.com/content/v1/5f29c42a3868f93715346525/1746806620262-7GZ8VH051P3N88GLRDHZ/ChatGPT+Image+May+9%2C+2025%2C+11_02_19+AM.png" alt="The Fog of Now" loading="lazy">
-          <h3 class="blog-card-title">The Fog of Now: Living Through the AI Revolution</h3>
-          <p class="blog-card-excerpt">This is our wave. This is our moment. We're right in the thick of it, even if we can't see where it's all going.</p>
-          <div class="blog-card-meta">
-            <span class="blog-card-read-time">3 min read</span>
-            <span class="blog-card-cta">Read post <span class="arrow">&rarr;</span></span>
-          </div>
-        </div>
-      </article>
-
-      <!-- Post 3 -->
-      <article class="blog-card" data-post="post-3">
-        <div class="blog-card-date-col">
-          <div class="blog-card-date-pip"></div>
-          <time class="blog-card-date" datetime="2024-03-13">March 13, 2024</time>
-        </div>
-        <div class="blog-card-body">
-          <img class="blog-card-thumb" src="https://images.squarespace-cdn.com/content/v1/5f29c42a3868f93715346525/1710390660339-KU1PVM3PNS2RX6B6K1JX/IMG_1964.jpeg" alt="Exploring Curiosities with ChatGPT" loading="lazy">
-          <h3 class="blog-card-title">Exploring Curiosities with ChatGPT: The Judgment-Free Path to Understanding</h3>
-          <p class="blog-card-excerpt">One of my favorite uses for ChatGPT is leveraging it as a judgment-free tool to fill in gaps in my understanding.</p>
-          <div class="blog-card-meta">
-            <span class="blog-card-read-time">4 min read</span>
-            <span class="blog-card-cta">Read post <span class="arrow">&rarr;</span></span>
-          </div>
-        </div>
-      </article>
-
-      <!-- Post 4 -->
-      <article class="blog-card" data-post="post-4">
-        <div class="blog-card-date-col">
-          <div class="blog-card-date-pip"></div>
-          <time class="blog-card-date" datetime="2023-10-29">October 29, 2023</time>
-        </div>
-        <div class="blog-card-body">
-          <h3 class="blog-card-title">Thom Clanzy's Software Engineering Conductor</h3>
-          <p class="blog-card-excerpt">I've long had this unrefined idea that large projects need a "conductor" role - someone to connect the dots.</p>
-          <div class="blog-card-meta">
-            <span class="blog-card-read-time">5 min read</span>
-            <span class="blog-card-cta">Read post <span class="arrow">&rarr;</span></span>
-          </div>
-        </div>
-      </article>
-
-      <!-- Post 5 -->
-      <article class="blog-card" data-post="post-5">
-        <div class="blog-card-date-col">
-          <div class="blog-card-date-pip"></div>
-          <time class="blog-card-date" datetime="2023-09-10">September 10, 2023</time>
-        </div>
-        <div class="blog-card-body">
-          <h3 class="blog-card-title">Be Humble!</h3>
-          <p class="blog-card-excerpt">As a consultant who has something to prove, it's easy to fall into the trap of overconfidence.</p>
-          <div class="blog-card-meta">
-            <span class="blog-card-read-time">2 min read</span>
-            <span class="blog-card-cta">Read post <span class="arrow">&rarr;</span></span>
-          </div>
-        </div>
-      </article>
-
-    </div>
-  </section>
-
-  <!-- ======== BLOG READER OVERLAY ======== -->
-  <div class="blog-reader" id="blogReader">
-    <div class="blog-reader-backdrop" id="blogReaderBackdrop"></div>
-    <div class="blog-reader-panel">
-      <div class="blog-reader-header">
-        <button class="blog-reader-close" id="blogReaderClose" aria-label="Close">&larr; Back</button>
-      </div>
-      <div class="blog-reader-scroll">
-        <div class="blog-reader-content" id="blogReaderContent"></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Blog post content (hidden, loaded into reader) -->
   <template id="post-6">
     <time datetime="2026-07-30">July 30, 2026</time>
     <h1>I Was Researching OpenPuck for Xbox. It Simplified Halo on PC First.</h1>
     <img class="blog-hero-img" src="assets/blog/steam-controller/openpuck-halo-thumbnail.png" alt="Halo gameplay beside the new Steam Controller and the question Steam Controller fixed">
     <a class="blog-youtube-link" href="https://www.youtube.com/watch?v=OaFj9buxbKA" target="_blank" rel="noopener" aria-label="Watch OpenPuck Made My Steam Controller Work With Halo on YouTube">
-      <svg class="blog-youtube-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+      <svg class="blog-youtube-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"></path></svg>
       <span class="blog-youtube-copy">
         <span class="blog-youtube-label">Watch on YouTube</span>
         <span class="blog-youtube-title">OpenPuck Made My Steam Controller Work With Halo</span>
       </span>
-      <span class="blog-youtube-arrow" aria-hidden="true">&nearr;</span>
+      <span class="blog-youtube-arrow" aria-hidden="true">↗</span>
     </a>
     <p>I went into this knowing there had to be some way to use the new Steam Controller with Halo: Campaign Evolved through the Xbox app on PC. I also suspected OpenPuck might eventually help me connect it to an actual Xbox. What I did not know was whether OpenPuck offered any benefit on PC.</p>
     <p>That became the surprise. I already had Halo working through a software bridge, but OpenPuck replaced most of that chain with a tiny receiver that made the Steam Controller appear to Windows as an Xbox 360 controller. Games read that standardized controller through XInput, Microsoft's interface for Xbox-style gamepads. Its first clear win was not on Xbox Series X. It was making the PC setup simpler.</p>
 
-    <img class="blog-inline-img" src="https://i.ytimg.com/vi/UsmNnRveo6M/maxresdefault.jpg" alt="Holding the new Steam Controller during the hands-on review" loading="lazy">
+    <img class="blog-inline-img" src="assets/blog/steam-controller-test.webp" alt="Holding the new Steam Controller during the hands-on review" loading="lazy">
 
     <h2>The PC Problem</h2>
     <p>Steam Input can translate controller inputs for games launched through Steam. Halo was launched through the Xbox app, outside the normal path where Steam Input reliably attaches a per-game controller layout. It kept receiving the Steam Controller's desktop mouse-and-keyboard layout instead of standard XInput gamepad input.</p>
@@ -1644,15 +899,15 @@
     <p>OpenPuck reflashes that programmable receiver to use a low-latency 2.4 GHz radio link similar to Valve's puck. In Xbox mode, the OpenPuck receiver appears to Windows as an Xbox 360 controller, which games can read through XInput.</p>
     <p>One of the coolest parts is how much switching the controller can do without digging through menus. The Steam Controller itself, independent of OpenPuck, remembers two puck pairing slots: hold <strong>RB + A + Steam</strong> while turning it on for slot 1 on the right, or <strong>LB + A + Steam</strong> for slot 2 on the left. OpenPuck adds its own shortcuts. With its default mappings, holding all four rear buttons and pressing <strong>X</strong> switches to XInput mode, while pressing <strong>A</strong> returns to Steam puck mode. Together, those controls let the same controller move between receivers and configurations through a few deliberate button chords.</p>
     <p>That removed most of the software dance. I flashed OpenPuck onto a Raytac MDBT50Q-RX receiver, paired the controller to it, switched it to Xbox mode, and restarted Halo. The menus changed to Xbox button prompts, and the controller behaved like a gamepad instead of a mouse.</p>
-    <img class="blog-inline-img" src="https://i.ytimg.com/vi/TG4r_01_mgA/maxresdefault.jpg" alt="Halo Campaign Evolved showing Xbox controller prompts during the Steam Controller test" loading="lazy">
+    <img class="blog-inline-img" src="assets/blog/controller-halo.webp" alt="Halo Campaign Evolved showing Xbox controller prompts during the Steam Controller test" loading="lazy">
     <p>You can see the broader controller test in <a href="https://www.youtube.com/watch?v=UsmNnRveo6M" target="_blank" rel="noopener"><em>Can the Steam Controller ACTUALLY Replace a Mouse?</em></a>, the original OpenPuck research in <a href="https://www.youtube.com/watch?v=HAL4o5r1RxE" target="_blank" rel="noopener">the July build recap stream</a>, and the controller running through Halo in <a href="https://www.youtube.com/watch?v=TG4r_01_mgA" target="_blank" rel="noopener">the full Halo stream</a>.</p>
 
     <h2>Then the Series X Said No</h2>
     <p>I initially hoped the same XInput mode would carry straight over to the console. It did not. That failure exposed the real distinction: looking like an Xbox controller to a Windows game is not the same as satisfying the authentication expected by a retail Xbox.</p>
-    <p>OpenPuck handled the Steam Controller's wireless link and converted its input into different USB controller modes. It did not provide the console-facing compatibility layer. For that, I added the second adapter: a <a href="https://www.mayflash.com/product/magic_x.html" target="_blank" rel="noopener">Mayflash Magic-X</a>.</p>
+    <p>OpenPuck handled the Steam Controller's wireless link and converted its input into different USB controller modes. It did not provide the console-facing compatibility layer. For that, I added the second adapter: a <a href="https://www.mayflash.com/product/showproduct.php?id=51" target="_blank" rel="noopener">Mayflash Magic-X</a>.</p>
 
     <h2>The Working Two-Adapter Chain</h2>
-    <p><strong>Steam Controller &rarr; OpenPuck in persistent PS3 mode &rarr; Magic-X in blue Xbox mode &rarr; Xbox Series X</strong></p>
+    <p><strong>Steam Controller → OpenPuck in persistent PS3 mode → Magic-X in blue Xbox mode → Xbox Series X</strong></p>
     <img class="blog-inline-img" src="assets/blog/steam-controller/xbox-series-x-working-setup.png" alt="Verified retail Xbox setup showing OpenPuck, persistent PS3 mode, Magic-X, and the complete adapter stack" loading="lazy">
     <p>The mode matters. OpenPuck's Xbox 360 mode still failed through Magic-X. Persistent PS3 mode worked because Magic-X accepts a wired DualShock 3 controller and converts that input into the Xbox-compatible protocol, including console authentication.</p>
     <p>The result is a working Steam Controller on a retail Xbox Series X. OpenPuck keeps the controller connection wireless, while Magic-X handles compatibility with the console.</p>
@@ -1668,7 +923,7 @@
     <p>The two adapters used for the Series X setup are:</p>
     <ul>
       <li><a href="https://www.adafruit.com/product/5199" target="_blank" rel="noopener">Adafruit product 5199 / Raytac MDBT50Q-RX</a>, the programmable USB receiver running OpenPuck</li>
-      <li><a href="https://www.mayflash.com/product/magic_x.html" target="_blank" rel="noopener">Mayflash Magic-X</a>, the adapter providing the Xbox-compatible side of the chain</li>
+      <li><a href="https://www.mayflash.com/product/showproduct.php?id=51" target="_blank" rel="noopener">Mayflash Magic-X</a>, the adapter providing the Xbox-compatible side of the chain</li>
     </ul>
     <p>The software and firmware projects behind the two setup paths are:</p>
     <ul>
@@ -1690,7 +945,7 @@
   <template id="post-1">
     <time datetime="2025-05-24">May 24, 2025</time>
     <h1>Vibe Coding + Software Engineering: A Partnership, Not a Competition</h1>
-    <img class="blog-hero-img" src="https://images.squarespace-cdn.com/content/v1/5f29c42a3868f93715346525/1748074847558-PBSW9BNID7RB9H68H2EQ/vibe-coding.png" alt="Vibe Coding illustration">
+    <img class="blog-hero-img" src="assets/blog/vibe-coding.webp" alt="Vibe Coding illustration">
     <p>I'm hoping we can move past the "<em>true vibe coding means you don't care about the code</em>" debates.</p>
     <p>I find two things to be true:</p>
     <ol>
@@ -1708,9 +963,9 @@
     <p>Ultimately, each implementation hit a wall and just never quite got to a functioning bootstrap using this complex stack.</p>
     <p>With Opus 4, Claude was able to fully deliver on the task.</p>
     <ol>
-      <li><strong>Generated the project plan</strong> - Result of a simple prompt:<br><br>&ldquo;Think very deeply and research as needed to come up with a plan to build an entire full stack, monolithic, hello world, web app using this stack: - React TypeScript frontend with Vite - FastAPI Python backend - Better Auth authentication service - Docker Compose for local development - Ready for deployment to Azure - PostgreSQL database and Redis cache - Shadcn for the UI components. We want absolutely minimal features so that this project can act as a bootstrap for any app in the future: - Signup and login - Persist some basic user data - Persist some basic global data that any logged-in user can mutate (for example a counter that anyone can click to count up)&rdquo;</li>
+      <li><strong>Generated the project plan</strong> - Result of a simple prompt:<br><br>“Think very deeply and research as needed to come up with a plan to build an entire full stack, monolithic, hello world, web app using this stack: - React TypeScript frontend with Vite - FastAPI Python backend - Better Auth authentication service - Docker Compose for local development - Ready for deployment to Azure - PostgreSQL database and Redis cache - Shadcn for the UI components. We want absolutely minimal features so that this project can act as a bootstrap for any app in the future: - Signup and login - Persist some basic user data - Persist some basic global data that any logged-in user can mutate (for example a counter that anyone can click to count up)”</li>
       <li><strong>Generated the project</strong> - The result of a session that was literally 1% away from compacting.</li>
-      <li><strong>&ldquo;No, really, there is a library called Better Auth&rdquo;</strong> - This was the trickiest part for past attempts, but Opus 4 mostly got the idea after this one session.</li>
+      <li><strong>“No, really, there is a library called Better Auth”</strong> - This was the trickiest part for past attempts, but Opus 4 mostly got the idea after this one session.</li>
       <li><strong>Implement the remainder of real auth</strong> - And now we have the full stack running as expected (locally) with this session.</li>
     </ol>
     <h2>Are Vibes All We Need?</h2>
@@ -1720,29 +975,29 @@
     <p>And lastly, there's no reason I (or you, or any other software engineer) couldn't write and edit the code alongside Claude (or whatever Genie you choose). You can go as slow or as fast as you're comfortable with. You can break things down to the tiniest of steps or yolo it with big sweeping changes that you then shape to your liking.</p>
     <p>What I'm saying is, there's no need to fear vibing AND there's plenty of engineering to be done.</p>
     <h2>Still Foggy</h2>
-    <p>Take my take with a pinch of salt. Everything is changing rapidly and no one can say for sure where we'll end up once the fog clears. My gut tells me to keep an open mind and not to stick to dogmatic &ldquo;truths&rdquo; of the past when it comes to software engineering best practices. While it also is telling me that what got me here is going to help me even if the exact practices change.</p>
+    <p>Take my take with a pinch of salt. Everything is changing rapidly and no one can say for sure where we'll end up once the fog clears. My gut tells me to keep an open mind and not to stick to dogmatic “truths” of the past when it comes to software engineering best practices. While it also is telling me that what got me here is going to help me even if the exact practices change.</p>
   </template>
 
   <template id="post-2">
     <time datetime="2025-05-09">May 9, 2025</time>
     <h1>The Fog of Now: Living Through the AI Revolution</h1>
-    <img class="blog-hero-img" src="https://images.squarespace-cdn.com/content/v1/5f29c42a3868f93715346525/1746806620262-7GZ8VH051P3N88GLRDHZ/ChatGPT+Image+May+9%2C+2025%2C+11_02_19+AM.png" alt="The Fog of Now">
+    <img class="blog-hero-img" src="assets/blog/fog.webp" alt="The Fog of Now">
     <p>Growing up near Seattle, I used to think I missed the big waves. The personal computer boom. Microsoft exploding. The dot-com frenzy. I got into computers just after all that, on a brand-new HP running Windows ME, right when Napster was taking off. Just enough to feel the magic, but not early enough to ride the first wave.</p>
-    <img class="blog-inline-img" src="https://images.squarespace-cdn.com/content/v1/5f29c42a3868f93715346525/7b1037e9-4d13-4bab-9fd2-9b2739762255/Windows_ME_desktop.png" alt="Windows ME desktop">
-    <p>But now, with Gen AI, vibe coding, and agent workflows taking off, I'm realizing something. This is our wave. This is our moment. We're right in the thick of it &#x1F636;&#x200D;&#x1F32B;&#xFE0F;, even if we can't see where it's all going.</p>
+    <img class="blog-inline-img" src="assets/blog/windows-me.webp" alt="Windows ME desktop">
+    <p>But now, with Gen AI, vibe coding, and agent workflows taking off, I'm realizing something. This is our wave. This is our moment. We're right in the thick of it 😶‍🌫️, even if we can't see where it's all going.</p>
     <p>The funny thing is, no matter what future actually plays out, it's going to feel obvious in hindsight. If things go great, people will say they saw it coming. If it all burns down, same story. The signs were there. We warned you.</p>
     <p>Right now, we're flooded with predictions. Total job loss. The end of creativity. AI paperclipping the planet. But also a boom in productivity. A new kind of economy. Better tools. Safer systems. All of these futures are on the table.</p>
-    <p>What's likely is that we land somewhere in between. Artists, writers, and developers are already feeling the shift. Their work is being reshaped. Some jobs will disappear. Others will evolve. And entirely new ones will emerge. Think less &ldquo;mass unemployment&rdquo; and more &ldquo;reorg of human output.&rdquo;</p>
+    <p>What's likely is that we land somewhere in between. Artists, writers, and developers are already feeling the shift. Their work is being reshaped. Some jobs will disappear. Others will evolve. And entirely new ones will emerge. Think less “mass unemployment” and more “reorg of human output.”</p>
     <p>In programming, I think we're going to see something interesting. Agents might write more of the code, but they'll still need us to guide them. The skill isn't going away. It's just going to look different. More critical thinking. More product alignment. Less keyboard grinding. And maybe the same shift happens in product management too. Those roles start to blur.</p>
-    <p>And when that happens, people will look back and say, &ldquo;Of course. That was always going to happen.&rdquo; Same way they talk about the internet, or the smartphone, or any tech shift that rewrote the rules while everyone was busy arguing about it.</p>
+    <p>And when that happens, people will look back and say, “Of course. That was always going to happen.” Same way they talk about the internet, or the smartphone, or any tech shift that rewrote the rules while everyone was busy arguing about it.</p>
     <p>So yeah, the fog is real. But I want to be in it. I want to help shape what's next, not just watch it unfold.</p>
-    <p>Because when the fog lifts, I don't want to say &ldquo;I knew it.&rdquo; I want to say &ldquo;I was there.&rdquo;</p>
+    <p>Because when the fog lifts, I don't want to say “I knew it.” I want to say “I was there.”</p>
   </template>
 
   <template id="post-3">
     <time datetime="2024-03-13">March 13, 2024</time>
     <h1>Exploring Curiosities with ChatGPT: The Judgment-Free Path to Understanding</h1>
-    <img class="blog-hero-img" src="https://images.squarespace-cdn.com/content/v1/5f29c42a3868f93715346525/1710390660339-KU1PVM3PNS2RX6B6K1JX/IMG_1964.jpeg" alt="Exploring Curiosities with ChatGPT">
+    <img class="blog-hero-img" src="assets/blog/curiosities.webp" alt="Exploring Curiosities with ChatGPT">
     <h2>Judgment Free</h2>
     <p>One of my favorite uses for ChatGPT is leveraging it as a judgment-free tool to fill in gaps in my understanding, especially about topics I feel I should know already. There's something uniquely comforting about asking questions without fear of embarrassment.</p>
     <h2>UUID Mystery</h2>
@@ -1750,11 +1005,11 @@
     <p>In theory, duplicates are indeed possible with v4 UUIDs, but the sheer volume of unique possibilities makes this incredibly unlikely. This concept initially seemed counterintuitive. Why risk any chance of duplication? Yet, in scenarios demanding less than absolute certainty, the statistical improbability of such an event becomes clear and acceptable.</p>
     <h2>ChatGPT to the Rescue</h2>
     <p>ChatGPT helped break this down into a more digestible explanation: the realm of UUIDs encompasses 340 undecillion possible combinations. That's 340 followed by 36 zeros, an almost unfathomable number, illustrating the vastness of the UUID space. To me that was still too many zeros to truly understand. That's when I had ChatGPT break it down even further:</p>
-    <blockquote>&ldquo;340 undecillion in the American system, or to put it in a more descriptive way: <strong>340 million million million million million million million millions</strong>&rdquo;</blockquote>
+    <blockquote>“340 undecillion in the American system, or to put it in a more descriptive way: <strong>340 million million million million million million million millions</strong>”</blockquote>
     <p>This final break down helped me truly visualize the extremely low odds of generating a duplicate.</p>
     <h2>My Ending</h2>
     <p>I love using Gen AI this way. Its ability to simplify complex information and address my questions without judgment really allows me to comfortably explore and understand random things like this.</p>
-    <p>I wasn't quite sure the best way to end this so I ask ChatGPT to wrap it up on an exciting note, but without too much cheesiness. I think it failed, but it's also too good not to share &#x1F602;</p>
+    <p>I wasn't quite sure the best way to end this so I ask ChatGPT to wrap it up on an exciting note, but without too much cheesiness. I think it failed, but it's also too good not to share 😂</p>
     <h2>ChatGPT's Ending</h2>
     <h3>Embracing Endless Possibilities</h3>
     <p>This journey into the depths of seemingly mundane topics, like the intricacies of UUIDs, underscores a profound realization: the pursuit of knowledge, no matter how esoteric, can be both exhilarating and profoundly rewarding. With tools like ChatGPT, we stand on the brink of a new frontier in learning, where questions are met with patience, curiosity is nurtured, and every answer leads to deeper understanding and more questions.</p>
@@ -1766,7 +1021,7 @@
     <time datetime="2023-10-29">October 29, 2023</time>
     <h1>Thom Clanzy's Software Engineering Conductor</h1>
     <h2>The Need for a Conductor in Large Projects</h2>
-    <p>I've long had this unrefined idea that large projects need a &ldquo;conductor&rdquo; role - someone to connect the dots. Picture this: someone announces in one Slack channel that their shiny new feature is now live. A week later, another person mentions in a meeting that they are working on creating that very same feature, unaware it already exists. Who bridges the gap between the two?</p>
+    <p>I've long had this unrefined idea that large projects need a “conductor” role - someone to connect the dots. Picture this: someone announces in one Slack channel that their shiny new feature is now live. A week later, another person mentions in a meeting that they are working on creating that very same feature, unaware it already exists. Who bridges the gap between the two?</p>
     <p>Or in another example: In a team lead meeting, a decision is made. Perhaps it's documented somewhere, and all leads are expected to disseminate this information to their teams, ensuring that the decision is implemented. Yet, weeks later, it becomes evident that several teams never received the memo. Who identifies this oversight and ensures that everyone is on the same page?</p>
     <h2>Dissecting Communication Challenges</h2>
     <p>These two scenarios are mere illustrations of a broader problem. In reality, such communication hiccups occur multiple times daily in varying forms, especially on sizable projects involving dozens of individuals. One might argue against these examples, questioning where the fault lies: with the original team, the second team, the leads, or even the structure of the meetings themselves. While my examples might seem imperfect, they serve their purpose. They highlight that a single communication error can stem from various sources or be addressed in numerous ways. Furthermore, these are just instances - the types of communication challenges that arise in a large project are vast and varied.</p>
@@ -1781,7 +1036,7 @@
     <p>SPLINTER CELL</p>
     <h3>REDEFINED</h3>
     <p>How an unlikely crew of inexperienced game developers created one of gaming's stealth icons BY NOLAN GOOD</p>
-    <p>It's a great read for the story of how various elements converged to create a perfect storm for creativity and success. Specifically though, the dot I'm trying to connect is from a part of the article where it discusses how a game designer named Nathan Wolff organized the work of many as it related to game mechanics. Essentially, Wolff created what is known as a Design Bible. He wrote docs on every one of those gadgets, items, and interactions detailing their significance within the game and potential use cases. Then each element in these docs was made available to all teams in a central place, physical boards in a &ldquo;War Room&rdquo;. Teams then mapped out these elements as they applied to the game, ensuring a balanced distribution of these ideas throughout the game's narrative.</p>
+    <p>It's a great read for the story of how various elements converged to create a perfect storm for creativity and success. Specifically though, the dot I'm trying to connect is from a part of the article where it discusses how a game designer named Nathan Wolff organized the work of many as it related to game mechanics. Essentially, Wolff created what is known as a Design Bible. He wrote docs on every one of those gadgets, items, and interactions detailing their significance within the game and potential use cases. Then each element in these docs was made available to all teams in a central place, physical boards in a “War Room”. Teams then mapped out these elements as they applied to the game, ensuring a balanced distribution of these ideas throughout the game's narrative.</p>
     <h2>Connecting the Dots</h2>
     <p>Maybe the connection between what Nathan Wolf did on the first Splinter Cell game project and what I believe a conductor would do on a modern software project is not completely clear. Yet, think about how Nathan must have gone about collecting the data, probing teams for details, and discovering connections between one team's choices and another team's choices. By being the go-between, with a specific purpose of connecting dots, Nathan Wolff was playing the conductor role. I'd contend that without such a role, Tom Clancy's Splinter Cell may never have shipped or at least not in the award-winning state that it did.</p>
     <p>Let me know what you think about the concept of a Conductor and how you might refine this idea further.</p>
@@ -1790,94 +1045,12 @@
   <template id="post-5">
     <time datetime="2023-09-10">September 10, 2023</time>
     <h1>Be Humble!</h1>
-    <p>As a consultant who has something to prove, it's easy to fall into the trap of overconfidence. I must admit that presenting myself as more than I was in my earlier days worked well. The &ldquo;fake it till you make it&rdquo; mindset got me far when I was a newer software engineer and again when I first started as a hands-on consultant. What I learned, though, is that you don't have to know it all. Even more than that, clients (and teammates in general) hate a know-it-all.</p>
+    <p>As a consultant who has something to prove, it's easy to fall into the trap of overconfidence. I must admit that presenting myself as more than I was in my earlier days worked well. The “fake it till you make it” mindset got me far when I was a newer software engineer and again when I first started as a hands-on consultant. What I learned, though, is that you don't have to know it all. Even more than that, clients (and teammates in general) hate a know-it-all.</p>
     <p>People aren't looking for someone who has an answer for everything. In my experience, others actually appreciate someone who readily admits where their expertise ends. How is this possible? Don't clients pay for the best and expect exactly that? Well easy, they will gladly pay for someone who has gaps in their knowledge if that person is honest, hungry, and hardworking. More than that, they want someone who can work well with others to actually deliver!</p>
     <p>Being humble isn't about being unconfident in what you know. We're all still expected to be strong willed. We should use our experience and actual expertise to ensure things are done well. Otherwise, what good is being the expert in your field if nobody supports and follows you when you actually know what you're talking about?</p>
     <p>For me, being humble means I'm open to the fact that I might or might not have the best solution for any given problem. If I am right, I want all the support I can get to implement my ideas. If I'm wrong, I want others to feel like they can step in and try it their way.</p>
-    <p>In the end, delivering high quality software takes a team. Alienating your teammates, by always trying to prove you know better than everyone else, is not a recipe for success. At least not in my humble opinion &#x1F609;!</p>
+    <p>In the end, delivering high quality software takes a team. Alienating your teammates, by always trying to prove you know better than everyone else, is not a recipe for success. At least not in my humble opinion 😉!</p>
   </template>
 
-  <!-- ======== COMMUNITY BANNER ======== -->
-  <div class="community-banner">
-    <div class="community-inner fade-in">
-      <span class="section-label">// Join the Dojo</span>
-      <h2>Watch &amp; Hang Out</h2>
-      <p>New videos on YouTube, live chat in Discord. If you're into AI-driven dev, agent workflows, or game building, come say hi.</p>
-      <div class="community-cta-row">
-        <a href="https://www.youtube.com/@RandroidsDojo?sub_confirmation=1" target="_blank" rel="noopener" class="btn-community btn-youtube">
-          <svg class="btn-community-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-          <span class="btn-community-text">
-            <span class="btn-community-label">Subscribe on YouTube</span>
-            <span class="btn-community-sub">@RandroidsDojo</span>
-          </span>
-        </a>
-        <a href="https://discord.gg/jkauy6hzs" target="_blank" rel="noopener" class="btn-community btn-discord">
-          <svg class="btn-community-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
-          <span class="btn-community-text">
-            <span class="btn-community-label">Join the Discord</span>
-            <span class="btn-community-sub">discord.gg/jkauy6hzs</span>
-          </span>
-        </a>
-      </div>
-    </div>
-  </div>
-
-  <!-- ======== CTA BANNER ======== -->
-  <div class="featured-banner">
-    <div class="featured-inner fade-in">
-      <h2>Built by Humans &amp; Agents</h2>
-      <p>Every project in this portfolio was built with AI agents in the loop - from mob-programming 3D games with 8 agents to writing Godot automation frameworks. See how the sausage gets made.</p>
-      <a href="https://github.com/Randroids-Dojo" target="_blank" rel="noopener" class="btn-primary">
-        Explore on GitHub
-        <span>&rarr;</span>
-      </a>
-    </div>
-  </div>
-
-  <!-- ======== FOOTER ======== -->
-  <footer class="footer">
-    <div class="footer-inner">
-      <span class="footer-copy">&copy; 2026 Randroid's Dojo</span>
-      <div class="footer-links">
-        <a href="https://github.com/Randroids-Dojo" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://www.youtube.com/@RandroidsDojo?sub_confirmation=1" target="_blank" rel="noopener">YouTube</a>
-        <a href="https://discord.gg/jkauy6hzs" target="_blank" rel="noopener">Discord</a>
-      </div>
-    </div>
-  </footer>
-
-  <!-- ======== FLOATING FEEDBACK BUTTON ======== -->
-  <button class="fab" id="fab" aria-label="Send feedback">
-    <svg class="fab-icon fab-icon-msg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
-    </svg>
-    <svg class="fab-icon fab-icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
-    </svg>
-  </button>
-
-  <div class="feedback-panel" id="feedbackPanel">
-    <div class="feedback-header">
-      <span class="feedback-label">// Say hello or send feedback</span>
-    </div>
-    <form class="feedback-form" id="feedbackForm">
-      <input type="text" class="feedback-input" id="feedbackName" placeholder="Your name (optional)" autocomplete="off">
-      <textarea class="feedback-textarea" id="feedbackMessage" placeholder="What's on your mind?" rows="4" required></textarea>
-      <button type="submit" class="feedback-submit" id="feedbackSubmit">
-        <span class="feedback-submit-label">Send Feedback</span>
-        <span class="feedback-submit-sending">Sending...</span>
-        <svg class="feedback-submit-arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-      </button>
-      <span class="feedback-hint">Your message will be posted as a GitHub issue</span>
-    </form>
-    <div class="feedback-success" id="feedbackSuccess">
-      <div class="feedback-success-icon">&#10003;</div>
-      <p class="feedback-success-text">Thanks for the feedback!</p>
-      <p class="feedback-success-sub">Your message has been submitted.</p>
-    </div>
-  </div>
-
-  <script src="main.js"></script>
-  <script src="easter-egg.js"></script>
 </body>
 </html>

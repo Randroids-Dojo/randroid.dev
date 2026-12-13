@@ -1,0 +1,279 @@
+// Run with node scripts/build-stories.mjs. No runtime or installation needed on the host.
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { stories, subscribe, discord, keepsies } from './stories.mjs';
+
+const origin = 'https://randroid.dev/';
+const base = fileURLToPath(new URL('../', import.meta.url));
+const read = path => readFileSync(base + path, 'utf8');
+const output = (path, html) => {
+  if (!process.argv.includes('--check')) writeFileSync(base + path, html);
+  else if (read(path) !== html) throw new Error(`Rebuild ${path} with node scripts/build-stories.mjs`);
+};
+const esc = text => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+const link = story => 'stories/' + story.id + '.html';
+const url = story => origin + link(story);
+const date = story => new Date(story.date + 'T00:00:00Z');
+const readable = story => date(story).toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+const get = id => {
+  const item = stories.find(s => s.id === id);
+  if (!item) throw new Error('Unknown story ' + id);
+  return item;
+};
+
+const icons = {
+  broadcast: '<svg aria-hidden="true" viewBox="0 0 56 36"><circle cx="28" cy="18" r="7"/><path d="M15 7q-9 11 0 22M41 7q9 11 0 22M9 2Q-4 18 9 34M47 2q13 16 0 32" fill="none" stroke="currentColor" stroke-width="4.5"/></svg>',
+  speaker: '<svg viewBox="0 0 30 24" aria-hidden="true"><path d="M2 7h6l8-6v22l-8-6H2z"/><path d="M20 7q4 5 0 10m4-14q8 9 0 18" stroke="currentColor" fill="none" stroke-width="2.4"/></svg>',
+  next: '<span aria-hidden="true">→</span>',
+  out: '<span aria-hidden="true">↗</span>',
+};
+const photo = (name, alt, prefix = '', loading = 'lazy') => {
+  const path = `assets/station/${name}.webp`;
+  if (!existsSync(base + path)) throw new Error('Missing ' + path);
+  return `<img src="${prefix}${path}" alt="${esc(alt)}" loading="${loading}">`;
+};
+function artwork(story, prefix = '', loading = 'lazy') {
+  if (story.art === 'fish') {
+    return `<button class="aquarium" type="button">
+            <span class="bubbles" aria-hidden="true"></span>
+            ${photo('goldfish', story.alt, prefix, loading)}
+            <span class="sr-only">Play the next goldfish voice clip. </span>
+            <span class="fish-voice" aria-live="polite">${icons.speaker}<span>Tap to hear me</span></span>
+          </button>
+          <audio class="fish-audio" preload="none"></audio>`;
+  }
+  if (story.art === 'revision' || story.art === 'recipes') {
+    const values = story.art === 'revision' ? ['33', '38'] : ['76,964', '10'];
+    return `<div class="drawing ${story.art}" role="img" aria-label="${esc(story.alt)}"><b>${values[0]}</b><i>${values[1]}</i></div>`;
+  }
+  return photo(story.art, story.alt, prefix, loading);
+}
+
+function feature(story) {
+  return `      <article class="feature">
+        <a class="feature-print art" href="${link(story)}" tabindex="-1" aria-hidden="true">
+          ${artwork(story)}
+        </a>
+        <div class="copy">
+          <p class="mono kicker">${esc(story.section)}</p>
+          <h2><a href="${link(story)}">${esc(story.title)}</a></h2>
+          <p>${esc(story.intro)}</p>
+          <div class="story-links">
+            <a class="stamp" href="${link(story)}">${story.id === 'finding-players' ? 'Read &amp; play' : 'Read the story'} ${icons.next}</a>
+            ${story.id === 'finding-players' ? `<a class="text-link" href="${esc(keepsies)}" target="_blank" rel="noopener">Play Keepsies ${icons.out}</a>` : ''}
+          </div>
+        </div>
+      </article>`;
+}
+function highlight(s) {
+  const media = s.art === 'fish' ? artwork(s) :
+    `<a class="art" href="${link(s)}" aria-hidden="true" tabindex="-1">${artwork(s)}</a>`;
+  return `        <article class="highlight">
+          ${media}
+          <p class="mono">${esc(s.section)}</p>
+          <h3><a href="${link(s)}">${esc(s.title)} ${icons.next}</a></h3>
+          <p>${esc(s.intro)}</p>
+        </article>`;
+}
+function listing(s) {
+  const pic = s.art === 'fish' ? photo('goldfish', s.alt) : artwork(s);
+  return `          <li><a class="story-entry" href="${link(s)}">
+            <div class="thumb ${s.art}-art" aria-hidden="true">${pic}</div>
+            <div><span class="mono">${esc(s.section)}</span><h3>${esc(s.title)}</h3></div>
+            ${icons.next}
+          </a></li>`;
+}
+function front() {
+  return `${feature(stories[0])}
+      <div class="highlights">
+${stories.slice(1, 3).map(highlight).join('\n')}
+      </div>
+      <div class="more-header">
+        <h2>More stories</h2>
+        <button type="button" id="shuffle" hidden>
+          <svg viewBox="0 0 24 22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M1 5h2q4 0 9 7t8 6h2m-5-4 5 4-5 4M1 18h2q3 0 6-4m4-6q3-4 6-4h3m-5-4 5 4-5 4"/></svg>
+          Surprise me
+        </button>
+      </div>
+      <ul class="more-stories">
+${stories.slice(3).map(listing).join('\n')}
+      </ul>`;
+}
+
+function blindPick() {
+  const cards = [
+    ['penguin', 'Penguin chick', 'You picked the penguin chick. I get to keep my axolotl.'],
+    ['axolotl', 'Axolotl', 'You got my axolotl. Rematch?'],
+    ['lamb', 'Lamb', 'You picked the lamb. That was close. My axolotl stays with me.'],
+  ];
+  return `<section id="pick" aria-label="A sample hand of Keepsies" hidden>
+          <h2>Pick one.</h2>
+          <p class="sample">A demo hand. Your real collection stays the same.</p>
+          <div class="handful">
+            ${cards.map(([image, animal, result]) => `<button type="button" data-result="${esc(result)}">
+              <span class="inner-card">
+                <span class="back" aria-hidden="true">Keepsies</span>
+                ${photo(image, animal, '../')}
+              </span>
+            </button>`).join('\n            ')}
+          </div>
+          <p class="result" role="status"></p>
+          <button type="button" class="deal text-link" hidden>Shuffle and try again</button>
+        </section>`;
+}
+
+function paragraphs(story, prefix) {
+  return story.body.map(p => {
+    if (typeof p === 'string') return `<p>${esc(p)}</p>`;
+    if (p.demo === 'pick') {
+      if (prefix === origin) return `<p><a href="${url(story)}#pick">Try a sample hand on randroid.dev</a></p>`;
+      return blindPick();
+    }
+    if (p.aside) return `<blockquote>${esc(p.aside)}</blockquote>`;
+    return `<figure>${photo(p.image, p.alt, prefix)}<figcaption>${esc(p.caption)}</figcaption></figure>`;
+  }).join('\n        ');
+}
+const actions = s => s.links.map(([title, href], i) =>
+  `<a class="${i ? 'text-link' : 'stamp'}" href="${esc(href)}" target="_blank" rel="noopener">${esc(title)} ${icons.out}</a>`
+).join('\n          ');
+
+function article(s) {
+  const next = get(s.next);
+  const shareImage = existsSync(base + 'assets/covers/' + s.id + '.jpg')
+    ? 'assets/covers/' + s.id + '.jpg' : 'assets/station/cover.jpg';
+  const pageTitle = s.title.length > 49 ? s.title : s.title + ' • Randroid’s Dojo TV';
+  const metadata = {
+    '@context': 'https://schema.org', '@type': 'BlogPosting',
+    headline: s.title, description: s.intro, datePublished: s.date,
+    mainEntityOfPage: url(s), image: origin + shareImage,
+    author: { '@type': 'Person', '@id': origin + '#randy', name: 'Randy Lutcavich', url: origin },
+  };
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${esc(pageTitle)}</title>
+  <meta name="description" content="${esc(s.intro)}">
+  <meta name="author" content="Randy Lutcavich">
+  <meta name="theme-color" content="#ebfa19">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="${url(s)}">
+  <meta property="og:title" content="${esc(s.title)}">
+  <meta property="og:description" content="${esc(s.intro)}">
+  <meta property="og:image" content="${origin}${shareImage}">
+  <meta property="og:image:alt" content="${esc(s.title)} • Randy Lutcavich">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="${url(s)}">
+  <link rel="alternate" type="application/rss+xml" title="Stories from Randroid’s Dojo" href="../feed.xml">
+  <link rel="icon" href="../assets/station/signal.svg">
+  <link rel="stylesheet" href="../styles.css">
+  <script type="application/ld+json">${JSON.stringify(metadata).replaceAll('<', '\\u003c')}</script>
+  <script src="../main.js" defer></script>
+</head>
+<body class="article-page">
+  <header>
+    <nav class="wrap" aria-label="Main">
+      <a class="station" href="../index.html">${icons.broadcast} Randroid.dev</a>
+      <a href="../index.html#stories">All stories</a>
+      <a href="${subscribe}" class="subscribe" target="_blank" rel="noopener" aria-label="Subscribe on YouTube">Subscribe ${icons.out}</a>
+    </nav>
+  </header>
+  <main>
+    <article>
+      <header class="article-title">
+        <p class="mono kicker">${esc(s.section)}</p>
+        <h1>${esc(s.title)}</h1>
+        <p class="intro">${esc(s.intro)}</p>
+        <div class="byline">
+          <a href="../index.html" rel="author"><span class="avatar"></span> Randy Lutcavich</a>
+          <time datetime="${s.date}">${readable(s)}</time>
+          <button class="share" type="button" hidden>Copy link</button>
+        </div>
+      </header>
+      <div class="article-print ${s.art}-art">
+        ${artwork(s, '../', 'eager')}
+      </div>
+      <div class="prose">
+        ${paragraphs(s, '../')}
+        ${s.links.length ? `<div class="story-links">
+          ${actions(s)}
+        </div>` : ''}
+        <p class="signature">Randy</p>
+      </div>
+    </article>
+    <aside class="article-outro">
+      <p class="mono">Over to you</p>
+      <h2>${esc(s.question)}</h2>
+      <a href="${discord}" class="text-link" target="_blank" rel="noopener">Tell me on Discord ${icons.out}</a>
+      <div class="story-links">
+        <a class="stamp" href="${subscribe}" target="_blank" rel="noopener">Subscribe on YouTube ${icons.out}</a>
+        <a class="text-link feed-link" href="../feed.xml">Get new stories by RSS</a>
+      </div>
+    </aside>
+    <a href="${next.id}.html" class="next-story">
+      <span class="mono">Read next</span>
+      <strong>${esc(next.title)} ${icons.next}</strong>
+    </a>
+  </main>
+  <footer class="wrap site-footer">
+    <a href="../index.html">← Dojo TV</a>
+    <a href="../index.html#stories">Stories</a>
+    <a href="../index.html#projects">Projects</a>
+    <a href="../index.html#follow">Follow Randy</a>
+  </footer>
+</body>
+</html>
+`;
+}
+
+function rssItem(s) {
+  const contents = [
+    `<p>${esc(s.intro)}</p>`,
+    ...(['fish', 'recipes', 'revision'].includes(s.art) ? [] : [artwork(s, origin, 'eager')]),
+    paragraphs(s, origin),
+    ...s.links.map(([label, href]) => `<p><a href="${esc(href)}">${esc(label)}</a></p>`),
+    `<p><a href="${url(s)}">${s.art === 'fish' ? 'Hear the fish' : 'Read on randroid.dev'}</a></p>`,
+  ].join('');
+  return `    <item>
+      <title>${esc(s.title)}</title>
+      <link>${url(s)}</link>
+      <guid isPermaLink="true">${url(s)}</guid>
+      <pubDate>${date(s).toUTCString()}</pubDate>
+      <dc:creator>Randy Lutcavich</dc:creator>
+      <description>${esc(contents)}</description>
+    </item>`;
+}
+
+function rss() {
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Randroid’s Dojo TV</title>
+    <link>${origin}</link>
+    <atom:link href="${origin}feed.xml" rel="self" type="application/rss+xml"/>
+    <description>Randy Lutcavich’s experiments with games, AI, gadgets and music.</description>
+    <language>en-US</language>
+    <lastBuildDate>${date(stories[0]).toUTCString()}</lastBuildDate>
+${stories.map(rssItem).join('\n')}
+  </channel>
+</rss>
+`;
+}
+
+if (new Set(stories.map(s => s.id)).size !== stories.length) throw new Error('Use a unique URL for every story');
+if (!process.argv.includes('--check')) mkdirSync(base + 'stories', { recursive: true });
+for (const [i, s] of stories.entries()) {
+  if (!/^[a-z0-9-]+$/.test(s.id) || !Number.isFinite(+date(s))) throw new Error('Invalid story ' + s.id);
+  if (i && s.date > stories[i - 1].date) throw new Error('Put the newest story first');
+  output(link(s), article(s).replace(/[ \t]+$/gm, ''));
+}
+
+const index = read('index.html');
+const markers = /<!-- Start stories -->[\s\S]*?<!-- End stories -->/;
+if (!markers.test(index)) throw new Error('Missing story markers in index.html');
+output('index.html', index.replace(markers, () => `<!-- Start stories -->\n${front()}\n      <!-- End stories -->`));
+output('feed.xml', rss());
+console.log(`${stories.length} stories, homepage and RSS feed ${process.argv.includes('--check') ? 'in sync' : 'written'}.`);

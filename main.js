@@ -1,399 +1,406 @@
-/* ============================================
-   RANDROID.DEV - Main Script
-   ============================================ */
-
-(function () {
+(() => {
   'use strict';
 
-  // --- Navbar hide/show on scroll ---
-  const nav = document.getElementById('nav');
-  let lastScrollY = 0;
-  let ticking = false;
+  const $ = (selector, root = document) => root.querySelector(selector);
+  const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+  const localAssets = (document.body.classList.contains('article-page') ? '../' : '') + 'assets/station/';
+  const isPlainClick = e => !e.metaKey && !e.altKey && !e.ctrlKey && !e.shiftKey && e.button === 0;
 
-  function updateNav() {
-    const currentY = window.scrollY;
-    if (currentY > lastScrollY && currentY > 100) {
-      nav.classList.add('hidden');
-    } else {
-      nav.classList.remove('hidden');
-    }
-    lastScrollY = currentY;
-    ticking = false;
+  // Don't keep a voice clip playing under a video or game.
+  function stopAudio() {
+    $$('.fish-audio').forEach(audio => audio.pause());
   }
 
-  window.addEventListener('scroll', function () {
-    if (!ticking) {
-      requestAnimationFrame(updateNav);
-      ticking = true;
-    }
+  function show(dialog) {
+    stopAudio();
+    dialog.showModal();
+    dialog.scrollTop = 0;
+  }
+
+  document.addEventListener('click', event => {
+    const dialog = event.target.closest('dialog');
+    if (!dialog) return;
+    if (event.target.closest('[data-close]')) return dialog.close();
+    if (event.target !== dialog) return;
+    const { left, top, right, bottom } = dialog.getBoundingClientRect();
+    const { clientX: x, clientY: y } = event;
+    if (x < left || x > right || y < top || y > bottom) dialog.close();
   });
 
-  // --- Active nav link tracking ---
-  const sections = document.querySelectorAll('section[id]');
-  const navLinks = document.querySelectorAll('.nav-links a[data-section]');
-
-  function updateActiveLink() {
-    const scrollY = window.scrollY + 200;
-    sections.forEach(function (section) {
-      const top = section.offsetTop;
-      const height = section.offsetHeight;
-      const id = section.getAttribute('id');
-      if (scrollY >= top && scrollY < top + height) {
-        navLinks.forEach(function (link) {
-          link.classList.remove('active');
-          if (link.getAttribute('data-section') === id) {
-            link.classList.add('active');
-          }
-        });
+  // A copyable address is still available in browsers without clipboard permission.
+  async function copy(text, button) {
+    const label = button.textContent;
+    try {
+      await navigator.clipboard.writeText(text);
+      button.textContent = 'Copied!';
+      button.disabled = true;
+      setTimeout(() => {
+        button.textContent = label;
+        button.disabled = false;
+      }, 1800);
+    } catch {
+      const field = button.closest('dialog')?.querySelector('input');
+      if (field) {
+        field.focus();
+        field.select();
+        button.textContent = 'Select and copy above';
+      } else {
+        window.prompt('Copy this story link', text);
       }
-    });
+    }
   }
 
-  window.addEventListener('scroll', updateActiveLink);
-
-  // --- Mobile menu ---
-  const menuToggle = document.getElementById('menuToggle');
-  const mobileMenu = document.getElementById('mobileMenu');
-  const menuClose = document.getElementById('menuClose');
-  const mobileLinks = document.querySelectorAll('.mobile-link');
-
-  menuToggle.addEventListener('click', function () {
-    mobileMenu.classList.add('open');
-    document.body.style.overflow = 'hidden';
-  });
-
-  menuClose.addEventListener('click', closeMobileMenu);
-
-  mobileLinks.forEach(function (link) {
-    link.addEventListener('click', closeMobileMenu);
-  });
-
-  function closeMobileMenu() {
-    mobileMenu.classList.remove('open');
-    document.body.style.overflow = '';
+  function setupFeed() {
+    const dialog = document.createElement('dialog');
+    dialog.className = 'paper-dialog';
+    dialog.setAttribute('aria-labelledby', 'feed-title');
+    dialog.innerHTML = `
+      <div class="dialog-bar">
+        <h2 id="feed-title">Stories by RSS</h2>
+        <button type="button" data-close aria-label="Close RSS instructions">×</button>
+      </div>
+      <div class="dialog-body">
+        <p>Paste this address into your feed reader to get each new story, including the full text.</p>
+        <label>Feed address<input type="url" value="https://randroid.dev/feed.xml" readonly></label>
+        <button class="stamp" type="button" aria-live="polite">Copy feed address</button>
+        <a class="text-link">Open the feed</a>
+      </div>`;
+    document.body.append(dialog);
+    const field = $('input', dialog);
+    const button = $('.stamp', dialog);
+    field.addEventListener('click', () => field.select());
+    button.addEventListener('click', () => copy(field.value, button));
+    for (const link of $$('.feed-link')) {
+      link.addEventListener('click', event => {
+        if (!isPlainClick(event)) return;
+        event.preventDefault();
+        $('a', dialog).href = link.getAttribute('href');
+        show(dialog);
+      });
+    }
+    const share = $('.share');
+    if (share) {
+      share.hidden = false;
+      share.setAttribute('aria-live', 'polite');
+      share.addEventListener('click', () => copy($('link[rel="canonical"]').href, share));
+    }
   }
 
-  // --- Scroll-triggered fade-in animations ---
-  const observerOptions = {
-    root: null,
-    rootMargin: '0px 0px -60px 0px',
-    threshold: 0.1
-  };
-
-  const fadeObserver = new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-        fadeObserver.unobserve(entry.target);
-      }
+  function setupFish(button) {
+    const audio = button.nextElementSibling;
+    const fish = $('img', button);
+    const line = $('.fish-voice span', button);
+    const recordings = [
+      ['hello-1', 'Blub, blub, blub!'],
+      ['hungry-2', 'Time to feed the goldfish!'],
+      ['overfed-1', 'The goldfish is full. No more food!'],
+      ['happy-2', 'The goldfish loves clean water.'],
+    ];
+    let next = 0;
+    const rest = () => {
+      button.classList.remove('talking');
+      fish.src = localAssets + 'goldfish.webp';
+    };
+    audio.addEventListener('playing', () => {
+      button.classList.add('talking');
+      fish.src = localAssets + 'talk.webp';
     });
-  }, observerOptions);
-
-  document.querySelectorAll('.fade-in, .playable-card, .story-card, .blog-card').forEach(function (el) {
-    fadeObserver.observe(el);
-  });
-
-  // --- Hero stat counter animation ---
-  const statNumbers = document.querySelectorAll('.hero-stat-number[data-count]');
-  let statsAnimated = false;
-
-  function animateStats() {
-    if (statsAnimated) return;
-    statsAnimated = true;
-
-    statNumbers.forEach(function (el) {
-      const target = parseInt(el.getAttribute('data-count'), 10);
-      const duration = 1200;
-      const startTime = performance.now();
-
-      function tick(now) {
-        const elapsed = now - startTime;
-        const progress = Math.min(elapsed / duration, 1);
-        // Ease out cubic
-        const eased = 1 - Math.pow(1 - progress, 3);
-        el.textContent = Math.round(eased * target);
-        if (progress < 1) {
-          requestAnimationFrame(tick);
+    audio.addEventListener('pause', rest);
+    audio.addEventListener('ended', rest);
+    button.addEventListener('click', async () => {
+      const [file, text] = recordings[next];
+      next = (next + 1) % recordings.length;
+      audio.src = localAssets + file + '.mp3';
+      line.textContent = text;
+      try {
+        await audio.play();
+      } catch (error) {
+        if (error.name !== 'AbortError') {
+          rest();
+          line.textContent = 'Audio unavailable. Tap to retry.';
+          next = 0;
         }
       }
-
-      requestAnimationFrame(tick);
     });
   }
 
-  const heroObserver = new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
-      if (entry.isIntersecting) {
-        animateStats();
-        heroObserver.unobserve(entry.target);
+  function setupPick(section) {
+    const hand = $('.handful', section);
+    const cards = $$('button', hand);
+    const result = $('.result', section);
+    const again = $('.deal', section);
+    function deal() {
+      for (let i = cards.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [cards[i], cards[j]] = [cards[j], cards[i]];
+      }
+      hand.replaceChildren(...cards);
+      hand.classList.remove('revealed');
+      cards.forEach((card, i) => {
+        card.removeAttribute('aria-disabled');
+        card.classList.remove('chosen');
+        card.setAttribute('aria-label', 'Turn over Keepsies card ' + (i + 1));
+      });
+      result.textContent = '';
+      again.hidden = true;
+    }
+    cards.forEach(card => card.addEventListener('click', () => {
+      if (hand.classList.contains('revealed')) return;
+      card.classList.add('chosen');
+      hand.classList.add('revealed');
+      cards.forEach(c => {
+        c.setAttribute('aria-disabled', 'true');
+        c.setAttribute('aria-label', (c === card ? 'Your pick, ' : '') + 'Keepsies, ' + $('img', c).alt);
+      });
+      result.textContent = card.dataset.result;
+      again.hidden = false;
+    }));
+    again.addEventListener('click', () => {
+      deal();
+      cards[0].focus({preventScroll: true});
+    });
+    deal();
+    section.hidden = false;
+  }
+
+  function setupTV(hero) {
+    const poster = $('#host');
+    const theater = $('#theater');
+    const video = $('video', theater);
+    const action = $('#watch');
+    const buttons = $$('.dial button', hero);
+    const channels = [
+      {
+        picture: poster.getAttribute('src'), alt: poster.alt,
+        line: $('#tagline').textContent, caption: $('#channel').textContent,
+        name: $('#program-title').textContent, href: action.getAttribute('href'),
+      },
+      {
+        picture: localAssets + 'squirrel.webp', alt: 'Close up of the wide-eyed orange squirrel in the Keepsies music video.',
+        line: 'That’s not a squirrel.', caption: 'Ch 02  /  Music video  /  3:06',
+        name: 'I made a game on my phone.', href: 'https://youtu.be/ZikJ0NrjAEE',
+      },
+      {
+        picture: localAssets + 'muse.webp', alt: 'Randy filming his reflection in the Meta AI companion.',
+        line: 'I had to edit out my city.', caption: 'Ch 03  /  Gadget test  /  16:57',
+        name: 'I asked an AI where it lived.', href: 'https://youtu.be/EqU9WQeCKWg',
+      },
+    ];
+
+    buttons.forEach((button, i) => button.addEventListener('click', () => {
+      if (button.getAttribute('aria-pressed') === 'true') return;
+      const item = channels[i];
+      buttons.forEach((b, j) => b.setAttribute('aria-pressed', String(i === j)));
+      hero.dataset.channel = String(i + 1);
+      poster.src = item.picture;
+      poster.alt = item.alt;
+      $('#tagline').textContent = item.line;
+      $('#channel').textContent = item.caption;
+      $('#program-title').textContent = item.name;
+      action.href = item.href;
+      action.target = i ? '_blank' : '_self';
+      action.rel = 'noopener';
+      $('span', action).textContent = i ? 'YouTube ↗' : 'Watch trailer';
+      action.setAttribute('aria-label', i ? `Watch “${item.name}” on YouTube` : 'Watch trailer');
+      hero.classList.add('tuning');
+    }));
+    hero.addEventListener('animationend', () => hero.classList.remove('tuning'));
+    action.addEventListener('click', e => {
+      if (!isPlainClick(e) || hero.dataset.channel !== '1') return;
+      e.preventDefault();
+      if (!video.poster) video.poster = localAssets + 'trailer-start.jpg';
+      show(theater);
+      video.play().catch(() => {
+        // Native controls remain available if the browser blocks script playback.
+      });
+    });
+    const finish = () => {
+      video.pause();
+      video.currentTime = 0;
+      $('details', theater).open = false;
+    };
+    theater.addEventListener('close', finish);
+    window.addEventListener('pagehide', () => video.pause());
+  }
+
+  function setupArchive() {
+    const search = $('#search');
+    const groups = $$('.shelf').map(shelf => ({
+      shelf, count: $('.count', shelf), entries: $$('.entry', shelf),
+    }));
+    const key = text => text.toLowerCase().normalize('NFKD').replace(/[’']/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+    const sources = new Map($$('.entry').map(entry => [entry, key(entry.textContent)]));
+    let previous;
+    function filter() {
+      const query = key(search.value);
+      if (query && !previous) previous = groups.map(g => g.shelf.open);
+      let total = 0;
+      groups.forEach(({shelf, count, entries}, i) => {
+        let visible = 0;
+        for (const entry of entries) {
+          entry.hidden = !query.split(' ').every(term => sources.get(entry).includes(term));
+          if (!entry.hidden) visible++;
+        }
+        total += visible;
+        count.textContent = visible;
+        shelf.hidden = !visible;
+        if (query) shelf.open = visible > 0;
+        else if (previous) shelf.open = previous[i];
+      });
+      if (!query) previous = undefined;
+      $('#matches').textContent = query ? (total ? `${total} result${total === 1 ? '' : 's'}` : 'No matches. Try another title or a word like “puzzle”.') : '';
+    }
+    search.addEventListener('input', filter);
+    search.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        search.value = '';
+        filter();
       }
     });
-  }, { threshold: 0.5 });
+    const player = $('#player');
+    function play(title, href) {
+      const frame = document.createElement('iframe');
+      frame.src = href;
+      frame.title = title;
+      frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; fullscreen';
+      frame.allowFullscreen = true;
+      $('#game-name').textContent = title;
+      $('#pop-out').href = href;
+      player.append(frame);
+      show(player);
+    }
+    player.addEventListener('close', () => $('iframe', player)?.remove());
+    for (const anchor of $$('[data-embed]')) {
+      anchor.addEventListener('click', e => {
+        if (!isPlainClick(e)) return;
+        e.preventDefault();
+        play($('h3', anchor.closest('.entry')).textContent, anchor.href);
+      });
+    }
+    const visit = $('.visit');
+    visit.addEventListener('submit', e => {
+      e.preventDefault();
+      const value = visit.elements.home.value.toLowerCase();
+      if (!/^[a-z0-9_-]{1,20}$/.test(value)) return;
+      const card = visit.closest('.entry');
+      play($('h3', card).textContent, new URL('/' + value, card.dataset.url).href);
+    });
 
-  const heroStats = document.querySelector('.hero-stats');
-  if (heroStats) {
-    heroObserver.observe(heroStats);
-  }
-
-  // --- Stagger story card animations ---
-  const storyCards = document.querySelectorAll('.story-card');
-  const storyObserver = new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
-      if (entry.isIntersecting) {
-        // Find the index within currently visible batch
-        const card = entry.target;
-        const allCards = Array.from(storyCards);
-        const idx = allCards.indexOf(card);
-        const delay = (idx % 3) * 100; // stagger within rows of 3
-        card.style.transitionDelay = delay + 'ms';
-        card.classList.add('visible');
-        storyObserver.unobserve(card);
+    const reader = $('#reader');
+    const post = $('article', reader);
+    function route() {
+      const hash = location.hash;
+      const slug = /^#blog\/(post-\d+)$/.exec(hash)?.[1];
+      const template = slug && document.getElementById(slug);
+      if (template?.content) {
+        post.replaceChildren(template.content.cloneNode(true));
+        if (!reader.open) show(reader);
+        reader.scrollTop = 0;
+        return;
+      }
+      if (reader.open) reader.close();
+      if (['#play', '#tools', '#blog'].includes(hash)) {
+        search.value = '';
+        filter();
+        $(hash).open = true;
+        $(hash).scrollIntoView();
+      }
+    }
+    for (const anchor of $$('.blog-card a')) {
+      anchor.addEventListener('click', e => {
+        if (!isPlainClick(e)) return;
+        e.preventDefault();
+        history.pushState({archivePost: true}, '', anchor.hash);
+        route();
+      });
+    }
+    reader.addEventListener('close', () => {
+      post.replaceChildren();
+      if (!location.hash.startsWith('#blog/')) return;
+      if (history.state?.archivePost) history.back();
+      else {
+        history.replaceState(null, '', '#blog');
+        route();
       }
     });
-  }, { rootMargin: '0px 0px -40px 0px', threshold: 0.05 });
+    window.addEventListener('hashchange', route);
+    window.addEventListener('pageshow', () => { if (search.value) filter(); });
+    route();
+  }
 
-  storyCards.forEach(function (card) {
-    storyObserver.observe(card);
-  });
-
-  // --- Stagger playable card animations ---
-  const playableCards = document.querySelectorAll('.playable-card');
-  const playableObserver = new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-        playableObserver.unobserve(entry.target);
+  function setupFeedback() {
+    const link = $('#feedback');
+    const dialog = $('#feedback-panel');
+    const form = $('#feedback-form');
+    const status = $('#feedback-status');
+    const submit = $('button', form);
+    const message = form.elements.message;
+    link.addEventListener('click', event => {
+      if (!isPlainClick(event) || location.protocol === 'file:' || location.protocol === 'about:') return;
+      event.preventDefault();
+      if (form.hidden) {
+        form.hidden = false;
+        status.replaceChildren();
+      }
+      show(dialog);
+    });
+    message.addEventListener('input', () => message.setCustomValidity(''));
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      if (submit.disabled) return;
+      const name = form.elements.name.value.trim();
+      const text = message.value.trim();
+      if (!text) {
+        message.setCustomValidity('Enter a message first.');
+        message.reportValidity();
+        return;
+      }
+      submit.disabled = true;
+      submit.textContent = 'Posting…';
+      status.replaceChildren();
+      try {
+        const result = await fetch('/api/feedback', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({
+            title: name ? 'Site Feedback from ' + name : 'Site Feedback',
+            body: name ? text + '\n\n- ' + name : text,
+          }),
+        });
+        if (!result.ok) throw new Error('Feedback request failed');
+        const issue = await result.json();
+        if (!Number.isInteger(issue.number)) throw new Error('Missing issue number');
+        const receipt = document.createElement('a');
+        receipt.href = 'https://github.com/Randroids-Dojo/randroid.dev/issues/' + issue.number;
+        receipt.textContent = 'View issue #' + issue.number;
+        receipt.target = '_blank';
+        receipt.rel = 'noopener';
+        status.replaceChildren('Thanks for the feedback! ', receipt);
+        form.reset();
+        form.hidden = true;
+        $('[data-close]', dialog).focus();
+      } catch {
+        status.textContent = 'I couldn’t confirm your post. Your message is still here. Please check GitHub before trying again.';
+      } finally {
+        submit.disabled = false;
+        submit.textContent = 'Post public feedback';
       }
     });
-  }, { rootMargin: '0px 0px -40px 0px', threshold: 0.05 });
-
-  playableCards.forEach(function (card) {
-    playableObserver.observe(card);
-  });
-
-  // --- Blog reader overlay ---
-  var blogReader = document.getElementById('blogReader');
-  var blogReaderContent = document.getElementById('blogReaderContent');
-  var blogReaderBackdrop = document.getElementById('blogReaderBackdrop');
-  var blogReaderClose = document.getElementById('blogReaderClose');
-  var blogCards = document.querySelectorAll('.blog-card[data-post]');
-
-  function openBlogPost(postId) {
-    var template = document.getElementById(postId);
-    if (!template) return;
-
-    blogReaderContent.innerHTML = template.innerHTML;
-    blogReader.classList.add('open');
-    document.body.style.overflow = 'hidden';
-
-    // Scroll the reader panel back to top
-    var scrollEl = blogReader.querySelector('.blog-reader-scroll');
-    if (scrollEl) scrollEl.scrollTop = 0;
   }
 
-  function closeBlogReaderUI() {
-    blogReader.classList.remove('open');
-    document.body.style.overflow = '';
-    // Wait for close animation to clear content
-    setTimeout(function () {
-      if (!blogReader.classList.contains('open')) {
-        blogReaderContent.innerHTML = '';
-      }
-    }, 500);
-  }
-
-  blogCards.forEach(function (card) {
-    card.addEventListener('click', function () {
-      var postId = card.getAttribute('data-post');
-      openBlogPost(postId);
-      history.pushState(null, '', '#blog/' + postId);
+  setupFeed();
+  $$('.aquarium').forEach(setupFish);
+  if ($('#pick')) setupPick($('#pick'));
+  window.addEventListener('pagehide', stopAudio);
+  if ($('#hero')) {
+    setupTV($('#hero'));
+    setupArchive();
+    setupFeedback();
+    const shuffle = $('#shuffle');
+    const choices = [...new Set($$('#stories a[href^="stories/"]').map(a => a.href))];
+    shuffle.hidden = false;
+    shuffle.addEventListener('click', () => {
+      location.assign(choices[Math.floor(Math.random() * choices.length)]);
     });
-  });
-
-  function closeBlogReader() {
-    if (location.hash.indexOf('#blog/') === 0) {
-      history.back();
-    } else {
-      closeBlogReaderUI();
-    }
   }
-
-  blogReaderClose.addEventListener('click', closeBlogReader);
-  blogReaderBackdrop.addEventListener('click', closeBlogReader);
-
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && blogReader.classList.contains('open')) {
-      closeBlogReader();
-    }
-  });
-
-  // Handle browser back/forward for blog post deep links
-  window.addEventListener('popstate', function () {
-    var match = location.hash.match(/^#blog\/(post-\d+)$/);
-    if (match) {
-      openBlogPost(match[1]);
-    } else if (blogReader.classList.contains('open')) {
-      closeBlogReaderUI();
-    }
-  });
-
-  // Open blog post from URL hash on initial page load
-  var initialMatch = location.hash.match(/^#blog\/(post-\d+)$/);
-  if (initialMatch) {
-    openBlogPost(initialMatch[1]);
-  }
-
-  // --- Floating feedback button ---
-  var fab = document.getElementById('fab');
-  var feedbackPanel = document.getElementById('feedbackPanel');
-  var feedbackForm = document.getElementById('feedbackForm');
-
-  function toggleFeedback() {
-    var isOpen = fab.classList.toggle('open');
-    feedbackPanel.classList.toggle('open', isOpen);
-    if (isOpen) {
-      document.getElementById('feedbackMessage').focus();
-    }
-  }
-
-  fab.addEventListener('click', toggleFeedback);
-
-  // Close feedback panel when clicking outside
-  document.addEventListener('click', function (e) {
-    if (!fab.contains(e.target) && !feedbackPanel.contains(e.target) && feedbackPanel.classList.contains('open')) {
-      fab.classList.remove('open');
-      feedbackPanel.classList.remove('open');
-    }
-  });
-
-  // Close feedback panel on Escape
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && feedbackPanel.classList.contains('open')) {
-      fab.classList.remove('open');
-      feedbackPanel.classList.remove('open');
-    }
-  });
-
-  var feedbackSubmit = document.getElementById('feedbackSubmit');
-  var feedbackSuccess = document.getElementById('feedbackSuccess');
-
-  feedbackForm.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var name = document.getElementById('feedbackName').value.trim();
-    var message = document.getElementById('feedbackMessage').value.trim();
-    if (!message) return;
-
-    var title = 'Site Feedback' + (name ? ' from ' + name : '');
-    var body = message + (name ? '\n\n- ' + name : '');
-
-    // Show sending state
-    feedbackSubmit.disabled = true;
-    feedbackSubmit.classList.add('sending');
-
-    fetch('/api/feedback', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ title: title, body: body })
-    })
-    .then(function (res) {
-      if (!res.ok) throw new Error('GitHub API returned ' + res.status);
-      return res.json();
-    })
-    .then(function () {
-      // Show success state
-      feedbackForm.style.display = 'none';
-      feedbackSuccess.classList.add('visible');
-      feedbackForm.reset();
-
-      // Reset after a delay
-      setTimeout(function () {
-        fab.classList.remove('open');
-        feedbackPanel.classList.remove('open');
-        // Reset states after close animation
-        setTimeout(function () {
-          feedbackForm.style.display = '';
-          feedbackSuccess.classList.remove('visible');
-          feedbackSubmit.disabled = false;
-          feedbackSubmit.classList.remove('sending');
-        }, 350);
-      }, 2000);
-    })
-    .catch(function () {
-      feedbackSubmit.disabled = false;
-      feedbackSubmit.classList.remove('sending');
-      feedbackSubmit.classList.add('error');
-      var label = feedbackSubmit.querySelector('.feedback-submit-label');
-      label.textContent = 'Failed - try again';
-      setTimeout(function () {
-        feedbackSubmit.classList.remove('error');
-        label.textContent = 'Send Feedback';
-      }, 3000);
-    });
-  });
-
-  // --- Mouse glow effect on story cards ---
-  storyCards.forEach(function (card) {
-    card.addEventListener('mousemove', function (e) {
-      const rect = card.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      const glow = card.querySelector('.story-card-glow');
-      if (glow) {
-        glow.style.left = (x - rect.width) + 'px';
-        glow.style.top = (y - rect.height) + 'px';
-        glow.style.opacity = '0.06';
-      }
-    });
-    card.addEventListener('mouseleave', function () {
-      var glow = card.querySelector('.story-card-glow');
-      if (glow) glow.style.opacity = '0';
-    });
-  });
 })();
-
-// --- Mi Casa Es Su Casa - name-based embed loader ---
-function loadMiCasa(event, form) {
-  event.preventDefault();
-  var input = form.querySelector('.mcesc-input');
-  var name = input.value.trim();
-  if (!name || !/^[A-Za-z0-9][A-Za-z0-9_-]{0,18}[A-Za-z0-9]$|^[A-Za-z0-9]$/.test(name)) {
-    input.style.borderColor = 'var(--accent)';
-    input.focus();
-    return;
-  }
-  var placeholder = form.closest('.embed-placeholder');
-  var card = placeholder.closest('.playable-card');
-  card.setAttribute('data-url', 'https://mi-casa-es-su-casa.vercel.app/' + encodeURIComponent(name.toLowerCase()));
-  loadEmbed(placeholder);
-}
-
-// --- Embed loader (global for onclick) ---
-function loadEmbed(placeholder) {
-  var container = placeholder.parentElement;
-  var card = container.closest('.playable-card');
-  var url = card.getAttribute('data-url');
-  if (!url) return;
-
-  placeholder.style.opacity = '0';
-  placeholder.style.pointerEvents = 'none';
-
-  var iframe = document.createElement('iframe');
-  iframe.src = url;
-  iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope');
-  iframe.setAttribute('allowfullscreen', '');
-  iframe.setAttribute('loading', 'lazy');
-  iframe.style.opacity = '0';
-  iframe.style.transition = 'opacity 0.5s ease';
-
-  container.appendChild(iframe);
-
-  iframe.addEventListener('load', function () {
-    iframe.style.opacity = '1';
-    placeholder.remove();
-  });
-
-  // Fallback: show iframe after 3s even if load event doesn't fire
-  setTimeout(function () {
-    iframe.style.opacity = '1';
-  }, 3000);
-}

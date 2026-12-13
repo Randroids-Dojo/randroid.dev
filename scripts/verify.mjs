@@ -1,0 +1,127 @@
+// Offline checks. The optional browser pass also blocks external requests and fakes feedback.
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { existsSync, readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
+import { stories, discord, subscribe } from './stories.mjs';
+
+const root = new URL('../', import.meta.url);
+const host = 'https://randroid.dev/';
+const read = file => readFileSync(new URL(file, root), 'utf8');
+const pages = ['index.html', ...stories.map(s => `stories/${s.id}.html`)];
+const home = read('index.html');
+const feed = read('feed.xml');
+execFileSync(process.execPath, [fileURLToPath(new URL('./build-stories.mjs', import.meta.url)), '--check'], { stdio: 'inherit' });
+for (const [id, kind] of [['play', 'playable-card'], ['tools', 'story-card'], ['blog', 'blog-card']]) {
+  const header = home.split(`id="${id}"`)[1].split('</summary>')[0];
+  const total = home.split(`class="entry ${kind}"`).length - 1;
+  assert.equal(Number(header.match(/class="count">(\d+)/)[1]), total, id + ' count');
+}
+for (const slug of home.matchAll(/data-post="([^"]+)"/g)) {
+  assert.ok(home.includes(`<template id="${slug[1]}">`));
+  assert.ok(home.includes(`href="#blog/${slug[1]}"`));
+}
+for (const file of pages) {
+  const html = read(file);
+  const address = host + (file === 'index.html' ? '' : file);
+  assert.equal(html.match(/<link rel="canonical" href="(.*?)"/)[1], address);
+  assert.ok(html.includes('application/rss+xml') && html.includes(discord) && html.includes(subscribe), file);
+  const schema = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]+?)<\/script>/)[1]);
+  if (file !== 'index.html') {
+    assert.equal(schema.mainEntityOfPage, address);
+    assert.ok(home.includes(`href="${file}"`), file + ' missing on homepage');
+    assert.ok(feed.includes(`<guid isPermaLink="true">${address}</guid>`));
+  }
+  const base = new URL(file, host);
+  const refs = html.matchAll(/(?:href|src|property="og:image" content)="([^"]+)"/g);
+  for (const [, ref] of refs) {
+    const url = new URL(ref, base);
+    assert.ok(url.protocol === 'https:', 'Unexpected URL ' + ref);
+    if (url.origin !== base.origin) continue;
+    const target = url.pathname === '/' ? 'index.html' : url.pathname.slice(1);
+    assert.ok(existsSync(new URL(target, root)), file + ' → ' + target);
+    if (url.hash && !url.hash.startsWith('#blog/')) assert.ok(read(target).includes(`id="${url.hash.slice(1)}"`), ref);
+  }
+}
+for (const [, path] of read('styles.css').matchAll(/url\("(assets\/[^"]+)"\)/g)) {
+  assert.ok(existsSync(new URL(path, root)), path);
+}
+console.log('Archive counts, article URLs, local links, media and metadata passed.');
+
+async function browserChecks(engine, width, height) {
+  const browser = await engine.launch();
+  try {
+    const page = await browser.newPage({ viewport: {width, height}, reducedMotion: 'reduce', serviceWorkers: 'block' });
+    page.setDefaultTimeout(8000);
+    const errors = [];
+    let posts = 0;
+    const origin = 'https://dojo.test';
+    page.on('pageerror', e => errors.push(e.message));
+    await page.route('**/*', route => {
+      const request = route.request();
+      const url = new URL(request.url());
+      if (url.origin !== origin) return route.abort();
+      if (url.pathname === '/api/feedback') {
+        assert.equal(request.method(), 'POST');
+        assert.equal(request.postDataJSON().body, 'Local fixture');
+        posts++;
+        return route.fulfill({status: 201, json: {number: 10}});
+      }
+      const path = new URL(url.pathname.slice(1), root);
+      if (!path.href.startsWith(root.href) || !existsSync(path)) return route.abort();
+      return route.fulfill({ path: fileURLToPath(path) });
+    });
+    const open = async file => {
+      await page.goto(origin + '/' + file);
+      await page.evaluate(() => document.fonts.ready);
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width, file + ' overflow');
+    };
+    await open('index.html');
+    for (const i of [2,3,1]) {
+      await page.click(`.dial button:nth-child(${i})`);
+      await page.locator('#host').evaluate(el => el.decode());
+      assert.equal(await page.getAttribute('#hero', 'data-channel'), String(i));
+    }
+    await page.click('#watch');
+    await page.waitForFunction(() => document.querySelector('video').currentTime > .1);
+    await page.keyboard.press('Escape');
+    await page.waitForFunction(() => document.querySelector('video').paused);
+    await page.click('.aquarium');
+    await page.waitForFunction(() => document.querySelector('audio').currentTime > .01);
+    await page.click('.feature .stamp');
+    await page.waitForURL('**/stories/*.html');
+    await page.goBack();
+    await page.fill('#search', "Jax's");
+    assert.equal(await page.locator('.entry:visible').count(), 1);
+    await page.fill('#search', '');
+    await page.click('#blog summary');
+    await page.click('[href="#blog/post-6"]');
+    await page.waitForSelector('#reader[open]');
+    await page.keyboard.press('Escape');
+    await page.waitForSelector('#reader', {state:'hidden'});
+    await page.click('#feedback');
+    await page.fill('#feedback-form textarea', 'Local fixture');
+    await page.click('#feedback-form button');
+    await page.waitForSelector('#feedback-status a');
+    assert.equal(posts, 1);
+    for (const file of pages.slice(1)) {
+      await open(file);
+      if (await page.locator('#pick').count()) {
+        await page.locator('.handful button').first().click();
+        assert.equal(await page.locator('.chosen').count(), 1);
+        await page.click('.deal');
+        assert.equal(await page.locator('.chosen').count(), 0);
+      }
+    }
+    assert.deepEqual(errors, []);
+    console.log(engine.name(), width, 'browser checks passed.');
+  } finally {
+    await browser.close();
+  }
+}
+if (process.argv.includes('--browser')) {
+  const { chromium, webkit } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_MODULE || 'playwright');
+  await browserChecks(chromium, 1440, 900);
+  await browserChecks(webkit, 390, 844);
+}

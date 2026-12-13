@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Randroid’s Dojo TV</title>
+    <link>https://randroid.dev/</link>
+    <atom:link href="https://randroid.dev/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>Randy Lutcavich’s experiments with games, AI, gadgets and music.</description>
+    <language>en-US</language>
+    <lastBuildDate>Sun, 13 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Can 22 AI agents find players for my game?</title>
+      <link>https://randroid.dev/stories/finding-players.html</link>
+      <guid isPermaLink="true">https://randroid.dev/stories/finding-players.html</guid>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+      <dc:creator>Randy Lutcavich</dc:creator>
+      <description>&lt;p&gt;You’ve got a one-in-three shot at taking my axolotl. I gave a team of AI agents the much harder job of getting you to care.&lt;/p&gt;&lt;img src=&quot;https://randroid.dev/assets/station/agents.webp&quot; alt=&quot;An illustrated crew of little robots crowding around an axolotl card from Keepsies.&quot; loading=&quot;eager&quot;&gt;&lt;p&gt;Let’s say you just beat me at Keepsies. I played three cards. You get to keep one of them, but you have to pick it blind. I’d really like to hang on to the pink one.&lt;/p&gt;
+        &lt;p&gt;&lt;a href=&quot;https://randroid.dev/stories/finding-players.html#pick&quot;&gt;Try a sample hand on randroid.dev&lt;/a&gt;&lt;/p&gt;
+        &lt;p&gt;That little pause before you turn the card over is the whole reason I made the game. How do you get somebody scrolling through YouTube to feel it?&lt;/p&gt;
+        &lt;p&gt;I built Keepsies from my couch, using my phone to give instructions to coding agents. I even made a music video about it. But making a multiplayer game and finding people to play it are two very different jobs.&lt;/p&gt;
+        &lt;p&gt;So I started an experiment called Growth. I split the work into 22 jobs and gave each one to an AI agent. One figures out what to make for YouTube. Another checks what actually happened after somebody clicked. Each one keeps notes for the next time it picks up the job.&lt;/p&gt;
+        &lt;blockquote&gt;One of the jobs is literally called AntiSlop.&lt;/blockquote&gt;
+        &lt;p&gt;That one gets to call out the generic stuff the others produce. Yes, I have an AI agent whose job is to tell my AI agents when something sounds like it was written by an AI agent.&lt;/p&gt;
+        &lt;p&gt;The rule I care about most is that nobody gets to grade their own work. If the agent making a video says it did great, the one doing measurement has to ask how many people made it all the way to a game.&lt;/p&gt;
+        &lt;p&gt;One of the first things we put out was a 26-second Short about the exact pick you just made. You can watch it below. I want to find out which part gets someone curious enough to try a match, and what gets them to play a second hand.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://keepsies.toyboxes.app/?utm_source=randroid.dev&amp;amp;utm_medium=referral&amp;amp;utm_campaign=dojo-card&quot;&gt;Play Keepsies&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://www.youtube.com/shorts/Eox27BH8dH8&quot;&gt;Watch the 26-second Short&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://randroid.dev/stories/finding-players.html&quot;&gt;Read on randroid.dev&lt;/a&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>I gave a goldfish my voice.</title>
+      <link>https://randroid.dev/stories/talking-goldfish.html</link>
+      <guid isPermaLink="true">https://randroid.dev/stories/talking-goldfish.html</guid>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+      <dc:creator>Randy Lutcavich</dc:creator>
+      <description>&lt;p&gt;I wanted a toddler to be able to tap an animal on a tablet and hear the sound it makes. This works pretty well until you get to the goldfish.&lt;/p&gt;&lt;p&gt;At some point my little animal soundboard turned into a pet simulator. The goldfish keeps getting hungry while the tablet is off. It grows over the course of months. Feed it too much and the leftovers sit in the gravel making the water cloudy.&lt;/p&gt;
+        &lt;p&gt;That left me with a very specific design problem. How does a fish tell a kid to stop feeding it?&lt;/p&gt;
+        &lt;blockquote&gt;“The goldfish is full. No more food!”&lt;/blockquote&gt;
+        &lt;p&gt;I used a clone of my own voice. There are 49 lines for this one fish. You can hear four of them right here by tapping the fish at the top of this page.&lt;/p&gt;
+        &lt;p&gt;If you open Animal Sounds, tap Pets, then Fish. Try dragging your finger through the water and stopping. The fish will follow a moving finger. Once you stop, it goes back to doing whatever it was doing.&lt;/p&gt;
+        &lt;p&gt;Lately I’ve been working on a barn where the animals sing together. I’m starting to think I could have saved myself a lot of trouble by just making a cow go moo.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://animal-sounds-beta.vercel.app/&quot;&gt;Open Animal Sounds&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://youtu.be/pnEWn94pjoQ&quot;&gt;See how it started&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://randroid.dev/stories/talking-goldfish.html&quot;&gt;Hear the fish&lt;/a&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>That’s not a squirrel.</title>
+      <link>https://randroid.dev/stories/not-a-squirrel.html</link>
+      <guid isPermaLink="true">https://randroid.dev/stories/not-a-squirrel.html</guid>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+      <dc:creator>Randy Lutcavich</dc:creator>
+      <description>&lt;p&gt;I made a game on my phone with a bunch of AI agents. The squirrel came out with way too many legs. So naturally I made a three-minute music video about it.&lt;/p&gt;&lt;img src=&quot;https://randroid.dev/assets/station/too-many-legs.webp&quot; alt=&quot;A clay-style orange squirrel with too many legs, surrounded by a tiny, adoring crowd.&quot; loading=&quot;eager&quot;&gt;&lt;p&gt;When I say I made Keepsies on my phone, I mean I was sitting on the couch telling coding agents what I wanted. One of the things I wanted was a collection of little creatures that felt like they belonged to you.&lt;/p&gt;
+        &lt;p&gt;It’s surprisingly hard to explain why one imaginary animal looks right and another looks wrong. Sometimes the entire art direction is “That’s not a squirrel.”&lt;/p&gt;
+        &lt;p&gt;The music video gave me a chance to keep the mistake. In this version of events a team of tiny robots has to go back to the workbench and fix the squirrel.&lt;/p&gt;
+        &lt;figure&gt;&lt;img src=&quot;https://randroid.dev/assets/station/phone.webp&quot; alt=&quot;A clay-style Randy on a sofa as a rainbow of creatures spills out of his phone.&quot; loading=&quot;lazy&quot;&gt;&lt;figcaption&gt;A fairly accurate reconstruction of the development process.&lt;/figcaption&gt;&lt;/figure&gt;
+        &lt;p&gt;The trickiest part was making AI animation feel like somebody had been in there moving little bits of clay by hand. I planned 55 shots, built 182 stills and held each pose for two frames. At 24 frames a second you see 12 new poses. That little stutter does a lot of work.&lt;/p&gt;
+        &lt;p&gt;Then I lined up the big movements with the kick drum. Watch the pack open on the first chorus. A song about a development problem turned into its own development problem.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://youtu.be/ZikJ0NrjAEE&quot;&gt;Watch the video · 3:06&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://keepsies.toyboxes.app/?utm_source=randroid.dev&amp;amp;utm_medium=referral&amp;amp;utm_campaign=dojo-card&quot;&gt;Play Keepsies&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://randroid.dev/stories/not-a-squirrel.html&quot;&gt;Read on randroid.dev&lt;/a&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>I asked an AI where it lived. It told me where I live.</title>
+      <link>https://randroid.dev/stories/muse.html</link>
+      <guid isPermaLink="true">https://randroid.dev/stories/muse.html</guid>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+      <dc:creator>Randy Lutcavich</dc:creator>
+      <description>&lt;p&gt;I was unboxing Meta’s $299 AI companion on camera. I thought I was asking it a pretty harmless question.&lt;/p&gt;&lt;img src=&quot;https://randroid.dev/assets/station/muse.webp&quot; alt=&quot;Randy’s face on the screen of the little AI device he is holding up to the camera.&quot; loading=&quot;eager&quot;&gt;&lt;p&gt;The thing I wanted to know about a little AI device with a camera was whether it could tell what was going on in front of it. I held up four fingers. It said three.&lt;/p&gt;
+        &lt;p&gt;Then I asked where it lived. Out came the name of my city. I had to cut that bit of information out of a video that was supposed to be about a gadget.&lt;/p&gt;
+        &lt;p&gt;By the end of the unboxing I’d decided to let it record the intro to my YouTube channel. It gave me a perfectly reasonable introduction to a tech channel I would never watch.&lt;/p&gt;
+        &lt;blockquote&gt;“Stop, stop, stop, stop. That was the driest intro ever.”&lt;/blockquote&gt;
+        &lt;p&gt;If you watched the trailer on the front page, that’s where the audio came from. I’m still tickled that I got more use out of the bad take.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://youtu.be/EqU9WQeCKWg&quot;&gt;Watch the unboxing · 16:57&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://www.youtube.com/shorts/7RnFOPiNXPE&quot;&gt;See the finger test&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://randroid.dev/stories/muse.html&quot;&gt;Read on randroid.dev&lt;/a&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Can I play my own game with a TV remote?</title>
+      <link>https://randroid.dev/stories/tv-remote.html</link>
+      <guid isPermaLink="true">https://randroid.dev/stories/tv-remote.html</guid>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+      <dc:creator>Randy Lutcavich</dc:creator>
+      <description>&lt;p&gt;I made an arcade flight game called Joker’s Run. Then I started getting it ready for a Samsung TV and had a good look at the controller that actually comes with the TV.&lt;/p&gt;&lt;img src=&quot;https://randroid.dev/assets/station/remote.webp&quot; alt=&quot;The pause menu in the TV build of Joker’s Run. A yellow rectangle shows which option the remote will select.&quot; loading=&quot;eager&quot;&gt;&lt;p&gt;Most of the time I get to assume you have a mouse, a touchscreen or a gamepad. For this build I wanted you to be able to use the same little circle of buttons you just used to find a movie.&lt;/p&gt;
+        &lt;p&gt;Here’s the part that got me. Look at the pause screen. It starts with two columns of buttons, turns into three, then four. If I’m in the middle of a row of three and press down, where am I supposed to end up?&lt;/p&gt;
+        &lt;blockquote&gt;A mouse can go anywhere. A TV remote needs a path.&lt;/blockquote&gt;
+        &lt;p&gt;Every menu needs a visible selection. If you leave to read the privacy policy and come back, the highlight needs to be right where you left it. If you switch away from the game, the game needs to stop and wait for you.&lt;/p&gt;
+        &lt;p&gt;I’ve got an offline TV build and a set of tests that can take it through an entire mission. I’m still working on the TV release. In the meantime the browser version is playable right here.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://jokers-run-arcade.vercel.app/&quot;&gt;Play the browser version&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://randroid.dev/stories/tv-remote.html&quot;&gt;Read on randroid.dev&lt;/a&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>My AI agents keep missing meetings.</title>
+      <link>https://randroid.dev/stories/what-changed.html</link>
+      <guid isPermaLink="true">https://randroid.dev/stories/what-changed.html</guid>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+      <dc:creator>Randy Lutcavich</dc:creator>
+      <description>&lt;p&gt;Give two agents different jobs on the same project. Now change your mind about something while they’re both working. Which one finds out?&lt;/p&gt;&lt;p&gt;I’ve been building a prototype called Confunction. To test it, I made up a business with two offices that lend things out. It was supposed to be a boring example.&lt;/p&gt;
+        &lt;p&gt;One worker spotted a bug. Being eligible to borrow something could send you straight to pickup, even if nobody had actually approved the loan. The worker fixed it and recorded the decision.&lt;/p&gt;
+        &lt;p&gt;Meanwhile, the other worker had an update ready based on revision 33 of the shared notes. The first worker had already taken those notes to revision 38.&lt;/p&gt;
+        &lt;blockquote&gt;Five revisions. One very different definition of “ready.”&lt;/blockquote&gt;
+        &lt;p&gt;Confunction stopped the old update. The second worker asked what had changed since 33, read about the approval rule, and found another bug. The system still assumed the item was in stock.&lt;/p&gt;
+        &lt;p&gt;I like this example because the offices are fictional, but the missed handoff and the two fixes actually happened in the prototype. I want to know how little context the next person needs to pick up where the last person left off.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://randroid.dev/stories/what-changed.html&quot;&gt;Read on randroid.dev&lt;/a&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>I drew an arrow over the thing I was pointing at.</title>
+      <link>https://randroid.dev/stories/splitshot.html</link>
+      <guid isPermaLink="true">https://randroid.dev/stories/splitshot.html</guid>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+      <dc:creator>Randy Lutcavich</dc:creator>
+      <description>&lt;p&gt;My favorite part of a marked-up screenshot is usually hidden under somebody’s big red circle. Sometimes I’m the somebody.&lt;/p&gt;&lt;img src=&quot;https://randroid.dev/assets/station/splitshot.webp&quot; alt=&quot;SplitShot puts an article beside a marked-up copy so the original text stays visible.&quot; loading=&quot;eager&quot;&gt;&lt;p&gt;I built SplitShot around one fairly stubborn idea. The person opening my screenshot should always be able to see what the screenshot looked like before I got to it.&lt;/p&gt;
+        &lt;p&gt;Open an image and it appears twice. Mark up one side. When you send it, it’s one ordinary PNG with the clean version and the scribbles right next to each other. The other person can open it in the same place you sent it.&lt;/p&gt;
+        &lt;p&gt;Then I ran into a variation. Sometimes I’m trying to show what changed between two builds of an app. So now you can start with two different pictures, crop them independently and point at either one.&lt;/p&gt;
+        &lt;p&gt;I keep coming back to how useful a drawing tool can be if you design it around the person who never installs it.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://play.google.com/store/apps/details?id=com.randroids.splitshot&quot;&gt;Get SplitShot on Google Play&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://randroid.dev/stories/splitshot.html&quot;&gt;Read on randroid.dev&lt;/a&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>76,964 recipes. One game with ten.</title>
+      <link>https://randroid.dev/stories/ten-recipes.html</link>
+      <guid isPermaLink="true">https://randroid.dev/stories/ten-recipes.html</guid>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+      <dc:creator>Randy Lutcavich</dc:creator>
+      <description>&lt;p&gt;I have two projects that make a pretty good argument for keeping me away from crafting games.&lt;/p&gt;&lt;p&gt;One is Crafting Atlas. I wanted to know what makes a crafting recipe worth remembering. I wound up with 658 hand-curated records and a separate catalog of 76,964 recipes from games. Some overlap. I even have notes about the overlap.&lt;/p&gt;
+        &lt;p&gt;The other is One More Craft. That one fits in five minutes on your phone. You get twelve deliveries, three orders and exactly ten things you can craft.&lt;/p&gt;
+        &lt;p&gt;Here’s the part that interests me. If you only have enough material for one thing, do you fill the order in front of you or keep the material because you’ll need it for something better in a minute?&lt;/p&gt;
+        &lt;blockquote&gt;I can fit that question into ten recipes. I’m still going through the other 76,964.&lt;/blockquote&gt;
+        &lt;p&gt;You can play a round in the time it takes to look through a tiny fraction of the research. I’d be interested to hear which recipe you wished you had.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://one-more-craft.vercel.app/&quot;&gt;Play One More Craft&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://crafting-atlas.vercel.app/&quot;&gt;Browse Crafting Atlas&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://randroid.dev/stories/ten-recipes.html&quot;&gt;Read on randroid.dev&lt;/a&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>We brought back the first game we ever published.</title>
+      <link>https://randroid.dev/stories/theseus.html</link>
+      <guid isPermaLink="true">https://randroid.dev/stories/theseus.html</guid>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+      <dc:creator>Randy Lutcavich</dc:creator>
+      <description>&lt;p&gt;In 2013 and 2014, Santiago Salvador and I made a game about pushing blocks around the Minotaur’s labyrinth. I can send you a link to play it now. That last part took twelve years.&lt;/p&gt;&lt;img src=&quot;https://randroid.dev/assets/station/theseus.webp&quot; alt=&quot;The original-looking Theseus VS. The Minotaur menu, where the player walks through a door to start a game.&quot; loading=&quot;eager&quot;&gt;&lt;p&gt;We called ourselves WINF Studios. The game was Theseus VS. The Minotaur. We built it in GameMaker Studio for iPhone and Android.&lt;/p&gt;
+        &lt;p&gt;One thing I still love about it is the menu. To start a new game, you actually walk through the door marked New Game. By the time you get to the first puzzle you already know how to move.&lt;/p&gt;
+        &lt;p&gt;For the 2026 version, we used coding agents to bring it to the browser. Now it runs from plain files, and there are over 500 browser checks watching for things we might have broken.&lt;/p&gt;
+        &lt;p&gt;I get a kick out of the fact that a game we made before any of these tools existed is now set up so an agent can walk around in it. You can too.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://spacechakra.github.io/Theseus/&quot;&gt;Walk into the labyrinth&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://randroid.dev/stories/theseus.html&quot;&gt;Read on randroid.dev&lt;/a&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>An old friend, a race weekend and 58 photos.</title>
+      <link>https://randroid.dev/stories/race-the-setting-sun.html</link>
+      <guid isPermaLink="true">https://randroid.dev/stories/race-the-setting-sun.html</guid>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+      <dc:creator>Randy Lutcavich</dc:creator>
+      <description>&lt;p&gt;I went to Austin for Formula 1 and got to spend the weekend with my friend Kyle. I came home with a camera roll that needed a soundtrack.&lt;/p&gt;&lt;img src=&quot;https://randroid.dev/assets/station/sunset.webp&quot; alt=&quot;Randy in the grandstand overlooking the track at the United States Grand Prix.&quot; loading=&quot;eager&quot;&gt;&lt;p&gt;I make a racing game called PoleLine, so it would have been very easy to turn this into another story about a racing game.&lt;/p&gt;
+        &lt;p&gt;Instead I made a song and a little film called Race the Setting Sun. It’s about getting to hang out with an old friend again. The cars got a few shots too.&lt;/p&gt;
+        &lt;p&gt;I used 58 photos across 50 scenes. Some are wide shots of the circuit and some are vertical phone pictures. I wanted to keep the whole photo, which meant figuring out which ones belonged next to each other and when to cut with the music.&lt;/p&gt;
+        &lt;p&gt;I put this one on my personal channel. If you’ve only ever seen me in the little camera window at the bottom of a screen recording, here’s what I was up to that weekend.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://youtu.be/mVNL3UeIXc8&quot;&gt;Watch Race the Setting Sun&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://pole-line.vercel.app/&quot;&gt;Play PoleLine&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://randroid.dev/stories/race-the-setting-sun.html&quot;&gt;Read on randroid.dev&lt;/a&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Every kilometer, I move the entire world.</title>
+      <link>https://randroid.dev/stories/moving-the-world.html</link>
+      <guid isPermaLink="true">https://randroid.dev/stories/moving-the-world.html</guid>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+      <dc:creator>Randy Lutcavich</dc:creator>
+      <description>&lt;p&gt;I’m working on a driving game where the trip goes all the way across the US. I want to get to the other coast without the car ever getting very far from zero.&lt;/p&gt;&lt;img src=&quot;https://randroid.dev/assets/station/highway.webp&quot; alt=&quot;Six views of a blue coupe on a test road in my driving game prototype.&quot; loading=&quot;eager&quot;&gt;&lt;p&gt;The project is called Cannonball. At the moment I have a car, a short stretch of test road and an unreasonable amount of work going into what happens when you drive a very long way.&lt;/p&gt;
+        &lt;p&gt;The farther you get from the center of a 3D world, the harder it gets to keep track of really small movements. Which is unfortunate if you happen to be making a game about a car with suspension.&lt;/p&gt;
+        &lt;p&gt;So every kilometer the game picks a new zero. The car, the road, the scenery, everything shifts at the same time. A separate number keeps track of how far you’ve actually traveled.&lt;/p&gt;
+        &lt;blockquote&gt;Guess which part of “everything” is really easy to forget.&lt;/blockquote&gt;
+        &lt;p&gt;The camera. It smooths out the bumps by remembering where it was a moment ago. Leave that memory behind and suddenly the camera thinks it’s a kilometer away from the car. For one frame it has to catch up.&lt;/p&gt;
+        &lt;p&gt;There’s a little piece of code in there now that moves the camera’s memory along with the rest of the world. If I got it right, you’ll never see it happen.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://randroid.dev/stories/moving-the-world.html&quot;&gt;Read on randroid.dev&lt;/a&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>I tried to open a door. The car came apart.</title>
+      <link>https://randroid.dev/stories/model-kit.html</link>
+      <guid isPermaLink="true">https://randroid.dev/stories/model-kit.html</guid>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+      <dc:creator>Randy Lutcavich</dc:creator>
+      <description>&lt;p&gt;I wanted to build a model car on my computer. The fun part was supposed to be clipping tiny plastic pieces off a frame and figuring out where they go.&lt;/p&gt;&lt;img src=&quot;https://randroid.dev/assets/station/model.webp&quot; alt=&quot;The white Atelier GT coupe in the Model Crafter workbench with Randy in the corner of the screen.&quot; loading=&quot;eager&quot;&gt;&lt;p&gt;I had a pretty good mental picture of the workbench. A half-built car in the middle. A tray full of parts. A little pair of cutters. I wanted to be able to stop halfway through, pick the whole thing up and spin it around.&lt;/p&gt;
+        &lt;p&gt;When I first saw the interface, I thought the agent had pulled up a website for reference. Then I realized I was looking at the game.&lt;/p&gt;
+        &lt;blockquote&gt;“Every time I build a web game, it comes out looking like a website.”&lt;/blockquote&gt;
+        &lt;p&gt;There was a button for the cutters. Click it and the part was cut. Click again to apply cement. I’d managed to automate away the exact thing I wanted to spend the afternoon doing.&lt;/p&gt;
+        &lt;p&gt;The car did have an exploded view. When I tried to open a door and then take the model apart, the doors went flying off and the whole car dropped out of view. That part made the trailer.&lt;/p&gt;
+        &lt;p&gt;In the newer version of Model Crafter you actually position the cutters, smooth the little nubs on the part and paint the surface of the car. Turns out there really is such a thing as making a tool too convenient.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://youtu.be/iCxKjYuY-Kg&quot;&gt;Watch the first build&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://randroid.dev/stories/model-kit.html&quot;&gt;Read on randroid.dev&lt;/a&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>That board in my hand? I’m making a game console.</title>
+      <link>https://randroid.dev/stories/body-controller.html</link>
+      <guid isPermaLink="true">https://randroid.dev/stories/body-controller.html</guid>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+      <dc:creator>Randy Lutcavich</dc:creator>
+      <description>&lt;p&gt;The controller is the part I’m most excited about. It’s me.&lt;/p&gt;&lt;img src=&quot;https://randroid.dev/assets/station/randy.webp&quot; alt=&quot;Randy holds up the board for his Raspberry Pi console beside a line drawing of the body the camera tracks.&quot; loading=&quot;eager&quot;&gt;&lt;p&gt;I wanted a game you could play by moving around in front of the TV. So I started putting together a Raspberry Pi 5, an AI HAT+ and a camera. I call it the VCG Console.&lt;/p&gt;
+        &lt;p&gt;There’s a moment early in the build where I’m waving my arms around, thrilled that it can see me. Then I realize the little guy on screen might still be using fake tracking data.&lt;/p&gt;
+        &lt;figure&gt;&lt;img src=&quot;https://randroid.dev/assets/station/motion.webp&quot; alt=&quot;Player one appears as a simple outline with a live pose in the camera tracking test.&quot; loading=&quot;lazy&quot;&gt;&lt;figcaption&gt;Player one, once I remembered to turn on the camera.&lt;/figcaption&gt;&lt;/figure&gt;
+        &lt;p&gt;I start the camera, bend over and see the outline bend with me. Then it loses my legs. You can learn a lot about your living room by trying to get your entire body into a camera shot.&lt;/p&gt;
+        &lt;p&gt;The short demo shows where it got to. The longer video has the bit where I’m trying to work out if the computer knows I’m there.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://youtu.be/VQQNRfHh5tQ&quot;&gt;Watch the motion demo · 1:13&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://youtu.be/1Bv-Rj2fxp0&quot;&gt;See the build&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://randroid.dev/stories/body-controller.html&quot;&gt;Read on randroid.dev&lt;/a&gt;&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

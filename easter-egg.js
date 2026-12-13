@@ -1,6 +1,6 @@
 /* ============================================
    EASTER EGG - Glass Break Game
-   7 clicks on "building with AI agents" badge
+   7 clicks on the Randroid.dev station mark
    ============================================ */
 
 (function () {
@@ -39,11 +39,11 @@
       startGame(c, W, H);
     };
     img.onerror = function () {
-      // Fallback: dark canvas matching site background
+      // Fallback: use the cover color
       var c = document.createElement('canvas');
       c.width = W; c.height = H;
       var x = c.getContext('2d');
-      x.fillStyle = '#0a0a0f';
+      x.fillStyle = '#ebfa19';
       x.fillRect(0, 0, W, H);
       startGame(c, W, H);
     };
@@ -61,7 +61,7 @@
     var sh = img.naturalHeight * scale;
     ctx.drawImage(img, 0, 0, W, sh);
     if (sh < H) {
-      ctx.fillStyle = '#0a0a0f';
+      ctx.fillStyle = '#ebfa19';
       ctx.fillRect(0, sh, W, H - sh);
     }
   }
@@ -253,7 +253,7 @@
       ctx.globalAlpha = alpha;
       ctx.translate(W / 2, H / 2);
       ctx.scale(scale, scale);
-      ctx.font = '800 ' + sz + 'px Inter, sans-serif';
+      ctx.font = '800 ' + sz + 'px Archivo, sans-serif';
       ctx.textAlign    = 'center';
       ctx.textBaseline = 'middle';
       // Drop shadow

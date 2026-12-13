@@ -1,2 +1,32 @@
-# randroid.dev
-Personal website highlighting Randroid's Dojo public projects.
+# Randroid’s Dojo TV
+
+Randy Lutcavich’s homepage, experiment stories, playable catalog and writing archive at [randroid.dev](https://randroid.dev/).
+
+The published pages are plain HTML, CSS and JavaScript. Open [index.html](index.html) directly to preview the site. Fonts, the trailer, voice samples and all article images are local. External destinations and embedded games need a connection.
+
+## Add a story
+
+1. Add a record to [scripts/stories.mjs](scripts/stories.mjs), newest first. The date is the date of the story. It can be different from the release date of the game or video it covers. Keep the ID stable once published, since it forms both the article URL and its RSS identifier.
+2. Put the cover in `assets/station/` as a WebP. Use its filename without the extension for `art` and write its alt text. Pick another story’s ID for `next`. Use public links and screenshots for projects developed in private.
+3. Run `node scripts/build-stories.mjs`. It updates the marked section in [index.html](index.html), the [full-text RSS feed](feed.xml) and each page in [stories](stories/). Make story edits in the source list so they survive the next build.
+4. Run `node scripts/verify.mjs` to check URLs, referenced assets, feed entries, metadata and archive counts. Commit the source and generated files together.
+
+The newest story leads the homepage, followed by two illustrated features. Remaining pieces appear under **More stories**. A new story gets the Dojo TV cover for sharing until its own image is available.
+
+## Update the archive
+
+Add new entries at the top of the matching grid in [index.html](index.html) and update its summary count. Keep a normal outbound link for every game. Add `data-embed` to the launch link only for sites that work in a third-party frame. Games that use first-party sign-in or refuse embedding open in their own tab. Original writing remains accessible at `#blog/post-1` through `#blog/post-6`.
+
+## Browser checks and cover art
+
+The optional visual tools use Playwright. Install it in a separate tools folder to keep the site dependency-free. Set `PLAYWRIGHT_MODULE` to the absolute path of the installed Playwright package if it is outside the project.
+
+- `node scripts/verify.mjs --browser` runs Chromium and WebKit against local files. The test intercepts the feedback endpoint, blocks external requests and never creates an issue.
+- `node scripts/covers.mjs` captures the social images and the four viewport previews used by the glass-break Easter egg. Run the story build again after creating new covers so the pages pick up the new images. Review each crop before publishing.
+- `node scripts/build-stories.mjs --check` fails if the generated HTML or feed is out of sync.
+
+## Follow and feedback
+
+YouTube handles subscriptions. Readers can also follow `https://randroid.dev/feed.xml` in an RSS reader. The website collects no email addresses. Discord opens a community invite for ideas. The feedback form is separate and creates a public GitHub issue through the existing [API handler](api/feedback.js) on the deployed site. When opened from a local file, the feedback link goes to GitHub’s new issue form.
+
+The SplitShot pages under [splitshot](splitshot/) are independent of the homepage and the story build.
