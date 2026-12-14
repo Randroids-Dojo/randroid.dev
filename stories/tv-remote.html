@@ -20,7 +20,7 @@
   <link rel="alternate" type="application/rss+xml" title="Stories from Randroid’s Dojo" href="../feed.xml">
   <link rel="icon" href="../assets/station/signal.svg">
   <link rel="stylesheet" href="../styles.css">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Can I play my own game with a TV remote?","description":"I made an arcade flight game called Joker’s Run. Then I started getting it ready for a Samsung TV and had a good look at the controller that actually comes with the TV.","datePublished":"2026-12-13","mainEntityOfPage":"https://randroid.dev/stories/tv-remote.html","image":"https://randroid.dev/assets/covers/tv-remote.jpg","author":{"@type":"Person","@id":"https://randroid.dev/#randy","name":"Randy Lutcavich","url":"https://randroid.dev/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Can I play my own game with a TV remote?","description":"I made an arcade flight game called Joker’s Run. Then I started getting it ready for a Samsung TV and had a good look at the controller that actually comes with the TV.","datePublished":"2026-12-13","dateModified":"2026-12-14","mainEntityOfPage":"https://randroid.dev/stories/tv-remote.html","image":"https://randroid.dev/assets/covers/tv-remote.jpg","author":{"@type":"Person","@id":"https://randroid.dev/#randy","name":"Randy Lutcavich","url":"https://randroid.dev/"}}</script>
   <script src="../main.js" defer></script>
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
   <script defer src="/_vercel/insights/script.js"></script>
@@ -42,6 +42,7 @@
         <div class="byline">
           <a href="../index.html" rel="author"><span class="avatar"></span> Randy Lutcavich</a>
           <time datetime="2026-12-13">December 2026</time>
+          <a class="updated" href="#update">Updated December 14, 2026</a>
           <button class="share" type="button" hidden>Copy link</button>
         </div>
       </header>
@@ -54,6 +55,19 @@
         <blockquote>A mouse can go anywhere. A TV remote needs a path.</blockquote>
         <p>Every menu needs a visible selection. If you leave to read the privacy policy and come back, the highlight needs to be right where you left it. If you switch away from the game, the game needs to stop and wait for you.</p>
         <p>I’ve got an offline TV build and a set of tests that can take it through an entire mission. I’m still working on the TV release. In the meantime the browser version is playable right here.</p>
+        <p class="update-note" id="update"><time datetime="2026-12-14">Updated December 14, 2026</time></p>
+        <h2>One pixel would have been a landslide</h2>
+        <p>In the Joker’s Run pause menu, the white frame is on Barrel roll. Look at the four settings underneath. Where would you land if you pressed Down once?</p>
+        <figure class="still">
+          <a href="../assets/station/remote-before.png"><img src="../assets/station/remote-before.png" width="1920" height="1080" loading="lazy" alt="The Joker’s Run pause menu. A white frame surrounds Barrel roll, in the middle of the second row of flight commands. The row of settings underneath reads Invert pitch: off, Radio voice: on, Music: on and Reduced shake: off."></a>
+          <figcaption>Before the press. Barrel roll has the white focus frame.</figcaption>
+        </figure>
+        <p>One Down press lands on Radio Voice. Its centre is just 1/256 of a pixel closer to Barrel roll’s than Music’s is. Radio Voice would also win an exact tie because it comes first in the menu.</p>
+        <figure class="still">
+          <a href="../assets/station/remote-after.png"><img src="../assets/station/remote-after.png" width="1920" height="1080" loading="lazy" alt="The same pause menu after one Down press. Barrel roll has no white frame now. Radio voice has a gold fill inside a white frame, and its label reads “RADIO VOICE:” with no value after it. Music: on, beside it, is unchanged."></a>
+          <figcaption>After one Down press. Radio Voice has a gold fill and a white focus frame.</figcaption>
+        </figure>
+        <p>The move turned up a bug. The gold highlight covers gold text, so the screen shows “RADIO VOICE:” and its value disappears. These frames come from the Samsung TV Web Simulator. You can <a href="https://jokers-run.toyboxes.app/" target="_blank" rel="noopener">play the browser edition</a>.</p>
         <div class="story-links">
           <a class="stamp" href="https://jokers-run-arcade.vercel.app/" target="_blank" rel="noopener">Play the browser version <span aria-hidden="true">↗</span></a>
         </div>

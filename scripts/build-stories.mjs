@@ -16,6 +16,9 @@ const link = story => 'stories/' + story.id + '.html';
 const url = story => origin + link(story);
 const date = story => new Date(story.date + 'T00:00:00Z');
 const readable = story => date(story).toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+// A follow-up added to a published story. The story keeps its date, URL and RSS ID.
+const updated = story => story.body.filter(p => p.update).at(-1)?.update;
+const day = iso => new Date(iso + 'T00:00:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 const get = id => {
   const item = stories.find(s => s.id === id);
   if (!item) throw new Error('Unknown story ' + id);
@@ -196,6 +199,20 @@ const inlineCover = s => s.body.some(p => p.demo === 'cover');
 function paragraphs(story, prefix) {
   return story.body.map(p => {
     if (typeof p === 'string') return `<p>${esc(p)}</p>`;
+    if (Array.isArray(p)) return `<p>${p.map(part => typeof part === 'string' ? esc(part) :
+      `<a href="${esc(part[1])}" target="_blank" rel="noopener">${esc(part[0])}</a>`).join('')}</p>`;
+    if (p.update) {
+      return `<p class="update-note" id="update"><time datetime="${p.update}">Updated ${day(p.update)}</time></p>
+        <h2>${esc(p.heading)}</h2>`;
+    }
+    if (p.still) {
+      const src = prefix + 'assets/station/' + p.still;
+      if (!existsSync(base + 'assets/station/' + p.still)) throw new Error('Missing assets/station/' + p.still);
+      return `<figure class="still">
+          <a href="${src}"><img src="${src}" width="${p.width}" height="${p.height}" loading="lazy" alt="${esc(p.alt)}"></a>
+          <figcaption>${esc(p.caption)}</figcaption>
+        </figure>`;
+    }
     if (p.demo === 'postcard') return postcard(story, p.caption, prefix);
     if (p.demo === 'cover') {
       const print = artwork(story, prefix, 'lazy');
@@ -231,6 +248,7 @@ function article(s) {
   const metadata = {
     '@context': 'https://schema.org', '@type': 'BlogPosting',
     headline: s.title, description: s.intro, datePublished: s.date,
+    ...(updated(s) ? { dateModified: updated(s) } : {}),
     mainEntityOfPage: url(s), image: origin + shareImage,
     author: { '@type': 'Person', '@id': origin + '#randy', name: 'Randy Lutcavich', url: origin },
   };
@@ -276,7 +294,8 @@ function article(s) {
         <p class="intro">${esc(s.intro)}</p>
         <div class="byline">
           <a href="../index.html" rel="author"><span class="avatar"></span> Randy Lutcavich</a>
-          <time datetime="${s.date}">${readable(s)}</time>
+          <time datetime="${s.date}">${readable(s)}</time>${updated(s) ? `
+          <a class="updated" href="#update">Updated ${day(updated(s))}</a>` : ''}
           <button class="share" type="button" hidden>Copy link</button>
         </div>
       </header>${inlineCover(s) ? '' : `
@@ -357,6 +376,9 @@ for (const [i, s] of stories.entries()) {
   if (!/^[a-z0-9-]+$/.test(s.id) || !Number.isFinite(+date(s)) || date(s).toISOString().slice(0, 10) !== s.date) throw new Error('Invalid story ' + s.id);
   if (s.next === s.id) throw new Error('Choose another story to read next after ' + s.id);
   if (i && s.date > stories[i - 1].date) throw new Error('Put the newest story first');
+  for (const p of s.body.filter(p => p.update)) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(p.update) || p.update <= s.date || !p.heading) throw new Error('Invalid update to ' + s.id);
+  }
   output(link(s), article(s).replace(/[ \t]+$/gm, ''));
 }
 
