@@ -870,3 +870,14 @@ dialog::backdrop { background:#0d0c08d9 }
 #pick .result { font-size:1.04em;line-height:1.2;font-weight:760;margin:1.05em 0 .2em }
 #pick .result:empty { margin:0 }
 #pick .deal { margin-top:.75em;font-size:.88em }
+
+.newsletter { margin-top:2.2rem;max-width:36rem }
+.newsletter label { display:block;margin-bottom:.6rem;font-weight:790;font-size:clamp(1rem,1.18vw,1.3rem) }
+.newsletter-row { display:flex;flex-wrap:wrap;gap:.9rem 1rem;align-items:center }
+.newsletter input { flex:1 1 15rem;min-width:0;min-height:2.9em;padding:.6em .8em;border:2px solid var(--acid);background:var(--paper);color:var(--ink);font-size:1.05rem }
+.newsletter input:focus-visible { outline:3px solid var(--hot);outline-offset:2px }
+.newsletter .stamp { cursor:pointer;border-color:var(--acid);box-shadow:4px 5px var(--paper) }
+.newsletter .stamp:hover { border-color:var(--hot) }
+.newsletter-note { margin-top:.8rem;font-size:.92rem;opacity:.86 }
+.newsletter-note a { text-decoration:underline;text-underline-offset:.2em;color:var(--acid) }
+.plain-page .prose p + p { margin-top:1em }

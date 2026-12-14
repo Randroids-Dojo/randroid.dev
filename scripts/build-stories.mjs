@@ -2,6 +2,7 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { stories, subscribe, discord, keepsies, spotlight, channels } from './stories.mjs';
+import { analytics, newsletterForm } from './newsletter.mjs';
 
 const origin = 'https://randroid.dev/';
 const base = fileURLToPath(new URL('../', import.meta.url));
@@ -195,6 +196,7 @@ function article(s) {
   <link rel="stylesheet" href="../styles.css">
   <script type="application/ld+json">${JSON.stringify(metadata).replaceAll('<', '\\u003c')}</script>
   <script src="../main.js" defer></script>
+  ${analytics}
 </head>
 <body class="article-page">
   <header>
@@ -235,6 +237,7 @@ function article(s) {
         <a class="stamp" href="${subscribe}" target="_blank" rel="noopener">Subscribe on YouTube ${icons.out}</a>
         <a class="text-link feed-link" href="../feed.xml">Get new stories by RSS</a>
       </div>
+      ${newsletterForm('newsletter-email', '../')}
     </aside>
     <a href="${next.id}.html" class="next-story">
       <span class="mono">Read next</span>

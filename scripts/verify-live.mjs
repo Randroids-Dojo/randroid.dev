@@ -8,7 +8,8 @@ const root = new URL('../', import.meta.url);
 const pages = [
   'index.html', 'feed.xml', 'robots.txt', 'sitemap.xml', 'main.js', 'styles.css', 'easter-egg.js',
   ...stories.map(s => `stories/${s.id}.html`),
-  'splitshot/privacy/index.html', 'splitshot/apple/index.html', 'splitshot/apple/privacy/index.html'
+  'splitshot/privacy/index.html', 'splitshot/apple/index.html', 'splitshot/apple/privacy/index.html',
+  'privacy.html', 'subscribe/check.html', 'subscribe/welcome.html'
 ];
 
 async function check(file, range = false) {
@@ -41,4 +42,6 @@ for (let i = 0; i < images.length; i += 4) {
   await Promise.all(images.slice(i, i + 4).map(file => check(file)));
 }
 await check('assets/station/trailer.mp4', true);
-console.log(`Verified ${origin} against this revision. ${stories.length} stories, RSS, scripts, CSS, ${images.length} images, SplitShot pages and trailer seeking passed.`);
+const counter = await fetch(new URL('_vercel/insights/script.js', origin), { signal: AbortSignal.timeout(20000) });
+assert.equal(counter.status, 200, 'Vercel Web Analytics script is not served. Is Web Analytics enabled for the project?');
+console.log(`Verified ${origin} against this revision. ${stories.length} stories, RSS, scripts, CSS, ${images.length} images, SplitShot pages, privacy and subscribe pages, the page counter and trailer seeking passed.`);

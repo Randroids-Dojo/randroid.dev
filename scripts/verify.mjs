@@ -5,11 +5,13 @@ import { existsSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { stories, discord, subscribe, spotlight, channels } from './stories.mjs';
+import { newsletterAction } from './newsletter.mjs';
 
 const root = new URL('../', import.meta.url);
 const host = 'https://randroid.dev/';
 const read = file => readFileSync(new URL(file, root), 'utf8');
 const pages = ['index.html', ...stories.map(s => `stories/${s.id}.html`)];
+const extras = ['privacy.html', 'subscribe/check.html', 'subscribe/welcome.html'];
 const home = read('index.html');
 const feed = read('feed.xml');
 execFileSync(process.execPath, [fileURLToPath(new URL('./build-stories.mjs', import.meta.url)), '--check'], { stdio: 'inherit' });
@@ -28,12 +30,23 @@ for (const slug of home.matchAll(/data-post="([^"]+)"/g)) {
   assert.ok(home.includes(`<template id="${slug[1]}">`));
   assert.ok(home.includes(`href="#blog/${slug[1]}"`));
 }
-for (const file of pages) {
+for (const file of [...pages, ...extras]) {
   const html = read(file);
+  assert.ok(html.includes('<script defer src="/_vercel/insights/script.js"></script>'), file + ' page counter');
+  if (extras.includes(file)) {
+    assert.equal(html.match(/<link rel="canonical" href="(.*?)"/)[1], host + file);
+    for (const [, ref] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
+      const url = new URL(ref, new URL(file, host));
+      if (url.origin !== new URL(host).origin || url.pathname.startsWith('/_vercel/')) continue;
+      assert.ok(existsSync(new URL(url.pathname === '/' ? 'index.html' : url.pathname.slice(1), root)), file + ' → ' + ref);
+    }
+    continue;
+  }
   const address = host + (file === 'index.html' ? '' : file);
   assert.equal(html.match(/<link rel="canonical" href="(.*?)"/)[1], address);
   assert.ok(read('sitemap.xml').includes(`<loc>${address}</loc>`));
   assert.ok(html.includes('application/rss+xml') && html.includes(discord) && html.includes(subscribe), file);
+  assert.ok(html.includes(`action="${newsletterAction}"`) && html.includes('name="email_address"'), file + ' email form');
   const schema = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]+?)<\/script>/)[1]);
   if (file !== 'index.html') {
     assert.equal(schema.mainEntityOfPage, address);
@@ -45,7 +58,7 @@ for (const file of pages) {
   for (const [, ref] of refs) {
     const url = new URL(ref, base);
     assert.ok(url.protocol === 'https:', 'Unexpected URL ' + ref);
-    if (url.origin !== base.origin) continue;
+    if (url.origin !== base.origin || url.pathname.startsWith('/_vercel/')) continue;
     const target = url.pathname === '/' ? 'index.html' : url.pathname.slice(1);
     assert.ok(existsSync(new URL(target, root)), file + ' → ' + target);
     if (url.hash && !url.hash.startsWith('#blog/')) assert.ok(read(target).includes(`id="${url.hash.slice(1)}"`), ref);
@@ -54,7 +67,7 @@ for (const file of pages) {
 for (const [, path] of read('styles.css').matchAll(/url\("(assets\/[^"]+)"\)/g)) {
   assert.ok(existsSync(new URL(path, root)), path);
 }
-console.log('Archive counts, article URLs, local links, media and metadata passed.');
+console.log('Archive counts, article URLs, local links, media, metadata, email forms and page counters passed.');
 
 async function browserChecks(engine, width, height) {
   const browser = await engine.launch();
@@ -63,11 +76,20 @@ async function browserChecks(engine, width, height) {
     page.setDefaultTimeout(8000);
     const errors = [];
     let posts = 0;
+    let signups = 0;
     const origin = 'https://dojo.test';
     page.on('pageerror', e => errors.push(e.message));
     await page.route('**/*', route => {
       const request = route.request();
       const url = new URL(request.url());
+      if (request.url() === newsletterAction) {
+        // Never reaches Kit. Kit answers with a 302 to the check-your-email page. Browsers can't be
+        // handed a faked redirect for a form post, so a refresh to the same page stands in for it.
+        assert.equal(request.method(), 'POST');
+        assert.equal(new URLSearchParams(request.postData()).get('email_address'), 'reader@example.com');
+        signups++;
+        return route.fulfill({ status: 200, contentType: 'text/html', body: `<meta http-equiv="refresh" content="0;url=${origin}/subscribe/check.html">` });
+      }
       if (url.origin !== origin) return route.abort();
       if (url.pathname === '/api/feedback') {
         assert.equal(request.method(), 'POST');
@@ -116,13 +138,19 @@ async function browserChecks(engine, width, height) {
     await page.waitForSelector('#reader[open]');
     await page.keyboard.press('Escape');
     await page.waitForSelector('#reader', {state:'hidden'});
+    await page.fill('#newsletter-email', 'reader@example.com');
+    await page.click('.newsletter button');
+    await page.waitForURL(origin + '/subscribe/check.html');
+    assert.equal(signups, 1);
+    await open('index.html');
     await page.click('#feedback');
     await page.fill('#feedback-form textarea', 'Local fixture');
     await page.click('#feedback-form button');
     await page.waitForSelector('#feedback-status a');
     assert.equal(posts, 1);
-    for (const file of pages.slice(1)) {
+    for (const file of [...pages.slice(1), ...extras]) {
       await open(file);
+      if (file.startsWith('stories/')) assert.equal(await page.locator('.newsletter input[type=email]').count(), 1, file);
       if (await page.locator('.aquarium').count()) await checkVoice();
       if (await page.locator('#pick').count()) {
         await page.locator('.handful button').first().click();
