@@ -6,7 +6,7 @@
     <atom:link href="https://randroid.dev/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Randy Lutcavich’s experiments with games, AI, gadgets and music.</description>
     <language>en-US</language>
-    <lastBuildDate>Sun, 13 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 00:00:00 GMT</lastBuildDate>
     <item>
       <title>My brother had laser locks. I had an AOL CD.</title>
       <link>https://randroid.dev/stories/jaxs-jailbreak.html</link>
@@ -117,7 +117,20 @@
         &lt;p&gt;Here’s the part that got me. Look at the pause screen. It starts with two columns of buttons, turns into three, then four. If I’m in the middle of a row of three and press down, where am I supposed to end up?&lt;/p&gt;
         &lt;blockquote&gt;A mouse can go anywhere. A TV remote needs a path.&lt;/blockquote&gt;
         &lt;p&gt;Every menu needs a visible selection. If you leave to read the privacy policy and come back, the highlight needs to be right where you left it. If you switch away from the game, the game needs to stop and wait for you.&lt;/p&gt;
-        &lt;p&gt;I’ve got an offline TV build and a set of tests that can take it through an entire mission. I’m still working on the TV release. In the meantime the browser version is playable right here.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://jokers-run-arcade.vercel.app/&quot;&gt;Play the browser version&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://randroid.dev/stories/tv-remote.html&quot;&gt;Read on randroid.dev&lt;/a&gt;&lt;/p&gt;</description>
+        &lt;p&gt;I’ve got an offline TV build and a set of tests that can take it through an entire mission. I’m still working on the TV release. In the meantime the browser version is playable right here.&lt;/p&gt;
+        &lt;p class=&quot;update-note&quot; id=&quot;update&quot;&gt;&lt;time datetime=&quot;2026-12-14&quot;&gt;Updated December 14, 2026&lt;/time&gt;&lt;/p&gt;
+        &lt;h2&gt;One pixel would have been a landslide&lt;/h2&gt;
+        &lt;p&gt;In the Joker’s Run pause menu, the white frame is on Barrel roll. Look at the four settings underneath. Where would you land if you pressed Down once?&lt;/p&gt;
+        &lt;figure class=&quot;still&quot;&gt;
+          &lt;a href=&quot;https://randroid.dev/assets/station/remote-before.png&quot;&gt;&lt;img src=&quot;https://randroid.dev/assets/station/remote-before.png&quot; width=&quot;1920&quot; height=&quot;1080&quot; loading=&quot;lazy&quot; alt=&quot;The Joker’s Run pause menu. A white frame surrounds Barrel roll, in the middle of the second row of flight commands. The row of settings underneath reads Invert pitch: off, Radio voice: on, Music: on and Reduced shake: off.&quot;&gt;&lt;/a&gt;
+          &lt;figcaption&gt;Before the press. Barrel roll has the white focus frame.&lt;/figcaption&gt;
+        &lt;/figure&gt;
+        &lt;p&gt;One Down press lands on Radio Voice. Its centre is just 1/256 of a pixel closer to Barrel roll’s than Music’s is. Radio Voice would also win an exact tie because it comes first in the menu.&lt;/p&gt;
+        &lt;figure class=&quot;still&quot;&gt;
+          &lt;a href=&quot;https://randroid.dev/assets/station/remote-after.png&quot;&gt;&lt;img src=&quot;https://randroid.dev/assets/station/remote-after.png&quot; width=&quot;1920&quot; height=&quot;1080&quot; loading=&quot;lazy&quot; alt=&quot;The same pause menu after one Down press. Barrel roll has no white frame now. Radio voice has a gold fill inside a white frame, and its label reads “RADIO VOICE:” with no value after it. Music: on, beside it, is unchanged.&quot;&gt;&lt;/a&gt;
+          &lt;figcaption&gt;After one Down press. Radio Voice has a gold fill and a white focus frame.&lt;/figcaption&gt;
+        &lt;/figure&gt;
+        &lt;p&gt;The move turned up a bug. The gold highlight covers gold text, so the screen shows “RADIO VOICE:” and its value disappears. These frames come from the Samsung TV Web Simulator. You can &lt;a href=&quot;https://jokers-run.toyboxes.app/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;play the browser edition&lt;/a&gt;.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://jokers-run-arcade.vercel.app/&quot;&gt;Play the browser version&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://randroid.dev/stories/tv-remote.html&quot;&gt;Read on randroid.dev&lt;/a&gt;&lt;/p&gt;</description>
     </item>
     <item>
       <title>My AI agents keep missing meetings.</title>

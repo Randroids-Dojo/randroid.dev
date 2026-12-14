@@ -154,6 +154,14 @@ async function browserChecks(engine, width, height) {
       await open(file);
       if (file.startsWith('stories/')) assert.equal(await page.locator('.newsletter input[type=email]').count(), 1, file);
       if (await page.locator('.aquarium').count()) await checkVoice();
+      // Each full frame in a follow-up opens at its native size.
+      for (const still of await page.locator('.still img').all()) {
+        await still.scrollIntoViewIfNeeded();
+        await page.waitForFunction(img => img.complete && img.naturalWidth, await still.elementHandle());
+        assert.ok(await still.evaluate(img => img.src === img.closest('a').href &&
+          img.naturalWidth === +img.getAttribute('width') && img.naturalHeight === +img.getAttribute('height')), file + ' still');
+        assert.ok(await still.evaluate(img => img.alt.length > 40 && img.closest('figure').querySelector('figcaption').textContent.trim()), file + ' still text');
+      }
       if (await page.locator('#pick').count()) {
         await page.locator('.handful button').first().click();
         assert.equal(await page.locator('.chosen').count(), 1);
