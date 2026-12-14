@@ -5,6 +5,10 @@ import { fileURLToPath } from 'node:url';
 import { stories } from './stories.mjs';
 
 const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_MODULE || 'playwright');
+const selected = process.argv.slice(2);
+for (const id of selected) {
+  if (!stories.some(s => s.id === id)) throw new Error('Unknown story ' + id);
+}
 const site = new URL('../', import.meta.url);
 const output = file => fileURLToPath(new URL(file, site));
 const posterCSS = `
@@ -26,6 +30,11 @@ const posterCSS = `
   #print:before { content:"";right:14px;transform:rotate(-.8deg);background:var(--paper) }
   #print .article-print>img { width:100%;height:100%;object-fit:cover;transform:none;box-shadow:none;border:0;max-height:none;max-width:none }
   #print .article-print { padding:0 }
+  #print .jax-print { height:100% }
+  #print .jax-print>img { object-position:80% center }
+  #print .jax-souvenir:before { width:40%;top:20%;left:7% }
+  #print .jax-ad { width:46%;top:43%;left:10% }
+  #print .jax-pose { width:32%;top:65%;left:42% }
   #print .muse-art img { object-position:center 25% }
   #print .sunset-art img { object-position:16% center }
   #print .agents-art img { object-position:20% center }
@@ -66,6 +75,7 @@ try {
 
   const colors = ['#ebfa19', '#ffb4dc', '#5acaf8', '#ff614d'];
   for (const [i, s] of stories.entries()) {
+    if (selected.length && !selected.includes(s.id)) continue;
     await load('stories/' + s.id + '.html', 1200, 630);
     await page.addStyleTag({ content: posterCSS });
     await page.evaluate(async bg => {
@@ -81,6 +91,10 @@ try {
       sign.append(get('.avatar'), name);
       block.append(get('.station'), get('h1'), get('.article-print'), sign);
       document.body.replaceChildren(block);
+      if (get('#knock')) {
+        get('#knock').removeAttribute('data-state');
+        get('.jax-knock').remove();
+      }
       if (get('.fish-voice')) get('.fish-voice').textContent = 'Blub, blub, blub!';
       await Promise.all([...document.images].map(img => img.decode()));
       await document.fonts.ready;

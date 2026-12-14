@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 516 222" fill-rule="evenodd">
+  <title>Jax’s Jailbreak</title>
+  <defs>
+    <path id="j" d="M4 0H52V115L40 128H10L0 118V83H19V107H30V19H4Z"/>
+    <path id="a" d="M0 128L13 0H49L62 128H39L37 102H24L22 128ZM25 82H36L31 20Z"/>
+    <path id="x" d="M0 0H23L32 42L41 0H64L46 63L65 128H40L31 84L23 128H0L18 64Z"/>
+    <path id="s" d="M52 41H32V19H21V48L52 70V118L42 128H10L0 118V88H20V109H31V80L0 58V10L10 0H42L52 10Z"/>
+    <pattern id="wear" width="137" height="79" patternUnits="userSpaceOnUse">
+      <path d="M1 17l6-2 3 1-7 2m79 3 14-3-9 3-3 2M31 69l14-4-9 4-3-1m44-20 1-1 2 1-3 3m38 5 5-3-4 5M73 2l-4 5-1-2" fill="#373737"/>
+      <path d="M23 11h3l-1 2m7 27h3v1h-4m27 12 6-1-6 2m48 19h3v2l-4-1m9-49 3 1-4 1-1-2M9 70l5-4-2 4" fill="#aaa"/>
+    </pattern>
+    <mask id="rub">
+      <rect width="516" height="222" fill="white"/>
+      <rect width="516" height="222" fill="url(#wear)"/>
+      <path d="M6 143l92-6-34 4-4 2-7-2-41 4m305-14 82-9-56 8-14-1-3 3m93 53 88-6-29 4-11-1-26 4m-299 7 75-7-14 3-9-1-13 2-2 2m-8-151 63-7-30 5-3 3-7-2" fill="black"/>
+    </mask>
+  </defs>
+  <g mask="url(#rub)" transform="translate(2 4)">
+    <g fill="#f8be40" transform="scale(.85 .535)">
+      <use xlink:href="#j"/>
+      <use xlink:href="#a" x="62"/>
+      <use xlink:href="#x" x="132"/>
+      <path d="M204 0H225V23L210 47H201L208 24H204Z"/>
+      <use xlink:href="#s" x="235"/>
+    </g>
+    <g fill="#f8be40">
+      <path d="M263 29H421V35H263ZM263 43H421V45H263Z"/>
+      <path d="M440 7l6-1-1 58-7 3zm16 0 7-1-1 57-7 1zm17-2 6 1-1 60-7 1zm17 0 6 1-1 55-6 5z"/>
+      <path d="M429 57l77-46 1 7-78 47z"/>
+    </g>
+    <g fill="#f8eace" transform="translate(0 84)">
+      <use xlink:href="#j"/>
+      <use xlink:href="#a" x="57"/>
+      <path d="M125 0H147V128H125Z M157 0H179V107H204V128H157Z"/>
+      <path transform="translate(211)" d="M0 0H43L53 10V53L43 62L54 71V117L43 128H0ZM21 19V52H32V19ZM21 73V109H32V73Z"/>
+      <path transform="translate(273)" d="M0 0H44L54 10V65L44 74L57 128H34L24 78H21V128H0ZM21 20V57H33V20Z"/>
+      <path transform="translate(336)" d="M0 0H47V21H22V51H43V72H22V107H48V128H0Z"/>
+      <use xlink:href="#a" x="388"/>
+      <path transform="translate(454)" d="M0 0H21V49L35 0H58L39 60L59 128H35L21 74V128H0Z"/>
+    </g>
+  </g>
+</svg>

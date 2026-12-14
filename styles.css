@@ -820,6 +820,76 @@ dialog::backdrop { background:#0d0c08d9 }
   *,*:before,*:after { transition:none!important;animation:none!important }
 }
 
+/* The old WiNF ad sits on top of the new cover. Each costume has four 128px frames. */
+.jax-print { position:relative;isolation:isolate;container-type:inline-size;width:100%;height:100%;background:#0d232e;overflow:hidden }
+.article-print .jax-print { height:auto;aspect-ratio:1.78 }
+.jax-print>img { position:absolute;inset:0;object-position:68% 30% }
+.jax-souvenir { position:absolute;inset:0 }
+/* The shiny side of the trial CD peeks out from behind the old print. */
+.jax-souvenir:before {
+  content:"";position:absolute;top:5%;left:35%;width:25%;aspect-ratio:1;border-radius:50%;
+  background:
+    radial-gradient(circle closest-side,transparent 12%,#fcffff 13%,#808996 15%,#cad5e1 16% 25%,#626b73 26%,#e9f4ff 29%,transparent 30% 92%,#fff9 94%,#657483 98%,white 99%),
+    repeating-conic-gradient(from 21deg,#cbd2d8,#fff 18deg,#a7e5ff 25deg,#e3acfc 33deg,#f8eea7 38deg,#a4cfc8 43deg,#adb2bb 60deg,#f4f9ff 105deg,#808997 149deg,#cbd2d8 180deg);
+  mask:radial-gradient(circle closest-side,transparent 12%,#000 13%);
+}
+.jax-ad {
+  position:absolute;top:13%;left:8%;width:36%;padding:1.3% 1.3% 0;
+  transform:rotate(-7deg);background:var(--paper);box-shadow:1cqw 1cqw 0 #0b1215d9;
+  color:var(--ink);text-align:center;font:400 2.08cqw/2.3 var(--pen);
+}
+.jax-ad:after {
+  content:"";position:absolute;top:-3.5%;width:38%;height:11%;left:33%;
+  transform:rotate(12deg);background:var(--grain),#eadfbcbb;
+}
+.jax-print .jax-ad img { width:100%;height:auto;aspect-ratio:1;transform:none }
+.jax-pose {
+  position:absolute;left:35%;top:41%;width:22%;aspect-ratio:1;overflow:hidden;
+  transform:rotate(-9deg);filter:drop-shadow(0 .6cqw 0 var(--paper)) drop-shadow(.7cqw 1cqw 0 var(--ink));
+}
+.jax-print .jax-pose img { width:400%;height:100%;max-width:none;transform:none;transition:none }
+.jax-knock { position:absolute;inset:0;width:100%;height:100%;text-align:center;user-select:none }
+.jax-print .jax-letters { position:absolute;top:23%;left:6%;width:41%;height:auto;filter:drop-shadow(.6cqw .6cqw 0 #0c1114);transform:rotate(-4deg) }
+.jax-knock:focus-visible { outline:4px solid var(--acid);outline-offset:-5px }
+.jax-cue,.jax-again {
+  position:absolute;background:var(--acid);color:var(--ink);box-shadow:.5cqw .5cqw 0 var(--ink);
+  font:400 3.1cqw/1.1 var(--pen);transform:rotate(-3deg);white-space:nowrap;padding:.38em .74em;
+}
+.jax-cue { left:26.5%;top:66%;transform:translateX(-50%) rotate(-3deg) }
+.jax-again { right:4%;bottom:6%;font:700 clamp(.85rem,2.1cqw,1.2rem)/1.25 var(--type);padding:.54em .8em;background:var(--paper) }
+.jax-knock:hover .jax-cue,.jax-again:hover { background:var(--hot) }
+.jax-print:is([data-state="closed"],[data-state="once"]) .jax-souvenir,.jax-print[data-state="open"] .jax-letters { visibility:hidden }
+.jax-print[data-state="once"] .jax-letters { transform:rotate(2deg) scale(.95) }
+.jax-print[data-state="once"] .jax-cue { transform:translateX(-50%) rotate(3deg);background:var(--paper) }
+.jax-print[data-state="open"] .jax-ad { width:32%;top:8%;left:10% }
+.jax-print[data-state="open"] .jax-souvenir:before { left:33%;top:2% }
+.jax-print[data-state="open"] .jax-pose { left:37% }
+.jax-print[data-state="open"] .jax-cue { top:79% }
+.jax-print[data-state="open"] .jax-souvenir { animation:unpack .3s ease-out }
+.jax-print[data-state="open"] .jax-pose img { animation:jax-frames .54s steps(4) 2 }
+@keyframes unpack { from { opacity:.1;transform:translateY(20%) rotate(7deg) } }
+@keyframes jax-frames { to { transform:translateX(-100%) } }
+@media(max-width:580px) {
+  .article-print .jax-print { aspect-ratio:1.36 }
+  .jax-print .jax-letters { top:25%;left:4%;width:46% }
+  .jax-cue { font-size:4.2cqw;top:62% }
+  .jax-print[data-state="open"] .jax-ad { width:41%;left:6%;top:9%;font-size:2.7cqw }
+  .jax-print[data-state="open"] .jax-souvenir:before { left:36%;width:29%;top:4% }
+  .jax-print[data-state="open"] .jax-pose { width:28%;left:42% }
+  .jax-print[data-state="open"] .jax-cue { left:29%;top:78% }
+}
+
+/* Keep the two original screen heights aligned without cropping either game. */
+.phone-shots {
+  display:grid;grid-template-columns:9fr 10fr;gap:5%;
+  width:min(96%,580px);margin:2em auto;text-align:center;
+}
+.prose .phone-shots figure { margin:0;min-width:0 }
+.phone-shots a { display:block;cursor:zoom-in;border:2px solid;box-shadow:4px 4px 0 var(--ink) }
+.phone-shots a:is(:hover,:focus-visible) { box-shadow:4px 4px 0 var(--hot) }
+.prose .phone-shots img { display:block;margin:0 }
+.prose .phone-shots figcaption { margin-top:.5em;font:400 clamp(1.15rem,3vw,1.6rem)/1.3 var(--pen);transform:rotate(-3deg) }
+
 /* A sample hand in the Keepsies story. All three cards stay on this page. */
 #pick {
   text-align:center;

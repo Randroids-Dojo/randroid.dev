@@ -130,8 +130,10 @@ async function browserChecks(engine, width, height) {
     await page.click('.feature .stamp');
     await page.waitForURL(origin + '/stories/' + stories[0].id + '.html');
     await page.goBack();
-    await page.fill('#search', "Jax's");
-    assert.equal(await page.locator('.entry:visible').count(), 1);
+    for (const query of ["Jax's", 'Jumping Jax’s Jailbreak', 'Jump Jax!', 'JumpJax', 'JJJB2']) {
+      await page.fill('#search', query);
+      assert.deepEqual(await page.locator('.entry:visible h3').allTextContents(), ['Jax’s Jailbreak'], query);
+    }
     await page.fill('#search', '');
     await page.click('#blog summary');
     await page.click('[href="#blog/post-6"]');
@@ -157,6 +159,32 @@ async function browserChecks(engine, width, height) {
         assert.equal(await page.locator('.chosen').count(), 1);
         await page.click('.deal');
         assert.equal(await page.locator('.chosen').count(), 0);
+      }
+      if (await page.locator('#knock').count()) {
+        const shots = page.locator('.phone-shots img');
+        assert.equal(await shots.count(), 2);
+        await page.locator('.phone-shots').scrollIntoViewIfNeeded();
+        await page.waitForFunction(() => [...document.querySelectorAll('.phone-shots img')].every(img => img.complete && img.naturalWidth));
+        for (const shot of await shots.all()) {
+          assert.ok(await shot.evaluate(img => img.src === img.closest('a').href && img.naturalWidth === +img.getAttribute('width')));
+        }
+        const print = page.locator('#knock');
+        const door = print.locator('.jax-knock');
+        assert.equal(await print.getAttribute('data-state'), 'closed');
+        await door.press('Enter');
+        assert.equal(await print.getAttribute('data-state'), 'once');
+        await door.press('Space');
+        assert.equal(await print.getAttribute('data-state'), 'open');
+        await print.locator('.jax-ad img').evaluate(img => img.decode());
+        for (const [i, suit] of ['Stripes', 'Jailbird', 'Balrog', 'Stripes'].entries()) {
+          if (i) await door.click();
+          const sprite = print.locator('[data-suit]:visible');
+          assert.equal(await sprite.getAttribute('data-suit'), suit);
+          await sprite.evaluate(img => img.decode());
+        }
+        await print.locator('.jax-again').click();
+        assert.equal(await print.getAttribute('data-state'), 'closed');
+        assert.ok(await door.evaluate(el => el === document.activeElement));
       }
     }
     assert.deepEqual(errors, []);

@@ -33,7 +33,31 @@ const photo = (name, alt, prefix = '', loading = 'lazy') => {
   if (!existsSync(base + path)) throw new Error('Missing ' + path);
   return `<img src="${prefix}${path}" alt="${esc(alt)}" loading="${loading}">`;
 };
+function jaxPrint(story, prefix, loading) {
+  const poster = photo('jax-poster', 'The original Jumping Jax’s Jail Break ad from WiNF Studios.', prefix, loading);
+  if (prefix === origin) {
+    return `${poster}<p><a href="${url(story)}#knock">Knock twice to meet the original Jax on Dojo TV</a></p>`;
+  }
+  const article = prefix === '../';
+  const suits = [['stripes', 'Stripes'], ['orange', 'Jailbird'], ['devil', 'Balrog']];
+  return `<div class="jax-print"${article ? ' id="knock"' : ''}>
+            ${photo('jax', article ? 'Jax in yellow looking through the bars of his cell.' : story.alt, prefix, loading)}
+            <div class="jax-souvenir">
+              <div class="jax-ad">${poster}<span>WiNF Studios · 2012</span></div>
+              <span class="jax-pose" aria-hidden="true">${suits.slice(0, article ? 3 : 1).map(([file, suit], i) =>
+                `<img src="${prefix}assets/station/jax-${file}.webp" alt="" data-suit="${suit}"${i ? ' hidden' : ''}>`).join('')}</span>
+            </div>${article ? `
+            <button class="jax-knock" type="button" hidden>
+              <img class="jax-letters" src="../assets/station/jax-logo.svg" alt="Jax’s Jailbreak">
+              <span class="jax-cue">Knock twice</span>
+            </button>
+            <button class="jax-again" type="button" hidden>↻ Replay</button>
+            <span class="sr-only" role="status"></span>` : ''}
+          </div>`;
+}
+
 function artwork(story, prefix = '', loading = 'lazy') {
+  if (story.art === 'jax') return jaxPrint(story, prefix, loading);
   if (story.art === 'fish') {
     return `<button class="aquarium" type="button">
             <span class="bubbles" aria-hidden="true"></span>
@@ -51,6 +75,8 @@ function artwork(story, prefix = '', loading = 'lazy') {
 }
 
 function feature(story) {
+  const game = story.id === 'finding-players' ? ['Play Keepsies', keepsies] :
+    story.art === 'jax' ? ['Play Jax', story.links[0][1]] : null;
   // An interactive cover must never be nested in a link.
   const print = story.art === 'fish' ? artwork(story) :
     `<a class="feature-print art" href="${link(story)}" tabindex="-1" aria-hidden="true">
@@ -63,8 +89,8 @@ function feature(story) {
           <h2><a href="${link(story)}">${esc(story.title)}</a></h2>
           <p>${esc(story.intro)}</p>
           <div class="story-links">
-            <a class="stamp" href="${link(story)}">${story.id === 'finding-players' ? 'Read &amp; play' : 'Read the story'} ${icons.next}</a>
-            ${story.id === 'finding-players' ? `<a class="text-link" href="${esc(keepsies)}" target="_blank" rel="noopener">Play Keepsies ${icons.out}</a>` : ''}
+            <a class="stamp" href="${link(story)}">${game ? 'Read &amp; play' : 'Read the story'} ${icons.next}</a>
+            ${game ? `<a class="text-link" href="${esc(game[1])}" target="_blank" rel="noopener">${esc(game[0])} ${icons.out}</a>` : ''}
           </div>
         </div>
       </article>`;
@@ -154,6 +180,16 @@ function paragraphs(story, prefix) {
       return blindPick();
     }
     if (p.aside) return `<blockquote>${esc(p.aside)}</blockquote>`;
+    if (p.screens) {
+      const shots = p.screens.map(({ file, label, width, height, alt }) => {
+        const src = prefix + 'assets/station/' + file;
+        return `<figure>
+            <a href="${src}"><img src="${src}" width="${width}" height="${height}" loading="lazy" alt="${esc(label)}. ${esc(alt)}"></a>
+            <figcaption>${esc(label)}</figcaption>
+          </figure>`;
+      });
+      return `<div class="phone-shots">${shots.join('\n          ')}</div>`;
+    }
     return `<figure>${photo(p.image, p.alt, prefix)}<figcaption>${esc(p.caption)}</figcaption></figure>`;
   }).join('\n        ');
 }

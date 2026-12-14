@@ -26,7 +26,7 @@ Add new entries at the top of the matching grid in [index.html](index.html) and 
 The optional visual tools use Playwright. Install it in a separate tools folder to keep the site dependency-free. Set `PLAYWRIGHT_MODULE` to the absolute path of the installed Playwright package if it is outside the project.
 
 - `node scripts/verify.mjs --browser` runs Chromium and WebKit against local files. The test intercepts the feedback endpoint, blocks external requests and never creates an issue.
-- `node scripts/covers.mjs` captures the social images and the four viewport previews used by the glass-break Easter egg. Run the story build again after creating new covers so the pages pick up the new images. Review each crop before publishing.
+- `node scripts/covers.mjs` captures the social images and the four viewport previews used by the glass-break Easter egg. Pass story IDs (for example `node scripts/covers.mjs jaxs-jailbreak`) to limit article covers to specific stories. Run the story build again after creating new covers so the pages pick up the new images. Review each crop before publishing.
 - `node scripts/build-stories.mjs --check` fails if the generated HTML or feed is out of sync.
 
 ## Release

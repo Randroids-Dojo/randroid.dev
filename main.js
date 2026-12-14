@@ -124,6 +124,59 @@
     });
   }
 
+  // An interactive look at the 2012 poster. No timing or fine motor control required here.
+  function setupJax(print) {
+    const knock = $('.jax-knock', print);
+    const again = $('.jax-again', print);
+    const cue = $('.jax-cue', print);
+    const status = $('[role=status]', print);
+    const costumes = $$('.jax-pose img', print);
+    let beat = 0;
+    let sound;
+    function tap() {
+      if (!window.AudioContext) return;
+      try {
+        sound ||= new AudioContext();
+        if (sound.state === 'suspended') sound.resume().catch(() => {});
+        const t = sound.currentTime;
+        const tone = sound.createOscillator();
+        const volume = sound.createGain();
+        tone.type = 'triangle';
+        tone.frequency.setValueAtTime(beat === 1 ? 305 : 268, t);
+        tone.frequency.exponentialRampToValueAtTime(91, t + .065);
+        volume.gain.setValueAtTime(.0001, t);
+        volume.gain.exponentialRampToValueAtTime(.33, t + .002);
+        volume.gain.exponentialRampToValueAtTime(.0001, t + .105);
+        tone.connect(volume).connect(sound.destination);
+        tone.start(t);
+        tone.stop(t + .11);
+      } catch { /* The visual knock works without audio. */ }
+    }
+    function render() {
+      const open = beat >= 2;
+      const suit = open ? (beat - 2) % costumes.length : 0;
+      print.dataset.state = open ? 'open' : beat ? 'once' : 'closed';
+      costumes.forEach((art, i) => { art.hidden = i !== suit; });
+      cue.textContent = open ? 'Change costume' : beat ? 'One more knock' : 'Knock twice';
+      knock.setAttribute('aria-label', open ? 'Change costume on the original WiNF poster' : cue.textContent + ' on the Jax’s Jailbreak title');
+      again.hidden = !open;
+      status.textContent = open ? 'The original WiNF Studios poster from 2012. Jax is wearing ' + costumes[suit].dataset.suit + '.' :
+        beat ? 'One more knock.' : '';
+    }
+    knock.addEventListener('click', () => {
+      tap();
+      beat++;
+      render();
+    });
+    again.addEventListener('click', () => {
+      beat = 0;
+      render();
+      knock.focus({ preventScroll: true });
+    });
+    render();
+    knock.hidden = false;
+  }
+
   function setupPick(section) {
     const hand = $('.handful', section);
     const cards = $$('button', hand);
@@ -220,7 +273,7 @@
       shelf, count: $('.count', shelf), entries: $$('.entry', shelf),
     }));
     const key = text => text.toLowerCase().normalize('NFKD').replace(/[’']/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
-    const sources = new Map($$('.entry').map(entry => [entry, key(entry.textContent)]));
+    const sources = new Map($$('.entry').map(entry => [entry, key(entry.textContent + ' ' + (entry.dataset.aliases || ''))]));
     let previous;
     function filter() {
       const query = key(search.value);
@@ -382,6 +435,7 @@
   setupFeed();
   $$('.aquarium').forEach(setupFish);
   if ($('#pick')) setupPick($('#pick'));
+  if ($('#knock')) setupJax($('#knock'));
   window.addEventListener('pagehide', stopAudio);
   if ($('#hero')) {
     setupTV($('#hero'));
