@@ -717,6 +717,11 @@ dialog::backdrop { background:#0d0c08d9 }
 .prose a:not(.stamp) { text-decoration:underline;text-underline-offset:.16em }
 .prose pre { white-space:pre-wrap;font-size:.9em;border-left:4px solid;padding:1rem }
 .prose img { width:100%;height:auto;margin-block:1.8em .6em }
+.prose .article-print { width:100%;margin-block:2em 1.4em }
+.prose .article-print img { margin:0 }
+.prose .jax-print>img { height:100% }
+.article-title:has(+ .prose) { max-width:800px }
+.article-title+.prose { margin-top:0 }
 .prose blockquote { margin:1.2em 0;font:400 clamp(1.9rem,3.7vw,2.75rem)/1.14 var(--pen);letter-spacing:-.032em;transform:rotate(-1.75deg);text-wrap:balance }
 .prose .signature { font:400 2rem/1 var(--pen);margin:1.7em 0 0;transform:rotate(-6deg);width:fit-content }
 .article-outro {
@@ -889,6 +894,31 @@ dialog::backdrop { background:#0d0c08d9 }
 .phone-shots a:is(:hover,:focus-visible) { box-shadow:4px 4px 0 var(--hot) }
 .prose .phone-shots img { display:block;margin:0 }
 .prose .phone-shots figcaption { margin-top:.5em;font:400 clamp(1.15rem,3vw,1.6rem)/1.3 var(--pen);transform:rotate(-3deg) }
+
+/* A matching pair of stills from the game. The phone and note stay put when the stamp turns. */
+.prose .nell { width:min(100%,460px);margin:1.75em auto 2em }
+.nell details { position:relative;isolation:isolate;box-shadow:4px 5px 0 var(--ink) }
+.nell summary { display:block;list-style:none }
+.nell summary::-webkit-details-marker { display:none }
+.prose .nell img { display:block;margin:0 }
+.nell details>img { position:absolute;inset:0;pointer-events:none }
+.peel-cue {
+  position:absolute;z-index:1;right:13%;top:49%;background:var(--acid);color:var(--ink);
+  transform:rotate(-4deg);box-shadow:2px 3px 0 var(--ink);padding:.33em .65em;
+  font:400 clamp(1rem,4.5vw,1.36rem)/1.2 var(--pen);
+}
+.peel-cue [aria-hidden] { font-family:var(--type);font-weight:800 }
+.nell summary:hover .peel-cue { background:var(--hot) }
+.nell details:not([open]) .peel-cue span:nth-child(2),.nell details[open] .peel-cue span:first-child { display:none }
+.prose .nell figcaption {
+  display:flex;gap:1.2em;align-items:center;margin:1.4em .4em .35em;
+  font:520 1rem/1.4 var(--type);letter-spacing:-.01em;
+}
+.nell .postmark {
+  flex:none;display:grid;place-content:center;width:6.2em;aspect-ratio:1;text-align:center;
+  font:700 .76rem/1.3 var(--code);color:#8f381f;letter-spacing:.01em;transform:rotate(-12deg);
+  border:2px solid;outline:1px solid;outline-offset:2px;border-radius:50%;
+}
 
 /* A sample hand in the Keepsies story. All three cards stay on this page. */
 #pick {

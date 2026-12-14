@@ -172,9 +172,35 @@ function blindPick() {
         </section>`;
 }
 
+function postcard(story, caption, prefix) {
+  const source = prefix + 'assets/station/jax-';
+  const front = `<img src="${source}postcard.jpg" width="860" height="1134" loading="lazy" alt="Nell’s postcard with a rotary phone and a skull stamp. She writes, “That racket on our last call? A pigeon flew into the kitchen.”">`;
+  if (prefix === origin) {
+    return `<figure><a href="${url(story)}#postcard">${front}</a><figcaption>JJJB · 1 OCT 12. ${esc(caption)}</figcaption></figure>
+        <p><a href="${url(story)}#postcard">Lift the stamp on Nell’s postcard</a> to find the old skull and a note from Nell. “P.S. Hired him. He works for crumbs. Two knocks on the title.”</p>`;
+  }
+  return `<figure class="nell" id="postcard">
+          <details>
+            <summary>
+              ${front}
+              <span class="peel-cue"><span>Lift the stamp</span><span>Put it back</span> <span aria-hidden="true">↘</span></span>
+            </summary>
+            <img src="${source}postscript.jpg" width="860" height="1134" loading="lazy" alt="The original skull power-up is under the stamp. Nell’s note now reads, “P.S. Hired him. He works for crumbs. Two knocks on the title.”">
+          </details>
+          <figcaption><span class="postmark">JJJB<br>1 OCT 12</span>${esc(caption)}</figcaption>
+        </figure>`;
+}
+
+const inlineCover = s => s.body.some(p => p.demo === 'cover');
+
 function paragraphs(story, prefix) {
   return story.body.map(p => {
     if (typeof p === 'string') return `<p>${esc(p)}</p>`;
+    if (p.demo === 'postcard') return postcard(story, p.caption, prefix);
+    if (p.demo === 'cover') {
+      const print = artwork(story, prefix, 'lazy');
+      return prefix === origin ? print : `<div class="article-print ${story.art}-art">${print}</div>`;
+    }
     if (p.demo === 'pick') {
       if (prefix === origin) return `<p><a href="${url(story)}#pick">Try a sample hand on randroid.dev</a></p>`;
       return blindPick();
@@ -253,10 +279,10 @@ function article(s) {
           <time datetime="${s.date}">${readable(s)}</time>
           <button class="share" type="button" hidden>Copy link</button>
         </div>
-      </header>
+      </header>${inlineCover(s) ? '' : `
       <div class="article-print ${s.art}-art">
         ${artwork(s, '../', 'eager')}
-      </div>
+      </div>`}
       <div class="prose">
         ${paragraphs(s, '../')}
         ${s.links.length ? `<div class="story-links">
@@ -294,7 +320,7 @@ function article(s) {
 function rssItem(s) {
   const contents = [
     `<p>${esc(s.intro)}</p>`,
-    ...(['fish', 'recipes', 'revision'].includes(s.art) ? [] : [artwork(s, origin, 'eager')]),
+    ...(inlineCover(s) || ['fish', 'recipes', 'revision'].includes(s.art) ? [] : [artwork(s, origin, 'eager')]),
     paragraphs(s, origin),
     ...s.links.map(([label, href]) => `<p><a href="${esc(href)}">${esc(label)}</a></p>`),
     `<p><a href="${url(s)}">${s.art === 'fish' ? 'Hear the fish' : 'Read on randroid.dev'}</a></p>`,

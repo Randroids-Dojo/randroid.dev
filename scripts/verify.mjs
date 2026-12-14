@@ -161,6 +161,8 @@ async function browserChecks(engine, width, height) {
         assert.equal(await page.locator('.chosen').count(), 0);
       }
       if (await page.locator('#knock').count()) {
+        assert.deepEqual(await page.locator('.phone-shots,#postcard,#knock').evaluateAll(nodes => nodes.map(n => n.id || n.className)),
+          ['phone-shots', 'postcard', 'knock']);
         const shots = page.locator('.phone-shots img');
         assert.equal(await shots.count(), 2);
         await page.locator('.phone-shots').scrollIntoViewIfNeeded();
@@ -168,7 +170,21 @@ async function browserChecks(engine, width, height) {
         for (const shot of await shots.all()) {
           assert.ok(await shot.evaluate(img => img.src === img.closest('a').href && img.naturalWidth === +img.getAttribute('width')));
         }
+        const mail = page.locator('#postcard');
+        const stamp = mail.locator('summary');
+        const secret = mail.locator('details > img');
+        await mail.scrollIntoViewIfNeeded();
+        assert.equal(await secret.isVisible(), false);
+        const height = await mail.evaluate(el => el.offsetHeight);
+        await stamp.press('Enter');
+        await secret.waitFor({ state: 'visible' });
+        await page.waitForFunction(() => [...document.querySelectorAll('#postcard img')].every(img => img.complete && img.naturalWidth));
+        assert.equal(await mail.evaluate(el => el.offsetHeight), height, 'Peeling a stamp moved the story');
+        await stamp.click();
+        assert.equal(await secret.isVisible(), false);
+        assert.ok(feed.includes(host + 'assets/station/jax-postcard.jpg') && feed.includes(host + file + '#postcard'));
         const print = page.locator('#knock');
+        await print.scrollIntoViewIfNeeded();
         const door = print.locator('.jax-knock');
         assert.equal(await print.getAttribute('data-state'), 'closed');
         await door.press('Enter');
