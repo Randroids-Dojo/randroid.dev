@@ -176,7 +176,7 @@ export const stories = [
         caption: 'After one Down press. Radio Voice has a gold fill and a white focus frame.' },
       ['The move turned up a bug. The gold highlight covers gold text, so the screen shows “RADIO VOICE:” and its value disappears. These frames come from the Samsung TV Web Simulator. You can ', ['play the browser edition', 'https://jokers-run.toyboxes.app/'], '.'],
     ],
-    links: [['Play the browser version', 'https://jokers-run-arcade.vercel.app/']],
+    links: [['Play the browser version', 'https://jokers-run.toyboxes.app/']],
     question: 'What would you play with just a TV remote?',
     next: 'body-controller',
   },
