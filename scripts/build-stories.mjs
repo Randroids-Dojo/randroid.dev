@@ -15,6 +15,8 @@ const esc = text => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replac
 const link = story => 'stories/' + story.id + '.html';
 const url = story => origin + link(story);
 const date = story => new Date(story.date + 'T00:00:00Z');
+/** A real calendar day written YYYY-MM-DD, so 2026-13-01 or 2026-02-30 never reach a page or the feed. */
+const realDay = d => /^\d{4}-\d{2}-\d{2}$/.test(d) && Number.isFinite(+new Date(d + 'T00:00:00Z')) && new Date(d + 'T00:00:00Z').toISOString().slice(0, 10) === d;
 const readable = story => date(story).toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 // A follow-up added to a published story. The story keeps its date, URL and RSS ID.
 const updated = story => story.body.filter(p => p.update).at(-1)?.update;
@@ -363,7 +365,7 @@ function rss() {
     <atom:link href="${origin}feed.xml" rel="self" type="application/rss+xml"/>
     <description>Randy Lutcavich’s experiments with games, AI, gadgets and music.</description>
     <language>en-US</language>
-    <lastBuildDate>${date(stories[0]).toUTCString()}</lastBuildDate>
+    <lastBuildDate>${new Date(stories.map(s => updated(s) ?? s.date).sort().at(-1) + 'T00:00:00Z').toUTCString()}</lastBuildDate>
 ${stories.map(rssItem).join('\n')}
   </channel>
 </rss>
@@ -377,7 +379,7 @@ for (const [i, s] of stories.entries()) {
   if (s.next === s.id) throw new Error('Choose another story to read next after ' + s.id);
   if (i && s.date > stories[i - 1].date) throw new Error('Put the newest story first');
   for (const p of s.body.filter(p => p.update)) {
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(p.update) || p.update <= s.date || !p.heading) throw new Error('Invalid update to ' + s.id);
+    if (!realDay(p.update) || p.update <= s.date || !p.heading) throw new Error('Invalid update to ' + s.id);
   }
   output(link(s), article(s).replace(/[ \t]+$/gm, ''));
 }
