@@ -175,16 +175,7 @@
         line: $('#tagline').textContent, caption: $('#channel').textContent,
         name: $('#program-title').textContent, href: action.getAttribute('href'),
       },
-      {
-        picture: localAssets + 'squirrel.webp', alt: 'Close up of the wide-eyed orange squirrel in the Keepsies music video.',
-        line: 'That’s not a squirrel.', caption: 'Ch 02  /  Music video  /  3:06',
-        name: 'I made a game on my phone.', href: 'https://youtu.be/ZikJ0NrjAEE',
-      },
-      {
-        picture: localAssets + 'muse.webp', alt: 'Randy filming his reflection in the Meta AI companion.',
-        line: 'I had to edit out my city.', caption: 'Ch 03  /  Gadget test  /  16:57',
-        name: 'I asked an AI where it lived.', href: 'https://youtu.be/EqU9WQeCKWg',
-      },
+      ...buttons.slice(1).map(button => button.dataset),
     ];
 
     buttons.forEach((button, i) => button.addEventListener('click', () => {

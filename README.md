@@ -8,10 +8,14 @@ The published pages are plain HTML, CSS and JavaScript. Open [index.html](index.
 
 1. Add a record to [scripts/stories.mjs](scripts/stories.mjs), newest first. The date is the date of the story. It can be different from the release date of the game or video it covers. Keep the ID stable once published, since it forms both the article URL and its RSS identifier.
 2. Put the cover in `assets/station/` as a WebP. Use its filename without the extension for `art` and write its alt text. Pick another story’s ID for `next`. Use public links and screenshots for projects developed in private.
-3. Run `node scripts/build-stories.mjs`. It updates the marked section in [index.html](index.html), the [full-text RSS feed](feed.xml) and each page in [stories](stories/). Make story edits in the source list so they survive the next build.
+3. Run `node scripts/build-stories.mjs`. It updates the marked sections in [index.html](index.html), the [full-text RSS feed](feed.xml), the [sitemap](sitemap.xml) and each page in [stories](stories/). Make story edits in the source list so they survive the next build.
 4. Run `node scripts/verify.mjs` to check URLs, referenced assets, feed entries, metadata and archive counts. Commit the source and generated files together.
 
 The newest story leads the homepage. Set `spotlight` in `scripts/stories.mjs` to the ID of a favorite hands-on piece to keep it alongside another recent story. Set it to `null` for strict chronological order. Remaining pieces appear under **More stories**. A new story gets the Dojo TV cover for sharing until its own image is available.
+
+## Change the channel lineup
+
+Keep 01 as the introduction. To feature a public clip, link it from the relevant story and update one entry in `channels` in [scripts/stories.mjs](scripts/stories.mjs). Use its YouTube ID, true duration and a short hook that works on a phone. Rebuild, then check the image, button text and video destination on the dial. Add new evidence to an existing experiment without changing its publication date or RSS ID.
 
 ## Update the archive
 

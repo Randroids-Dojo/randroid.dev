@@ -1,7 +1,7 @@
 // Run with node scripts/build-stories.mjs. No runtime or installation needed on the host.
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { stories, subscribe, discord, keepsies, spotlight } from './stories.mjs';
+import { stories, subscribe, discord, keepsies, spotlight, channels } from './stories.mjs';
 
 const origin = 'https://randroid.dev/';
 const base = fileURLToPath(new URL('../', import.meta.url));
@@ -86,6 +86,22 @@ function listing(s) {
             ${icons.next}
           </a></li>`;
 }
+function dial() {
+  if (channels.length !== 2) throw new Error('Pick clips for channels 02 and 03');
+  return channels.map((clip, i) => {
+    const n = '0' + (i + 2);
+    const link = get(clip.story).links.find(([, href]) =>
+      ['https://youtu.be/', 'https://www.youtube.com/shorts/', 'https://www.youtube.com/watch?v='].some(prefix => href === prefix + clip.video));
+    if (!link || !/^[\w-]{11}$/.test(clip.video)) throw new Error('Link the video from its story first: ' + clip.story);
+    const picture = `assets/station/${clip.picture}.webp`;
+    if (!existsSync(base + picture)) throw new Error('Missing ' + picture);
+    return `          <button type="button" aria-pressed="false" aria-label="${n}, ${esc(clip.label)}"
+            data-picture="${esc(picture)}" data-alt="${esc(clip.alt)}"
+            data-caption="Ch ${n}  /  ${esc(clip.caption)}" data-line="${esc(clip.line)}"
+            data-name="${esc(clip.name)}" data-href="${esc(link[1])}">${n}</button>`;
+  }).join('\n');
+}
+
 function front() {
   const [lead, ...others] = stories;
   const picked = spotlight && spotlight !== lead.id ? get(spotlight) : null;
@@ -280,8 +296,19 @@ for (const [i, s] of stories.entries()) {
 }
 
 const index = read('index.html');
-const markers = /<!-- Start stories -->[\s\S]*?<!-- End stories -->/;
-if (!markers.test(index)) throw new Error('Missing story markers in index.html');
-output('index.html', index.replace(markers, () => `<!-- Start stories -->\n${front()}\n      <!-- End stories -->`));
+function section(html, name, content, indent) {
+  const begin = `<!-- Start ${name} -->`;
+  const end = `<!-- End ${name} -->`;
+  const start = html.indexOf(begin);
+  const stop = html.indexOf(end);
+  if (start < 0 || stop <= start) throw new Error(`Missing ${name} markers in index.html`);
+  return html.slice(0, start + begin.length) + '\n' + content + '\n' + ' '.repeat(indent) + html.slice(stop);
+}
+output('index.html', section(section(index, 'channels', dial(), 10), 'stories', front(), 6));
 output('feed.xml', rss());
+output('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${[origin, ...stories.map(url)].map(href => `  <url><loc>${esc(href)}</loc></url>`).join('\n')}
+</urlset>
+`);
 console.log(`${stories.length} stories, homepage and RSS feed ${process.argv.includes('--check') ? 'in sync' : 'written'}.`);

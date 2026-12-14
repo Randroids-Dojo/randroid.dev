@@ -6,7 +6,7 @@ import { stories } from './stories.mjs';
 const origin = 'https://randroid.dev/';
 const root = new URL('../', import.meta.url);
 const pages = [
-  'index.html', 'feed.xml', 'main.js', 'styles.css', 'easter-egg.js',
+  'index.html', 'feed.xml', 'robots.txt', 'sitemap.xml', 'main.js', 'styles.css', 'easter-egg.js',
   ...stories.map(s => `stories/${s.id}.html`),
   'splitshot/privacy/index.html', 'splitshot/apple/index.html', 'splitshot/apple/privacy/index.html'
 ];
@@ -31,7 +31,7 @@ for (let i = 0; i < pages.length; i += 4) {
 const artwork = new Set(['assets/station/randy.webp', 'assets/station/cover.jpg']);
 for (const file of ['index.html', ...stories.map(s => `stories/${s.id}.html`)]) {
   const html = readFileSync(new URL(file, root), 'utf8');
-  for (const [, path] of html.matchAll(/(?:src|property="og:image" content)="([^"]+)"/g)) {
+  for (const [, path] of html.matchAll(/(?:src|data-picture|property="og:image" content)="([^"]+)"/g)) {
     const url = new URL(path, origin + file);
     if (url.origin === new URL(origin).origin && /\.(webp|jpg|png|svg)$/.test(url.pathname)) artwork.add(url.pathname.slice(1));
   }

@@ -4,7 +4,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
-import { stories, discord, subscribe, spotlight } from './stories.mjs';
+import { stories, discord, subscribe, spotlight, channels } from './stories.mjs';
 
 const root = new URL('../', import.meta.url);
 const host = 'https://randroid.dev/';
@@ -32,6 +32,7 @@ for (const file of pages) {
   const html = read(file);
   const address = host + (file === 'index.html' ? '' : file);
   assert.equal(html.match(/<link rel="canonical" href="(.*?)"/)[1], address);
+  assert.ok(read('sitemap.xml').includes(`<loc>${address}</loc>`));
   assert.ok(html.includes('application/rss+xml') && html.includes(discord) && html.includes(subscribe), file);
   const schema = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]+?)<\/script>/)[1]);
   if (file !== 'index.html') {
@@ -88,6 +89,12 @@ async function browserChecks(engine, width, height) {
       await page.click(`.dial button:nth-child(${i})`);
       await page.locator('#host').evaluate(el => el.decode());
       assert.equal(await page.getAttribute('#hero', 'data-channel'), String(i));
+      if (i > 1) {
+        const clip = channels[i - 2];
+        assert.ok((await page.getAttribute('#watch', 'href')).endsWith(clip.video));
+        assert.equal(await page.textContent('#program-title'), clip.name);
+        assert.ok(feed.includes(clip.video));
+      }
     }
     await page.click('#watch');
     await page.waitForFunction(() => document.querySelector('video').currentTime > .1);

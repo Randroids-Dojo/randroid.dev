@@ -6,6 +6,20 @@ export const discord = 'https://discord.gg/v48FQc5Ay8';
 // One hands-on story stays on the front page as new stories arrive. Set to null for chronological order.
 export const spotlight = 'talking-goldfish';
 
+// The trailer stays on 01. Each other channel is a clip from a published story.
+export const channels = [
+  {
+    story: 'not-a-squirrel', video: 'ZikJ0NrjAEE', label: 'Keepsies music video',
+    caption: 'Music video  /  3:06', line: 'That’s not a squirrel.', name: 'I made a game on my phone.',
+    picture: 'squirrel', alt: 'Close up of the wide-eyed orange squirrel in the Keepsies music video.',
+  },
+  {
+    story: 'muse', video: 'EBu_RP71yDA', label: 'Muse Charm lanyard test',
+    caption: 'Gadget test  /  0:26', line: 'Can you flip your video?', name: 'My camera hangs upside down.',
+    picture: 'muse', alt: 'Randy filming his reflection in the Meta AI companion.',
+  },
+];
+
 export const stories = [
   {
     id: 'finding-players',
@@ -81,11 +95,12 @@ export const stories = [
     body: [
       'The thing I wanted to know about a little AI device with a camera was whether it could tell what was going on in front of it. I held up four fingers. It said three.',
       'Then I asked where it lived. Out came the name of my city. I had to cut that bit of information out of a video that was supposed to be about a gadget.',
+      'My next test was just putting it around my neck. The strap clips to the bottom, so now I’m wearing a $299 camera upside down. I asked Muse if it could flip the picture. It couldn’t.',
       'By the end of the unboxing I’d decided to let it record the intro to my YouTube channel. It gave me a perfectly reasonable introduction to a tech channel I would never watch.',
       { aside: '“Stop, stop, stop, stop. That was the driest intro ever.”' },
       'If you watched the trailer on the front page, that’s where the audio came from. I’m still tickled that I got more use out of the bad take.',
     ],
-    links: [['Watch the unboxing · 16:57', 'https://youtu.be/EqU9WQeCKWg'], ['See the finger test', 'https://www.youtube.com/shorts/7RnFOPiNXPE']],
+    links: [['Watch the unboxing · 16:57', 'https://youtu.be/EqU9WQeCKWg'], ['The strap test · 0:26', 'https://www.youtube.com/shorts/EBu_RP71yDA'], ['See the finger test', 'https://www.youtube.com/shorts/7RnFOPiNXPE']],
     question: 'What would you ask it first?',
     next: 'talking-goldfish',
   },
