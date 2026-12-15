@@ -79,6 +79,8 @@ function artwork(story, prefix = '', loading = 'lazy') {
   return photo(story.art, story.alt, prefix, loading);
 }
 
+const gameLabel = story => story.gameLabel ? `<span class="game-label">${esc(story.gameLabel)}</span>` : '';
+
 function feature(story) {
   const game = story.id === 'finding-players' ? ['Play Keepsies', keepsies] :
     story.art === 'jax' ? ['Play Jax', story.links[0][1]] : null;
@@ -92,7 +94,7 @@ function feature(story) {
         <div class="copy">
           <p class="mono kicker">${esc(story.section)}</p>
           <h2><a href="${link(story)}">${esc(story.title)}</a></h2>
-          <p>${esc(story.intro)}</p>
+          <p>${esc(story.intro)}</p>${gameLabel(story)}
           <div class="story-links">
             <a class="stamp" href="${link(story)}">${game ? 'Read &amp; play' : 'Read the story'} ${icons.next}</a>
             ${game ? `<a class="text-link" href="${esc(game[1])}" target="_blank" rel="noopener">${esc(game[0])} ${icons.out}</a>` : ''}
@@ -242,6 +244,12 @@ const actions = s => s.links.map(([title, href], i) =>
   `<a class="${i ? 'text-link' : 'stamp'}" href="${esc(href)}" target="_blank" rel="noopener">${esc(title)} ${icons.out}</a>`
 ).join('\n          ');
 
+const brands = `    <div class="brands">
+      <small>© 2026 Randroid LLC</small>
+      <a href="https://toyboxes.app" target="_blank" rel="noopener">Toyboxes</a>
+      <a href="https://outgrown.toyboxes.app" target="_blank" rel="noopener">Toyboxes Outgrown</a>
+    </div>`;
+
 function article(s) {
   const next = get(s.next);
   const shareImage = existsSync(base + 'assets/covers/' + s.id + '.jpg')
@@ -293,7 +301,7 @@ function article(s) {
       <header class="article-title">
         <p class="mono kicker">${esc(s.section)}</p>
         <h1>${esc(s.title)}</h1>
-        <p class="intro">${esc(s.intro)}</p>
+        <p class="intro">${esc(s.intro)}</p>${gameLabel(s)}
         <div class="byline">
           <a href="../index.html" rel="author"><span class="avatar"></span> Randy Lutcavich</a>
           <time datetime="${s.date}">${readable(s)}</time>${updated(s) ? `
@@ -332,6 +340,7 @@ function article(s) {
     <a href="../index.html#stories">Stories</a>
     <a href="../index.html#projects">Projects</a>
     <a href="../index.html#follow">Follow Randy</a>
+${brands}
   </footer>
 </body>
 </html>
@@ -341,6 +350,7 @@ function article(s) {
 function rssItem(s) {
   const contents = [
     `<p>${esc(s.intro)}</p>`,
+    s.gameLabel ? `<p>${esc(s.gameLabel)}</p>` : '',
     ...(inlineCover(s) || ['fish', 'recipes', 'revision'].includes(s.art) ? [] : [artwork(s, origin, 'eager')]),
     paragraphs(s, origin),
     ...s.links.map(([label, href]) => `<p><a href="${esc(href)}">${esc(label)}</a></p>`),
@@ -384,7 +394,7 @@ for (const [i, s] of stories.entries()) {
   output(link(s), article(s).replace(/[ \t]+$/gm, ''));
 }
 
-const index = read('index.html');
+const index = section(read('index.html'), 'brands', brands, 4);
 function section(html, name, content, indent) {
   const begin = `<!-- Start ${name} -->`;
   const end = `<!-- End ${name} -->`;

@@ -27,6 +27,7 @@ export const stories = [
     section: 'Out of the vault',
     title: 'My brother had laser locks. I had an AOL CD.',
     intro: 'My little brother and I used to play Jailbreak in our blue metal bunk beds. These days I hide things in a game called Jax’s Jailbreak.',
+    gameLabel: 'A Toyboxes Outgrown game',
     art: 'jax',
     alt: 'Jax in his yellow prison uniform, looking through the bars at the little striped Jax from 2012.',
     body: [

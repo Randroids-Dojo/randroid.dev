@@ -589,7 +589,8 @@ input::placeholder,textarea::placeholder { color:#58574d }
 }
 .entry h3 { font-size:clamp(1.32rem,1.8vw,2rem);overflow-wrap:anywhere;letter-spacing:-.045em }
 .entry p { font-size:clamp(.98rem,1.13vw,1.28rem);line-height:1.45;margin-top:.52em;max-width:76ch;color:#454339 }
-.entry .medium,.entry time { font:400 clamp(.72rem,.91vw,.96rem)/1.6 var(--code) }
+.entry .medium,.entry time,.game-label { font:400 clamp(.72rem,.91vw,.96rem)/1.6 var(--code) }
+.game-label { display:block;margin-top:.65em;font-weight:700;text-wrap:balance }
 .destinations { display:flex;align-items:center;justify-content:flex-end;gap:1.4em;white-space:nowrap;font:700 clamp(1rem,1.25vw,1.28rem)/1.2 var(--type) }
 .destinations>a { text-decoration:underline;text-underline-offset:.19em;display:inline-flex;align-items:center;min-height:42px }
 .destinations .launch,.visit button {
@@ -604,6 +605,7 @@ input::placeholder,textarea::placeholder { color:#58574d }
 .visit input { padding:.58em .75em }
 .blog-card { grid-template-columns:auto 1fr;gap:2rem }
 .site-footer {
+  flex-wrap:wrap;
   padding-block:clamp(32px,3vw,58px);
   display:flex;
   justify-content:space-between;
@@ -613,7 +615,9 @@ input::placeholder,textarea::placeholder { color:#58574d }
   font-size:clamp(.95rem,1.15vw,1.25rem);
   font-weight:740;
 }
-.site-footer a:first-child { margin-right:auto }
+.site-footer a:first-child,.brands small { margin-right:auto }
+.brands { display:flex;flex-wrap:wrap;align-items:center;flex-basis:100%;gap:inherit }
+.brands small { font-weight:475 }
 .site-footer a:hover { text-decoration:underline;text-underline-offset:.23em }
 
 /* Native modal dialogs keep keyboard focus inside and restore it on close. */
@@ -789,9 +793,9 @@ dialog::backdrop { background:#0d0c08d9 }
   .count { font-size:.53em }
   .entry:not(.blog-card),.blog-card { display:flex;flex-direction:column;align-items:start;gap:.8rem;padding:1.45rem 0 }
   .destinations { flex-direction:row-reverse;justify-content:start }
-  .site-footer { flex-wrap:wrap;justify-content:start;gap:.42em 1.4em }
+  .site-footer { justify-content:start;gap:.42em 1.4em }
   .site-footer a { min-height:40px;display:flex;align-items:center }
-  .site-footer a:first-child { flex-basis:100% }
+  .site-footer a:first-child,.brands small { flex-basis:100% }
   dialog { max-width:calc(100% - 18px) }
   .dialog-bar { padding:.3rem .8rem;gap:.7rem }
   .dialog-bar a { font-size:.89rem }
