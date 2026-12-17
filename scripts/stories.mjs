@@ -1,5 +1,9 @@
 // Newest first. These are the dates of the stories, independent of the original video or game.
 export const keepsies = 'https://keepsies.toyboxes.app/?utm_source=randroid.dev&utm_medium=referral&utm_campaign=dojo-card';
+// Keep the original game URL in RSS so feed readers do not count as site visitors.
+const jaxGame = 'https://jaxs-jailbreak.vercel.app/';
+export const jaxHome = jaxGame + '?utm_source=randroid.dev&utm_medium=referral&utm_campaign=jax-story';
+const jaxStory = jaxGame + '?utm_source=randroid.dev&utm_medium=story&utm_campaign=jax-story';
 export const subscribe = 'https://www.youtube.com/@RandroidsDojo?sub_confirmation=1';
 export const discord = 'https://discord.gg/v48FQc5Ay8';
 
@@ -65,7 +69,7 @@ export const stories = [
       'Something changes on the title screen if you get all six letters up there in one trip.',
       'I’m the guard this time. I’m going to pretend I didn’t see it.',
     ],
-    links: [['Play Jax’s Jailbreak', 'https://jaxs-jailbreak.vercel.app/']],
+    links: [['Play Jax’s Jailbreak', jaxStory, jaxGame]],
     question: 'What did you hide in your bunk, and how’s it getting you out?',
     next: 'theseus',
   },
