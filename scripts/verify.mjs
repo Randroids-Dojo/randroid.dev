@@ -53,6 +53,19 @@ for (const file of [...pages, ...extras]) {
     assert.ok(home.includes(`href="${file}"`), file + ' missing on homepage');
     assert.ok(feed.includes(`<guid isPermaLink="true">${address}</guid>`));
   }
+  if (file === 'stories/muse.html') {
+    assert.equal(schema.datePublished, '2026-12-13');
+    assert.ok(schema.dateModified >= '2026-12-17');
+    assert.ok(html.includes('<time datetime="2026-12-17">Updated December 17, 2026</time>'));
+    assert.ok(html.includes('href="#update"'));
+    assert.equal(html.match(/id="update"/g)?.length, 1);
+    assert.ok(html.includes('<h2 id="notes-in-texas">Muse Notes stopped in Texas</h2>'));
+    const item = feed.split('<item>').find(part => part.includes(`<guid isPermaLink="true">${address}</guid>`));
+    assert.ok(item?.includes('<pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>'));
+    for (const ref of ['1KG4UBA8Sz8', '1170061678695896/', 'assets/station/muse-notes.png']) {
+      assert.ok(html.includes(ref) && item.includes(ref), 'Muse follow-up missing ' + ref);
+    }
+  }
   const base = new URL(file, host);
   const refs = html.matchAll(/(?:href|src|property="og:image" content)="([^"]+)"/g);
   for (const [, ref] of refs) {

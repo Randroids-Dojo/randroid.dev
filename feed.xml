@@ -6,7 +6,7 @@
     <atom:link href="https://randroid.dev/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Randy Lutcavich’s experiments with games, AI, gadgets and music.</description>
     <language>en-US</language>
-    <lastBuildDate>Mon, 14 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 17 Dec 2026 00:00:00 GMT</lastBuildDate>
     <item>
       <title>My brother had laser locks. I had an AOL CD.</title>
       <link>https://randroid.dev/stories/jaxs-jailbreak.html</link>
@@ -105,7 +105,16 @@
         &lt;p&gt;My next test was just putting it around my neck. The strap clips to the bottom, so now I’m wearing a $299 camera upside down. I asked Muse if it could flip the picture. It couldn’t.&lt;/p&gt;
         &lt;p&gt;By the end of the unboxing I’d decided to let it record the intro to my YouTube channel. It gave me a perfectly reasonable introduction to a tech channel I would never watch.&lt;/p&gt;
         &lt;blockquote&gt;“Stop, stop, stop, stop. That was the driest intro ever.”&lt;/blockquote&gt;
-        &lt;p&gt;If you watched the trailer on the front page, that’s where the audio came from. I’m still tickled that I got more use out of the bad take.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://youtu.be/EqU9WQeCKWg&quot;&gt;Watch the unboxing · 16:57&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://www.youtube.com/shorts/EBu_RP71yDA&quot;&gt;The strap test · 0:26&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://www.youtube.com/shorts/7RnFOPiNXPE&quot;&gt;See the finger test&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://randroid.dev/stories/muse.html&quot;&gt;Read on randroid.dev&lt;/a&gt;&lt;/p&gt;</description>
+        &lt;p&gt;If you watched the trailer on the front page, that’s where the audio came from. I’m still tickled that I got more use out of the bad take.&lt;/p&gt;
+        &lt;p class=&quot;update-note&quot; id=&quot;update&quot;&gt;&lt;time datetime=&quot;2026-12-17&quot;&gt;Updated December 17, 2026&lt;/time&gt;&lt;/p&gt;
+        &lt;h2 id=&quot;notes-in-texas&quot;&gt;Muse Notes stopped in Texas&lt;/h2&gt;
+        &lt;p&gt;I tried to take notes with my Muse Charm in Texas. The screen said “Notes is unavailable in your location”.&lt;/p&gt;
+        &lt;figure class=&quot;still&quot;&gt;
+          &lt;a href=&quot;https://randroid.dev/assets/station/muse-notes.png&quot;&gt;&lt;img src=&quot;https://randroid.dev/assets/station/muse-notes.png&quot; width=&quot;1080&quot; height=&quot;720&quot; loading=&quot;lazy&quot; alt=&quot;The yellow Muse Charm screen reads “Notes is unavailable in your location” above a zeroed timer and an orange Start button.&quot;&gt;&lt;/a&gt;
+          &lt;figcaption&gt;Muse Charm at 00:10.600.&lt;/figcaption&gt;
+        &lt;/figure&gt;
+        &lt;p&gt;&lt;a href=&quot;https://www.youtube.com/watch?v=1KG4UBA8Sz8&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Watch the 31-second test&lt;/a&gt;. &lt;a href=&quot;https://www.meta.com/help/muse-charm/1170061678695896/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Meta’s help page&lt;/a&gt; says Notes is unavailable in Illinois and Texas.&lt;/p&gt;
+        &lt;p&gt;Would that same Start button work if I took the Charm across the state line?&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://youtu.be/EqU9WQeCKWg&quot;&gt;Watch the unboxing · 16:57&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://www.youtube.com/shorts/EBu_RP71yDA&quot;&gt;The strap test · 0:26&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://www.youtube.com/shorts/7RnFOPiNXPE&quot;&gt;See the finger test&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://randroid.dev/stories/muse.html&quot;&gt;Read on randroid.dev&lt;/a&gt;&lt;/p&gt;</description>
     </item>
     <item>
       <title>Can I play my own game with a TV remote?</title>

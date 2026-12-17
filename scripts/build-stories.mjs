@@ -207,7 +207,7 @@ function paragraphs(story, prefix) {
       `<a href="${esc(part[1])}" target="_blank" rel="noopener">${esc(part[0])}</a>`).join('')}</p>`;
     if (p.update) {
       return `<p class="update-note" id="update"><time datetime="${p.update}">Updated ${day(p.update)}</time></p>
-        <h2>${esc(p.heading)}</h2>`;
+        <h2${p.anchor ? ` id="${esc(p.anchor)}"` : ''}>${esc(p.heading)}</h2>`;
     }
     if (p.still) {
       const src = prefix + 'assets/station/' + p.still;
