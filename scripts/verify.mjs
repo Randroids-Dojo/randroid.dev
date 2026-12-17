@@ -17,6 +17,10 @@ const feed = read('feed.xml');
 execFileSync(process.execPath, [fileURLToPath(new URL('./build-stories.mjs', import.meta.url)), '--check'], { stdio: 'inherit' });
 const front = [...home.matchAll(/<h[23]><a href="stories\/([a-z0-9-]+)\.html">/g)].map(m => m[1]);
 assert.equal(front[0], stories[0].id, 'Newest story leads');
+const jaxGame = 'https://jaxs-jailbreak.vercel.app/';
+const jaxHome = jaxGame + '?utm_source=randroid.dev&utm_medium=referral&utm_campaign=jax-story';
+const jaxStory = jaxGame + '?utm_source=randroid.dev&utm_medium=story&utm_campaign=jax-story';
+assert.ok(feed.includes(`href=&quot;${jaxGame}&quot;`), 'Jax RSS keeps its untagged game link');
 if (spotlight) assert.ok(front.includes(spotlight), 'Spotlight is visible');
 const listed = [...home.matchAll(/class="story-entry" href="stories\/([a-z0-9-]+)\.html"/g)].map(m => m[1]);
 assert.deepEqual([...front, ...listed].sort(), stories.map(s => s.id).sort(), 'Each story appears once');
@@ -120,6 +124,7 @@ async function browserChecks(engine, width, height) {
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width, file + ' overflow');
     };
     await open('index.html');
+    if (stories[0].art === 'jax') assert.equal(await page.getAttribute('.feature .text-link', 'href'), jaxHome);
     for (const i of [2,3,1]) {
       await page.click(`.dial button:nth-child(${i})`);
       await page.locator('#host').evaluate(el => el.decode());
@@ -147,6 +152,14 @@ async function browserChecks(engine, width, height) {
       await page.fill('#search', query);
       assert.deepEqual(await page.locator('.entry:visible h3').allTextContents(), ['Jax’s Jailbreak'], query);
     }
+    const jaxCard = page.locator('.playable-card:visible');
+    assert.equal(await jaxCard.getAttribute('data-url'), jaxHome);
+    assert.equal(await jaxCard.locator('[data-embed]').getAttribute('href'), jaxHome);
+    await jaxCard.locator('[data-embed]').click();
+    assert.equal(await page.getAttribute('#player iframe', 'src'), jaxHome);
+    assert.equal(await page.getAttribute('#pop-out', 'href'), jaxHome);
+    await page.keyboard.press('Escape');
+    await page.waitForSelector('#player', { state: 'hidden' });
     await page.fill('#search', '');
     await page.click('#blog summary');
     await page.click('[href="#blog/post-6"]');
@@ -182,6 +195,7 @@ async function browserChecks(engine, width, height) {
         assert.equal(await page.locator('.chosen').count(), 0);
       }
       if (await page.locator('#knock').count()) {
+        assert.equal(await page.getAttribute('.story-links .stamp', 'href'), jaxStory);
         assert.deepEqual(await page.locator('.phone-shots,#postcard,#knock').evaluateAll(nodes => nodes.map(n => n.id || n.className)),
           ['phone-shots', 'postcard', 'knock']);
         const shots = page.locator('.phone-shots img');

@@ -1,7 +1,7 @@
 // Run with node scripts/build-stories.mjs. No runtime or installation needed on the host.
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { stories, subscribe, discord, keepsies, spotlight, channels } from './stories.mjs';
+import { stories, subscribe, discord, keepsies, jaxHome, spotlight, channels } from './stories.mjs';
 import { analytics, newsletterForm } from './newsletter.mjs';
 
 const origin = 'https://randroid.dev/';
@@ -83,7 +83,7 @@ const gameLabel = story => story.gameLabel ? `<span class="game-label">${esc(sto
 
 function feature(story) {
   const game = story.id === 'finding-players' ? ['Play Keepsies', keepsies] :
-    story.art === 'jax' ? ['Play Jax', story.links[0][1]] : null;
+    story.art === 'jax' ? ['Play Jax', jaxHome] : null;
   // An interactive cover must never be nested in a link.
   const print = story.art === 'fish' ? artwork(story) :
     `<a class="feature-print art" href="${link(story)}" tabindex="-1" aria-hidden="true">
@@ -353,7 +353,7 @@ function rssItem(s) {
     s.gameLabel ? `<p>${esc(s.gameLabel)}</p>` : '',
     ...(inlineCover(s) || ['fish', 'recipes', 'revision'].includes(s.art) ? [] : [artwork(s, origin, 'eager')]),
     paragraphs(s, origin),
-    ...s.links.map(([label, href]) => `<p><a href="${esc(href)}">${esc(label)}</a></p>`),
+    ...s.links.map(([label, href, feedHref = href]) => `<p><a href="${esc(feedHref)}">${esc(label)}</a></p>`),
     `<p><a href="${url(s)}">${s.art === 'fish' ? 'Hear the fish' : 'Read on randroid.dev'}</a></p>`,
   ].join('');
   return `    <item>
