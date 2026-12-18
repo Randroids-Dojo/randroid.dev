@@ -743,7 +743,7 @@ dialog::backdrop { background:#0d0c08d9 }
 .article-outro .stamp { border-color:var(--acid);box-shadow:4px 5px var(--paper) }
 .article-outro .stamp:hover { border-color:var(--hot) }
 .next-story { padding:clamp(54px,6vw,100px) 0;display:block }
-.next-story strong { display:block;margin-top:.26em;font-size:clamp(1.95rem,3.3vw,3.1rem);line-height:1.06;letter-spacing:-.045em }
+.next-story strong { display:block;margin-top:.26em;font-size:clamp(1.95rem,3.3vw,3.1rem);line-height:1.06;letter-spacing:-.045em;word-spacing:.1em;text-wrap:balance }
 
 @media (max-width:990px) {
   .copy h2 { font-size:4.9vw }
