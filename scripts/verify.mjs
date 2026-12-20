@@ -57,6 +57,19 @@ for (const file of [...pages, ...extras]) {
     assert.ok(home.includes(`href="${file}"`), file + ' missing on homepage');
     assert.ok(feed.includes(`<guid isPermaLink="true">${address}</guid>`));
   }
+  if (file === 'stories/jaxs-jailbreak.html') {
+    assert.equal(schema.datePublished, '2026-12-13');
+    assert.ok(schema.dateModified >= '2026-12-19');
+    const anchor = '<h2 id="crazygames">Dust instead of blood</h2>';
+    assert.ok(html.includes(anchor) && html.includes('Follow to see whether it passes.'));
+    const item = feed.split('<item>').find(part => part.includes(`<guid isPermaLink="true">${address}</guid>`));
+    assert.ok(item?.includes('<pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>'));
+    assert.ok(item.includes(address + '#crazygames') && item.includes('Dust instead of blood'));
+    for (const frame of ['jax-web.png', 'jax-crazygames.png']) {
+      assert.ok(html.indexOf(frame) > html.indexOf(anchor));
+      assert.ok(!home.includes(frame) && !feed.includes(frame));
+    }
+  }
   if (file === 'stories/muse.html') {
     assert.equal(schema.datePublished, '2026-12-13');
     assert.ok(schema.dateModified >= '2026-12-17');
@@ -205,6 +218,18 @@ async function browserChecks(engine, width, height) {
         for (const shot of await shots.all()) {
           assert.ok(await shot.evaluate(img => img.src === img.closest('a').href && img.naturalWidth === +img.getAttribute('width')));
         }
+        const pair = page.locator('.comparison');
+        await pair.scrollIntoViewIfNeeded();
+        await page.waitForFunction(() => [...document.querySelectorAll('.comparison img')].every(i => i.naturalWidth));
+        const frames = await pair.locator('img').evaluateAll(imgs => imgs.map(i => {
+          const { left, right, top, bottom } = i.getBoundingClientRect();
+          return { left, right, top, bottom, opens: i.closest('a').href === i.src };
+        }));
+        assert.equal(frames.length, 2);
+        assert.ok(frames.every(f => f.opens && f.left >= 0 && f.right <= page.viewportSize().width));
+        assert.ok(frames[0].right < frames[1].left && frames[0].top === frames[1].top);
+        const caption = await pair.locator('figcaption').boundingBox();
+        assert.ok(caption.y >= frames[0].bottom && caption.x + caption.width <= page.viewportSize().width);
         const mail = page.locator('#postcard');
         const stamp = mail.locator('summary');
         const secret = mail.locator('details > img');
