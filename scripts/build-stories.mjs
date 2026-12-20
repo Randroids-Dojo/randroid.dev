@@ -252,9 +252,21 @@ function paragraphs(story, prefix) {
     return `<figure>${photo(p.image, p.alt, prefix)}<figcaption>${esc(p.caption)}</figcaption></figure>`;
   }).join('\n        ');
 }
-const actions = s => [...s.links, ...(s.pageLinks ?? [])].map(([title, href], i) =>
-  `<a class="${i ? 'text-link' : 'stamp'}" href="${esc(href)}" target="_blank" rel="noopener">${esc(title)} ${icons.out}</a>`
-).join('\n          ');
+const action = (title, href, style = 'text-link') =>
+  `<a class="${style}" href="${esc(href)}" target="_blank" rel="noopener">${esc(title)} ${icons.out}</a>`;
+// Keep the browser game and Apple link usable even with scripting disabled.
+const playLink = (stores, style) =>
+  `<template data-jax-play>${action('Google Play', stores.play, style)}</template>`;
+const gameLinks = s => !s.stores ? '' : `
+        <div class="game-links" role="group" aria-label="Play Jax’s Jailbreak">
+          ${action('App Store', s.stores.apple, 'stamp')}
+          ${playLink(s.stores, 'stamp')}
+          ${action('Play in browser', s.links[0][1])}
+        </div>`;
+const actions = s => [
+  ...s.links.map(([title, href], i) => action(title, href, i ? 'text-link' : 'stamp')),
+  ...(s.stores ? [action('Jax’s Jailbreak on the App Store, iPhone (US $2.99)', s.stores.apple), playLink(s.stores)] : []),
+].join('\n          ');
 
 const brands = `    <div class="brands">
       <small>© 2026 Randroid LLC</small>
@@ -313,7 +325,7 @@ function article(s) {
       <header class="article-title">
         <p class="mono kicker">${esc(s.section)}</p>
         <h1>${esc(s.title)}</h1>
-        <p class="intro">${esc(s.intro)}</p>${gameLabel(s)}
+        <p class="intro">${esc(s.intro)}</p>${gameLabel(s)}${gameLinks(s)}
         <div class="byline">
           <a href="../index.html" rel="author"><span class="avatar"></span> Randy Lutcavich</a>
           <time datetime="${s.date}">${readable(s)}</time>${updated(s) ? `

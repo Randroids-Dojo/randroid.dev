@@ -6,6 +6,16 @@
   const localAssets = (document.body.classList.contains('article-page') ? '../' : '') + 'assets/station/';
   const isPlainClick = e => !e.metaKey && !e.altKey && !e.ctrlKey && !e.shiftKey && e.button === 0;
 
+  const playLinks = $$('template[data-jax-play]');
+  if (playLinks.length) {
+    fetch('/api/jax-play', { credentials: 'omit' })
+      .then(response => response.ok && response.json())
+      .then(status => {
+        if (status.available === true) playLinks.forEach(link => link.replaceWith(link.content));
+      })
+      .catch(() => {}); // Leave both working links in place if the store cannot be verified.
+  }
+
   // Don't keep a voice clip playing under a video or game.
   function stopAudio() {
     $$('.fish-audio').forEach(audio => audio.pause());

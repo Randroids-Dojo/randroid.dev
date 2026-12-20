@@ -78,7 +78,11 @@ export const stories = [
     ],
     follow: 'Follow to see whether it passes.',
     links: [['Play Jax’s Jailbreak', jaxStory, jaxGame]],
-    pageLinks: [['Jax’s Jailbreak on the App Store, iPhone (US $2.99)', 'https://apps.apple.com/us/app/jaxs-jailbreak/id6847793828']],
+    stores: {
+      apple: 'https://apps.apple.com/us/app/jaxs-jailbreak/id6847793828',
+      play: 'https://play.google.com/store/apps/details?id=dev.randroid.jaxsjailbreak&referrer=' +
+        encodeURIComponent('utm_source=randroid.dev&utm_medium=story&utm_campaign=jax-play-launch'),
+    },
     credit: 'App Store and iPhone are trademarks of Apple Inc., registered in the U.S. and other countries.',
     question: 'What did you hide in your bunk, and how’s it getting you out?',
     next: 'theseus',

@@ -67,6 +67,7 @@ for (const file of [...pages, ...extras]) {
     assert.ok(item?.includes('<pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>'));
     assert.ok(item.includes(address + '#crazygames') && item.includes('Dust instead of blood'));
     assert.ok(html.includes(`class="text-link" href="${jaxStore}" target="_blank" rel="noopener">Jax’s Jailbreak on the App Store, iPhone (US $2.99)`));
+    assert.ok(!home.includes('dev.randroid.jaxsjailbreak') && !feed.includes('dev.randroid.jaxsjailbreak'));
     assert.ok(!home.includes(jaxStore) && !feed.includes(jaxStore));
     for (const frame of ['jax-web.png', 'jax-crazygames.png']) {
       const crop = frame.replace('.png', '-crop.png');
@@ -113,6 +114,7 @@ async function browserChecks(engine, width, height) {
     const errors = [];
     let posts = 0;
     let signups = 0;
+    let playAvailable = false;
     const origin = 'https://dojo.test';
     page.on('pageerror', e => errors.push(e.message));
     await page.route('**/*', route => {
@@ -127,6 +129,7 @@ async function browserChecks(engine, width, height) {
         return route.fulfill({ status: 200, contentType: 'text/html', body: `<meta http-equiv="refresh" content="0;url=${origin}/subscribe/check.html">` });
       }
       if (url.origin !== origin) return route.abort();
+      if (url.pathname === '/api/jax-play') return route.fulfill({ json: { available: playAvailable } });
       if (url.pathname === '/api/feedback') {
         assert.equal(request.method(), 'POST');
         assert.equal(request.postDataJSON().body, 'Local fixture');
@@ -214,6 +217,9 @@ async function browserChecks(engine, width, height) {
         assert.equal(await page.locator('.chosen').count(), 0);
       }
       if (await page.locator('#knock').count()) {
+        assert.equal(await page.getAttribute('.game-links .stamp', 'href'), jaxStore);
+        assert.equal(await page.getAttribute('.game-links .text-link', 'href'), jaxStory);
+        assert.equal(await page.locator('a[href*="play.google.com"]').count(), 0);
         assert.equal(await page.getAttribute('.story-links .stamp', 'href'), jaxStory);
         assert.deepEqual(await page.locator('.phone-shots,#postcard,#knock').evaluateAll(nodes => nodes.map(n => n.id || n.className)),
           ['phone-shots', 'postcard', 'knock']);
@@ -274,6 +280,18 @@ async function browserChecks(engine, width, height) {
         await print.locator('.jax-again').click();
         assert.equal(await print.getAttribute('data-state'), 'closed');
         assert.ok(await door.evaluate(el => el === document.activeElement));
+        playAvailable = true;
+        await open(file);
+        const storeLinks = page.locator('a[href*="play.google.com"]');
+        await storeLinks.first().waitFor({ state: 'visible' });
+        assert.equal(await storeLinks.count(), 2);
+        for (const link of await storeLinks.all()) {
+          const dest = new URL(await link.getAttribute('href'));
+          assert.equal(dest.origin + dest.pathname, 'https://play.google.com/store/apps/details');
+          assert.equal(dest.searchParams.get('id'), 'dev.randroid.jaxsjailbreak');
+          assert.equal(dest.searchParams.get('referrer'), 'utm_source=randroid.dev&utm_medium=story&utm_campaign=jax-play-launch');
+        }
+        assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
       }
     }
     assert.deepEqual(errors, []);
