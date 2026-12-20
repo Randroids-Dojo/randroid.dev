@@ -212,9 +212,9 @@ function paragraphs(story, prefix) {
     if (p.comparison) {
       // The side-by-side frames belong in the article body only.
       if (prefix === origin) return `<p><a href="${url(story)}#${esc(p.anchor)}">Compare the two frames</a></p>`;
-      const frames = p.comparison.map(({ file, alt }) => {
-        const src = prefix + 'assets/station/' + file;
-        return `<a href="${src}"><img src="${src}" width="1280" height="720" loading="lazy" alt="${esc(alt)}"></a>`;
+      const frames = p.comparison.map(({ file, crop, alt }) => {
+        const base = prefix + 'assets/station/';
+        return `<a href="${base}${esc(file)}"><img src="${base}${esc(crop)}" width="560" height="315" loading="lazy" alt="${esc(alt)}"></a>`;
       });
       return `<figure class="still comparison">
           ${frames.join('\n          ')}
@@ -252,7 +252,7 @@ function paragraphs(story, prefix) {
     return `<figure>${photo(p.image, p.alt, prefix)}<figcaption>${esc(p.caption)}</figcaption></figure>`;
   }).join('\n        ');
 }
-const actions = s => s.links.map(([title, href], i) =>
+const actions = s => [...s.links, ...(s.pageLinks ?? [])].map(([title, href], i) =>
   `<a class="${i ? 'text-link' : 'stamp'}" href="${esc(href)}" target="_blank" rel="noopener">${esc(title)} ${icons.out}</a>`
 ).join('\n          ');
 
@@ -353,7 +353,7 @@ function article(s) {
     <a href="../index.html#stories">Stories</a>
     <a href="../index.html#projects">Projects</a>
     <a href="../index.html#follow">Follow Randy</a>
-${brands}
+${brands}${s.credit ? `\n    <small>${esc(s.credit)}</small>` : ''}
   </footer>
 </body>
 </html>

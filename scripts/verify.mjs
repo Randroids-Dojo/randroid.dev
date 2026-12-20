@@ -17,6 +17,7 @@ const feed = read('feed.xml');
 execFileSync(process.execPath, [fileURLToPath(new URL('./build-stories.mjs', import.meta.url)), '--check'], { stdio: 'inherit' });
 const front = [...home.matchAll(/<h[23]><a href="stories\/([a-z0-9-]+)\.html">/g)].map(m => m[1]);
 assert.equal(front[0], stories[0].id, 'Newest story leads');
+const jaxStore = 'https://apps.apple.com/us/app/jaxs-jailbreak/id6847793828';
 const jaxGame = 'https://jaxs-jailbreak.vercel.app/';
 const jaxHome = jaxGame + '?utm_source=randroid.dev&utm_medium=referral&utm_campaign=jax-story';
 const jaxStory = jaxGame + '?utm_source=randroid.dev&utm_medium=story&utm_campaign=jax-story';
@@ -65,7 +66,12 @@ for (const file of [...pages, ...extras]) {
     const item = feed.split('<item>').find(part => part.includes(`<guid isPermaLink="true">${address}</guid>`));
     assert.ok(item?.includes('<pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>'));
     assert.ok(item.includes(address + '#crazygames') && item.includes('Dust instead of blood'));
+    assert.ok(html.includes(`class="text-link" href="${jaxStore}" target="_blank" rel="noopener">Jax’s Jailbreak on the App Store, iPhone (US $2.99)`));
+    assert.ok(!home.includes(jaxStore) && !feed.includes(jaxStore));
     for (const frame of ['jax-web.png', 'jax-crazygames.png']) {
+      const crop = frame.replace('.png', '-crop.png');
+      assert.ok(html.includes(`href="../assets/station/${frame}"><img src="../assets/station/${crop}" width="560" height="315"`));
+      assert.ok(!home.includes(crop) && !feed.includes(crop));
       assert.ok(html.indexOf(frame) > html.indexOf(anchor));
       assert.ok(!home.includes(frame) && !feed.includes(frame));
     }
@@ -193,11 +199,11 @@ async function browserChecks(engine, width, height) {
       await open(file);
       if (file.startsWith('stories/')) assert.equal(await page.locator('.newsletter input[type=email]').count(), 1, file);
       if (await page.locator('.aquarium').count()) await checkVoice();
-      // Each full frame in a follow-up opens at its native size.
+      // Each still opens the full frame, even when the article uses a crop.
       for (const still of await page.locator('.still img').all()) {
         await still.scrollIntoViewIfNeeded();
         await page.waitForFunction(img => img.complete && img.naturalWidth, await still.elementHandle());
-        assert.ok(await still.evaluate(img => img.src === img.closest('a').href &&
+        assert.ok(await still.evaluate(img => (img.closest('.comparison') ? img.src.replace('-crop.png', '.png') : img.src) === img.closest('a').href &&
           img.naturalWidth === +img.getAttribute('width') && img.naturalHeight === +img.getAttribute('height')), file + ' still');
         assert.ok(await still.evaluate(img => img.alt.length > 40 && img.closest('figure').querySelector('figcaption').textContent.trim()), file + ' still text');
       }
@@ -221,10 +227,17 @@ async function browserChecks(engine, width, height) {
         const pair = page.locator('.comparison');
         await pair.scrollIntoViewIfNeeded();
         await page.waitForFunction(() => [...document.querySelectorAll('.comparison img')].every(i => i.naturalWidth));
-        const frames = await pair.locator('img').evaluateAll(imgs => imgs.map(i => {
+        assert.equal(await page.getAttribute('.story-links .stamp + .text-link', 'href'), jaxStore);
+        const frames = await pair.locator('img').evaluateAll(imgs => Promise.all(imgs.map(async i => {
           const { left, right, top, bottom } = i.getBoundingClientRect();
-          return { left, right, top, bottom, opens: i.closest('a').href === i.src };
-        }));
+          const full = new Image();
+          full.src = i.closest('a').href;
+          await full.decode();
+          const opens = i.src.replace('-crop.png', '.png') === full.src
+            && i.naturalWidth === 560 && i.naturalHeight === 315
+            && full.naturalWidth === 1280 && full.naturalHeight === 720;
+          return { left, right, top, bottom, opens };
+        })));
         assert.equal(frames.length, 2);
         assert.ok(frames.every(f => f.opens && f.left >= 0 && f.right <= page.viewportSize().width));
         assert.ok(frames[0].right < frames[1].left && frames[0].top === frames[1].top);
