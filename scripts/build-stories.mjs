@@ -209,6 +209,18 @@ function paragraphs(story, prefix) {
       return `<p class="update-note" id="update"><time datetime="${p.update}">Updated ${day(p.update)}</time></p>
         <h2${p.anchor ? ` id="${esc(p.anchor)}"` : ''}>${esc(p.heading)}</h2>`;
     }
+    if (p.comparison) {
+      // The side-by-side frames belong in the article body only.
+      if (prefix === origin) return `<p><a href="${url(story)}#${esc(p.anchor)}">Compare the two frames</a></p>`;
+      const frames = p.comparison.map(({ file, alt }) => {
+        const src = prefix + 'assets/station/' + file;
+        return `<a href="${src}"><img src="${src}" width="1280" height="720" loading="lazy" alt="${esc(alt)}"></a>`;
+      });
+      return `<figure class="still comparison">
+          ${frames.join('\n          ')}
+          <figcaption>${esc(p.caption)}</figcaption>
+        </figure>`;
+    }
     if (p.still) {
       const src = prefix + 'assets/station/' + p.still;
       if (!existsSync(base + 'assets/station/' + p.still)) throw new Error('Missing assets/station/' + p.still);
@@ -323,7 +335,8 @@ function article(s) {
     <aside class="article-outro">
       <p class="mono">Over to you</p>
       <h2>${esc(s.question)}</h2>
-      <a href="${discord}" class="text-link" target="_blank" rel="noopener">Tell me on Discord ${icons.out}</a>
+      <a href="${discord}" class="text-link" target="_blank" rel="noopener">Tell me on Discord ${icons.out}</a>${s.follow ? `
+      <p class="follow-note">${esc(s.follow)}</p>` : ''}
       <div class="story-links">
         <a class="stamp" href="${subscribe}" target="_blank" rel="noopener">Subscribe on YouTube ${icons.out}</a>
         <a class="text-link feed-link" href="../feed.xml">Get new stories by RSS</a>

@@ -6,7 +6,7 @@
     <atom:link href="https://randroid.dev/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Randy Lutcavich’s experiments with games, AI, gadgets and music.</description>
     <language>en-US</language>
-    <lastBuildDate>Thu, 17 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 19 Dec 2026 00:00:00 GMT</lastBuildDate>
     <item>
       <title>My brother had laser locks. I had an AOL CD.</title>
       <link>https://randroid.dev/stories/jaxs-jailbreak.html</link>
@@ -50,7 +50,12 @@
         &lt;p&gt;Try those same two knocks in the game before you hit Play. When Pigeon Post opens, tap Climb.&lt;/p&gt;
         &lt;p&gt;There’s Jax in his old striped shirt, bouncing from ledge to ledge again. This time he’s delivering Nell’s mail to a pigeon on the roof.&lt;/p&gt;
         &lt;p&gt;Something changes on the title screen if you get all six letters up there in one trip.&lt;/p&gt;
-        &lt;p&gt;I’m the guard this time. I’m going to pretend I didn’t see it.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://jaxs-jailbreak.vercel.app/&quot;&gt;Play Jax’s Jailbreak&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://randroid.dev/stories/jaxs-jailbreak.html&quot;&gt;Read on randroid.dev&lt;/a&gt;&lt;/p&gt;</description>
+        &lt;p&gt;I’m the guard this time. I’m going to pretend I didn’t see it.&lt;/p&gt;
+        &lt;p class=&quot;update-note&quot; id=&quot;update&quot;&gt;&lt;time datetime=&quot;2026-12-19&quot;&gt;Updated December 19, 2026&lt;/time&gt;&lt;/p&gt;
+        &lt;h2 id=&quot;crazygames&quot;&gt;Dust instead of blood&lt;/h2&gt;
+        &lt;p&gt;On December 19 we sent Jax's Jailbreak to CrazyGames, a browser-game site for players 13 and up. The site wants games that fit PEGI 12, and Jax sprays blood. So the CrazyGames copy is a second edition: a hit throws up dust and sparks, and the pools and gore marks are gone. The bottles and pills in the 2012 art were swapped out as well.&lt;/p&gt;
+        &lt;p&gt;&lt;a href=&quot;https://randroid.dev/stories/jaxs-jailbreak.html#crazygames&quot;&gt;Compare the two frames&lt;/a&gt;&lt;/p&gt;
+        &lt;p&gt;The web version keeps its blood. CrazyGames' testers play every submission and answer by email. We'll post what they say here, including a no, and every fix it takes.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://jaxs-jailbreak.vercel.app/&quot;&gt;Play Jax’s Jailbreak&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://randroid.dev/stories/jaxs-jailbreak.html&quot;&gt;Read on randroid.dev&lt;/a&gt;&lt;/p&gt;</description>
     </item>
     <item>
       <title>Can 22 AI agents find players for my game?</title>
