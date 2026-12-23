@@ -216,6 +216,16 @@ async function browserChecks(engine, width, height) {
         await page.click('.deal');
         assert.equal(await page.locator('.chosen').count(), 0);
       }
+      if (await page.locator('#guess').count()) {
+        assert.equal(await page.locator('.lineup b').count(), 3);
+        assert.equal(await page.locator('.lineup b:visible').count(), 0, 'Counts stay hidden until a guess');
+        await page.locator('.lineup button').nth(2).click();
+        assert.equal(await page.locator('.lineup b:visible').count(), 3);
+        assert.equal(await page.locator('.lineup .chosen').count(), 1);
+        const first = await page.textContent('#guess .result');
+        await page.locator('.lineup button').first().dispatchEvent('click');
+        assert.ok(first && await page.textContent('#guess .result') === first, 'First guess stands');
+      }
       if (await page.locator('#knock').count()) {
         assert.equal(await page.getAttribute('.game-links .stamp', 'href'), jaxStore);
         assert.equal(await page.getAttribute('.game-links .text-link', 'href'), jaxStory);

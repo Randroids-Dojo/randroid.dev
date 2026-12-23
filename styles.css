@@ -947,15 +947,15 @@ dialog::backdrop { background:#0d0c08d9 }
 }
 
 /* A sample hand in the Keepsies story. All three cards stay on this page. */
-#pick {
+#pick,#guess {
   text-align:center;
   padding:clamp(21px,4vw,38px) 5%;
   margin:2em 0;
   background:#f6e9cf;
   border-block:2px solid var(--ink);
 }
-#pick h2 { font:400 clamp(1.9rem,4.6vw,2.85rem)/1 var(--pen);margin:0;transform:rotate(-3deg) }
-#pick .sample { font-size:.84em;margin:.7em auto 1.1em }
+#pick h2,#guess h2 { font:400 clamp(1.9rem,4.6vw,2.85rem)/1 var(--pen);margin:0;transform:rotate(-3deg) }
+#pick .sample,#guess .sample { font-size:.84em;margin:.7em auto 1.1em }
 .handful { display:flex;justify-content:center;gap:4%;padding:2.5% 0 }
 .handful button { width:29%;perspective:750px;position:relative }
 .handful button:first-child { transform:rotate(-6deg) }
@@ -993,8 +993,19 @@ dialog::backdrop { background:#0d0c08d9 }
 .revealed .inner-card { transition:transform .38s .3s;transform:rotateY(180deg) scale(.92) }
 .revealed .chosen .inner-card { transition-delay:0s;transform:rotateY(180deg) scale(1.1) translateY(-4%) }
 .chosen img { outline:4px solid var(--hot);outline-offset:2px }
-#pick .result { font-size:1.04em;line-height:1.2;font-weight:760;margin:1.05em 0 .2em }
-#pick .result:empty { margin:0 }
+#pick .result,#guess .result { font-size:1.04em;line-height:1.2;font-weight:760;margin:1.05em 0 .2em }
+#pick .result:empty,#guess .result:empty { margin:0 }
+/* Guess which Short got the views. */
+.lineup { display:flex;justify-content:center;align-items:flex-start;gap:4% }
+.lineup button { flex:1 1 0;min-width:0;text-align:center }
+.lineup .frame { display:block;position:relative;border:2px solid;box-shadow:3px 3px var(--ink) }
+.prose .lineup img { display:block;width:100%;height:auto;aspect-ratio:9/16;margin:0 }
+.lineup b { position:absolute;inset:auto 0 0;padding:.12em 0 .2em;background:var(--ink);color:var(--paper);font:400 clamp(1.5rem,6.4vw,2.9rem)/1.1 var(--display) }
+.lineup b[hidden] { display:none }
+.lineup .label { display:block;margin-top:.75em;font-size:.78em;font-weight:650;line-height:1.25 }
+#guess:not(.revealed) button:hover .frame { transform:translateY(-3%) }
+#guess.revealed button { cursor:default }
+.lineup .chosen .frame { outline:4px solid var(--hot);outline-offset:2px }
 #pick .deal { margin-top:.75em;font-size:.88em }
 
 .newsletter { margin-top:2.2rem;max-width:36rem }
