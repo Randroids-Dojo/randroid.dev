@@ -26,6 +26,36 @@ export const channels = [
 
 export const stories = [
   {
+    id: 'build-the-prison',
+    date: '2026-12-26',
+    section: 'Your turn',
+    title: 'You can’t publish your prison until you escape it.',
+    intro: 'Jax’s Jailbreak now lets you build the jail on the web. The first room has one guard. This copy has five.',
+    gameLabel: 'A Toyboxes Outgrown game',
+    art: 'build-the-prison',
+    alt: 'A cell block seen from above. Jax is alone in the first cell. Five guards are spread across the hall outside.',
+    body: [
+      'The first room in Jax’s Jailbreak has one guard. One of my AI agents put in four more.',
+      { still: 'jax-workshop.webp', width: 1920, height: 1080, alt: 'The Workshop, with a cell block seen from above. Jax stands in an open cell. Five guards, each marked SMG, wait in the hall between him and the way out.', caption: 'Five guards, one open cell. It took the agent four drags.' },
+      'The new Workshop, in the web version only, has rooms from every wing. There are cells, the mess hall, the laundry and the rain court. You can start with an empty floor or take one of the game’s own levels apart. Then you press Play and you’re standing in it.',
+      { still: 'jax-workshop-play.webp', width: 1920, height: 1080, alt: 'The same room in the game. Jax aims a pistol at his cell wall. Guards in blue wait in the hall just outside.', caption: 'The same room, right after pressing Play.' },
+      'There’s one catch. Publish stays gray, with a note under it.',
+      { aside: '“Press Play and beat it first.”' },
+      'So if you put five guards outside your own cell, you have to get past all five before anybody else can try.',
+      'The game has a test bot that can play it. With one guard, the bot is out in under four seconds. With five, its eight finished runs took about ten to thirteen.',
+      'The bot doesn’t panic. No person has tried this one yet.',
+      'Once you’ve beaten your level, you can publish it. It gets a six-character code, and anyone can play it.',
+      'As of December 23, no player had published one. The board just said “Nothing here yet. Publish the first.”',
+      'To start, press Workshop on the title screen. It’s best on a computer. Blood and gun violence. For players 16 and older.',
+    ],
+    links: [
+      ['Build a prison', 'https://jaxs-jailbreak.vercel.app/?utm_source=randroid.dev&utm_medium=story&utm_campaign=toyboxes-outgrown-launch', jaxGame],
+    ],
+    question: 'What would you put outside the first cell?',
+    follow: 'Follow to see the first prison somebody publishes.',
+    next: 'jaxs-jailbreak',
+  },
+  {
     id: 'his-favorite-now',
     date: '2026-12-23',
     section: 'Inside the edit',

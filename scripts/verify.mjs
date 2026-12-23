@@ -163,7 +163,7 @@ async function browserChecks(engine, width, height) {
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width, file + ' overflow');
     };
     await open('index.html');
-    if (stories[0].art === 'jax') assert.equal(await page.getAttribute('.feature .text-link', 'href'), jaxHome);
+    if (stories[0].art === 'jax' || stories[0].id === 'build-the-prison') assert.equal(await page.getAttribute('.feature .text-link', 'href'), jaxHome);
     for (const i of [2,3,1]) {
       await page.click(`.dial button:nth-child(${i})`);
       await page.locator('#host').evaluate(el => el.decode());

@@ -83,7 +83,7 @@ const gameLabel = story => story.gameLabel ? `<span class="game-label">${esc(sto
 
 function feature(story) {
   const game = ['finding-players', 'sixteen-shorts', 'his-favorite-now'].includes(story.id) ? ['Play Keepsies', keepsies] :
-    story.art === 'jax' ? ['Play Jax', jaxHome] : null;
+    story.art === 'jax' || story.id === 'build-the-prison' ? ['Play Jax', jaxHome] : null;
   // An interactive cover must never be nested in a link.
   const print = story.art === 'fish' ? artwork(story) :
     `<a class="feature-print art" href="${link(story)}" tabindex="-1" aria-hidden="true">

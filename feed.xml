@@ -6,7 +6,32 @@
     <atom:link href="https://randroid.dev/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Randy Lutcavich’s experiments with games, AI, gadgets and music.</description>
     <language>en-US</language>
-    <lastBuildDate>Wed, 23 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>You can’t publish your prison until you escape it.</title>
+      <link>https://randroid.dev/stories/build-the-prison.html</link>
+      <guid isPermaLink="true">https://randroid.dev/stories/build-the-prison.html</guid>
+      <pubDate>Sat, 26 Dec 2026 00:00:00 GMT</pubDate>
+      <dc:creator>Randy Lutcavich</dc:creator>
+      <description>&lt;p&gt;Jax’s Jailbreak now lets you build the jail on the web. The first room has one guard. This copy has five.&lt;/p&gt;&lt;p&gt;A Toyboxes Outgrown game&lt;/p&gt;&lt;img src=&quot;https://randroid.dev/assets/station/build-the-prison.webp&quot; alt=&quot;A cell block seen from above. Jax is alone in the first cell. Five guards are spread across the hall outside.&quot; loading=&quot;eager&quot;&gt;&lt;p&gt;The first room in Jax’s Jailbreak has one guard. One of my AI agents put in four more.&lt;/p&gt;
+        &lt;figure class=&quot;still&quot;&gt;
+          &lt;a href=&quot;https://randroid.dev/assets/station/jax-workshop.webp&quot;&gt;&lt;img src=&quot;https://randroid.dev/assets/station/jax-workshop.webp&quot; width=&quot;1920&quot; height=&quot;1080&quot; loading=&quot;lazy&quot; alt=&quot;The Workshop, with a cell block seen from above. Jax stands in an open cell. Five guards, each marked SMG, wait in the hall between him and the way out.&quot;&gt;&lt;/a&gt;
+          &lt;figcaption&gt;Five guards, one open cell. It took the agent four drags.&lt;/figcaption&gt;
+        &lt;/figure&gt;
+        &lt;p&gt;The new Workshop, in the web version only, has rooms from every wing. There are cells, the mess hall, the laundry and the rain court. You can start with an empty floor or take one of the game’s own levels apart. Then you press Play and you’re standing in it.&lt;/p&gt;
+        &lt;figure class=&quot;still&quot;&gt;
+          &lt;a href=&quot;https://randroid.dev/assets/station/jax-workshop-play.webp&quot;&gt;&lt;img src=&quot;https://randroid.dev/assets/station/jax-workshop-play.webp&quot; width=&quot;1920&quot; height=&quot;1080&quot; loading=&quot;lazy&quot; alt=&quot;The same room in the game. Jax aims a pistol at his cell wall. Guards in blue wait in the hall just outside.&quot;&gt;&lt;/a&gt;
+          &lt;figcaption&gt;The same room, right after pressing Play.&lt;/figcaption&gt;
+        &lt;/figure&gt;
+        &lt;p&gt;There’s one catch. Publish stays gray, with a note under it.&lt;/p&gt;
+        &lt;blockquote&gt;“Press Play and beat it first.”&lt;/blockquote&gt;
+        &lt;p&gt;So if you put five guards outside your own cell, you have to get past all five before anybody else can try.&lt;/p&gt;
+        &lt;p&gt;The game has a test bot that can play it. With one guard, the bot is out in under four seconds. With five, its eight finished runs took about ten to thirteen.&lt;/p&gt;
+        &lt;p&gt;The bot doesn’t panic. No person has tried this one yet.&lt;/p&gt;
+        &lt;p&gt;Once you’ve beaten your level, you can publish it. It gets a six-character code, and anyone can play it.&lt;/p&gt;
+        &lt;p&gt;As of December 23, no player had published one. The board just said “Nothing here yet. Publish the first.”&lt;/p&gt;
+        &lt;p&gt;To start, press Workshop on the title screen. It’s best on a computer. Blood and gun violence. For players 16 and older.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://jaxs-jailbreak.vercel.app/&quot;&gt;Build a prison&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://randroid.dev/stories/build-the-prison.html&quot;&gt;Read on randroid.dev&lt;/a&gt;&lt;/p&gt;</description>
+    </item>
     <item>
       <title>My favorite card is his favorite now.</title>
       <link>https://randroid.dev/stories/his-favorite-now.html</link>
