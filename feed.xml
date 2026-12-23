@@ -6,7 +6,25 @@
     <atom:link href="https://randroid.dev/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Randy Lutcavich’s experiments with games, AI, gadgets and music.</description>
     <language>en-US</language>
-    <lastBuildDate>Tue, 22 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>My favorite card is his favorite now.</title>
+      <link>https://randroid.dev/stories/his-favorite-now.html</link>
+      <guid isPermaLink="true">https://randroid.dev/stories/his-favorite-now.html</guid>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
+      <dc:creator>Randy Lutcavich</dc:creator>
+      <description>&lt;p&gt;I had 15 seconds to explain Keepsies. Listen for the one second when nobody says a word.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://randroid.dev/stories/his-favorite-now.html#spot&quot;&gt;Watch the 15-second Keepsies spot&lt;/a&gt;&lt;/p&gt;
+        &lt;p&gt;One of the first lines I cut from this ad was “Practice against the bot.”&lt;/p&gt;
+        &lt;p&gt;I built the bot. I like the bot. I do not care what the bot thinks of my Kinkajou.&lt;/p&gt;
+        &lt;p&gt;My best friend, on the other hand, would send me a screenshot of that thing in his collection every single day.&lt;/p&gt;
+        &lt;p&gt;That’s the game. In a match for keeps, you each play three cards. The winner gets to keep one of the loser’s cards. So I wrote a tiny tragedy for the guy in the ad.&lt;/p&gt;
+        &lt;blockquote&gt;“I put it on the line against my best friend and I lost.”&lt;/blockquote&gt;
+        &lt;p&gt;The first read stopped at “best friend.” Try it out loud. You can hear the loss coming from a mile away.&lt;/p&gt;
+        &lt;p&gt;In the take I kept, he gets the whole embarrassing admission out in one breath. Then he has a full second to think about what he’s done.&lt;/p&gt;
+        &lt;blockquote&gt;“It’s his favorite now.”&lt;/blockquote&gt;
+        &lt;p&gt;That’s the part I wanted to get right. You can open another pack. You can’t open a pack that makes your buddy shut up about it.&lt;/p&gt;
+        &lt;p&gt;The voice is from ElevenLabs. The little getaway tune is “Tiny Heist,” made with Suno.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://keepsies.toyboxes.app/&quot;&gt;Open your first pack&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://youtu.be/cjdB6Ucc-T4&quot;&gt;Watch on Randroid’s Dojo&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://youtu.be/aJxigVy6kSk&quot;&gt;Watch on Keepsies&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://randroid.dev/stories/his-favorite-now.html&quot;&gt;Read on randroid.dev&lt;/a&gt;&lt;/p&gt;</description>
+    </item>
     <item>
       <title>My AI agents made 16 public Shorts. Guess what beat them.</title>
       <link>https://randroid.dev/stories/sixteen-shorts.html</link>

@@ -58,6 +58,11 @@ for (const file of [...pages, ...extras]) {
     assert.ok(home.includes(`href="${file}"`), file + ' missing on homepage');
     assert.ok(feed.includes(`<guid isPermaLink="true">${address}</guid>`));
   }
+  if (file === 'stories/his-favorite-now.html') {
+    assert.ok(feed.includes(address + '#spot'));
+    assert.ok(html.includes('kind="captions"') && html.includes('keepsies-r1.vtt'));
+    assert.ok(read('assets/station/keepsies-r1.vtt').includes("It's his favorite now."));
+  }
   if (file === 'stories/jaxs-jailbreak.html') {
     assert.equal(schema.datePublished, '2026-12-13');
     assert.ok(schema.dateModified >= '2026-12-19');
@@ -138,6 +143,18 @@ async function browserChecks(engine, width, height) {
       }
       const path = new URL(url.pathname.slice(1), root);
       if (!path.href.startsWith(root.href) || !existsSync(path)) return route.abort();
+      // Match the host's byte ranges so seeking in a video works offline.
+      const range = request.headers().range?.match(/^bytes=(\d+)-(\d*)$/);
+      if (range && path.pathname.endsWith('.mp4')) {
+        const data = readFileSync(path);
+        const start = Number(range[1]);
+        const end = Math.min(Number(range[2] || data.length - 1), data.length - 1);
+        if (start > end) return route.fulfill({ status: 416, headers: { 'content-range': `bytes */${data.length}` } });
+        return route.fulfill({
+          status: 206, contentType: 'video/mp4', body: data.subarray(start, end + 1),
+          headers: { 'content-range': `bytes ${start}-${end}/${data.length}`, 'accept-ranges': 'bytes' },
+        });
+      }
       return route.fulfill({ path: fileURLToPath(path) });
     });
     const open = async file => {
@@ -209,6 +226,22 @@ async function browserChecks(engine, width, height) {
         assert.ok(await still.evaluate(img => (img.closest('.comparison') ? img.src.replace('-crop.png', '.png') : img.src) === img.closest('a').href &&
           img.naturalWidth === +img.getAttribute('width') && img.naturalHeight === +img.getAttribute('height')), file + ' still');
         assert.ok(await still.evaluate(img => img.alt.length > 40 && img.closest('figure').querySelector('figcaption').textContent.trim()), file + ' still text');
+      }
+      if (file === 'stories/his-favorite-now.html') {
+        const video = page.locator('#spot video');
+        const replay = page.locator('#spot button');
+        assert.ok(await replay.isHidden());
+        await video.evaluate(async v => {
+          v.muted = true;
+          await v.play();
+          v.currentTime = 9.5;
+        });
+        await replay.click();
+        await page.waitForFunction(() => {
+          const v = document.querySelector('#spot video');
+          return !v.paused && v.currentTime >= 2.9 && v.currentTime < 5;
+        });
+        await video.evaluate(v => v.pause());
       }
       if (await page.locator('#pick').count()) {
         await page.locator('.handful button').first().click();

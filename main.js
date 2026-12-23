@@ -6,6 +6,18 @@
   const localAssets = (document.body.classList.contains('article-page') ? '../' : '') + 'assets/station/';
   const isPlainClick = e => !e.metaKey && !e.altKey && !e.ctrlKey && !e.shiftKey && e.button === 0;
 
+  const spot = $('#spot video');
+  if (spot) {
+    const replay = $('#spot button');
+    spot.addEventListener('timeupdate', () => {
+      if (spot.currentTime >= 9) replay.hidden = false;
+    });
+    replay.addEventListener('click', () => {
+      spot.currentTime = 2.92;
+      spot.play().catch(() => spot.focus());
+    });
+  }
+
   const playLinks = $$('template[data-jax-play]');
   if (playLinks.length) {
     fetch('/api/jax-play', { credentials: 'omit' })

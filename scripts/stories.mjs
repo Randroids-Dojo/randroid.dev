@@ -13,9 +13,9 @@ export const spotlight = 'talking-goldfish';
 // The trailer stays on 01. Each other channel is a clip from a published story.
 export const channels = [
   {
-    story: 'not-a-squirrel', video: 'ZikJ0NrjAEE', label: 'Keepsies music video',
-    caption: 'Music video  /  3:06', line: 'That’s not a squirrel.', name: 'I made a game on my phone.',
-    picture: 'squirrel', alt: 'Close up of the wide-eyed orange squirrel in the Keepsies music video.',
+    story: 'his-favorite-now', video: 'cjdB6Ucc-T4', label: 'Keepsies for keeps',
+    caption: 'Game spot  /  0:15', line: 'That used to be mine.', name: 'I put my favorite card on the line.',
+    picture: 'his-favorite-now', alt: 'The gold Kinkajou card from Keepsies.',
   },
   {
     story: 'muse', video: 'EBu_RP71yDA', label: 'Muse Charm lanyard test',
@@ -25,6 +25,36 @@ export const channels = [
 ];
 
 export const stories = [
+  {
+    id: 'his-favorite-now',
+    date: '2026-12-23',
+    section: 'Inside the edit',
+    title: 'My favorite card is his favorite now.',
+    intro: 'I had 15 seconds to explain Keepsies. Listen for the one second when nobody says a word.',
+    art: 'his-favorite-now',
+    alt: 'A little gold Kinkajou looks out from the card that changes hands in the Keepsies spot.',
+    body: [
+      { demo: 'spot' },
+      'One of the first lines I cut from this ad was “Practice against the bot.”',
+      'I built the bot. I like the bot. I do not care what the bot thinks of my Kinkajou.',
+      'My best friend, on the other hand, would send me a screenshot of that thing in his collection every single day.',
+      'That’s the game. In a match for keeps, you each play three cards. The winner gets to keep one of the loser’s cards. So I wrote a tiny tragedy for the guy in the ad.',
+      { aside: '“I put it on the line against my best friend and I lost.”' },
+      'The first read stopped at “best friend.” Try it out loud. You can hear the loss coming from a mile away.',
+      'In the take I kept, he gets the whole embarrassing admission out in one breath. Then he has a full second to think about what he’s done.',
+      { aside: '“It’s his favorite now.”' },
+      'That’s the part I wanted to get right. You can open another pack. You can’t open a pack that makes your buddy shut up about it.',
+      'The voice is from ElevenLabs. The little getaway tune is “Tiny Heist,” made with Suno.',
+    ],
+    links: [
+      ['Open your first pack', 'https://keepsies.toyboxes.app/?utm_source=randroid.dev&utm_medium=story&utm_campaign=his-favorite-now', 'https://keepsies.toyboxes.app/'],
+      ['Watch on Randroid’s Dojo', 'https://youtu.be/cjdB6Ucc-T4'],
+      ['Watch on Keepsies', 'https://youtu.be/aJxigVy6kSk'],
+    ],
+    question: 'Which card would you never put on the line?',
+    follow: 'Follow along for the next game and the bits that almost got cut.',
+    next: 'sixteen-shorts',
+  },
   {
     id: 'sixteen-shorts',
     date: '2026-12-22',
