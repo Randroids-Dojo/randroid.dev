@@ -82,7 +82,7 @@ function artwork(story, prefix = '', loading = 'lazy') {
 const gameLabel = story => story.gameLabel ? `<span class="game-label">${esc(story.gameLabel)}</span>` : '';
 
 function feature(story) {
-  const game = story.id === 'finding-players' ? ['Play Keepsies', keepsies] :
+  const game = ['finding-players', 'sixteen-shorts'].includes(story.id) ? ['Play Keepsies', keepsies] :
     story.art === 'jax' ? ['Play Jax', jaxHome] : null;
   // An interactive cover must never be nested in a link.
   const print = story.art === 'fish' ? artwork(story) :
@@ -179,6 +179,33 @@ function blindPick() {
         </section>`;
 }
 
+// Three pictures to choose from. The view counts stay hidden until a reader picks one.
+function guess() {
+  const shorts = [
+    ['shorts-f1', 'My AI Spoiled the F1 Season Finale', '1,201', 'That one got 1,201. The button got 38,475.'],
+    ['shorts-button', 'Where Are the Buttons on Meta’s AI Gadget?', '38,475', 'Yep. 38,475 views for looking for a button.'],
+    ['shorts-agents', 'All 16 public Keepsies Shorts, added up', '828', 'All sixteen together got 828. The button got 38,475.'],
+  ];
+  return `<section id="guess" aria-label="Guess which one got 38,475 views">
+          <h2>One of these got 38,475 views.</h2>
+          <p class="sample">Pick it. Views as of December 22, 2026.</p>
+          <div class="paper-guess">
+            <p>${shorts.map(([, label]) => esc(label)).join(' · ')}</p>
+            <details>
+              <summary>Show the view counts</summary>
+              <p>${shorts.map(([, label, views]) => `${esc(label)} — <b>${views}</b>`).join('<br>')}</p>
+            </details>
+          </div>
+          <div class="lineup" hidden>
+            ${shorts.map(([image, label, views, result]) => `<button type="button" data-result="${esc(result)}">
+              <span class="frame">${photo(image, '', '../')}<b hidden>${views}</b></span>
+              <span class="label">${esc(label)}</span>
+            </button>`).join('\n            ')}
+          </div>
+          <p class="result" role="status"></p>
+        </section>`;
+}
+
 function postcard(story, caption, prefix) {
   const source = prefix + 'assets/station/jax-';
   const front = `<img src="${source}postcard.jpg" width="860" height="1134" loading="lazy" alt="Nell’s postcard with a rotary phone and a skull stamp. She writes, “That racket on our last call? A pigeon flew into the kitchen.”">`;
@@ -237,6 +264,10 @@ function paragraphs(story, prefix) {
     if (p.demo === 'pick') {
       if (prefix === origin) return `<p><a href="${url(story)}#pick">Try a sample hand on randroid.dev</a></p>`;
       return blindPick();
+    }
+    if (p.demo === 'guess') {
+      if (prefix === origin) return `<p><a href="${url(story)}#guess">Take a guess on randroid.dev</a></p>`;
+      return guess();
     }
     if (p.aside) return `<blockquote>${esc(p.aside)}</blockquote>`;
     if (p.screens) {

@@ -216,6 +216,28 @@ async function browserChecks(engine, width, height) {
         await page.click('.deal');
         assert.equal(await page.locator('.chosen').count(), 0);
       }
+      if (await page.locator('#guess').count()) {
+        assert.equal(await page.locator('#guess .paper-guess').isVisible(), false);
+        assert.equal(await page.locator('.lineup b').count(), 3);
+        assert.equal(await page.locator('.lineup b:visible').count(), 0, 'Counts stay hidden until a guess');
+        await page.locator('.lineup button').nth(2).click();
+        assert.equal(await page.locator('.lineup b:visible').count(), 3);
+        assert.equal(await page.locator('.lineup .chosen').count(), 1);
+        const first = await page.textContent('#guess .result');
+        await page.locator('.lineup button').first().dispatchEvent('click');
+        assert.ok(first && await page.textContent('#guess .result') === first, 'First guess stands');
+
+        // The feed points to this section even when the interactive script fails to load.
+        const counts = await page.locator('.lineup b').allTextContents();
+        await page.route('**/main.js', route => route.abort());
+        await open(file + '?fallback#guess');
+        await page.unroute('**/main.js');
+        assert.ok(await page.locator('#guess:target summary').isVisible());
+        assert.equal(await page.locator('.lineup button:visible').count(), 0);
+        assert.equal(await page.locator('#guess details b:visible').count(), 0);
+        await page.locator('#guess summary').click();
+        assert.deepEqual(await page.locator('#guess details b:visible').allTextContents(), counts);
+      }
       if (await page.locator('#knock').count()) {
         assert.equal(await page.getAttribute('.game-links .stamp', 'href'), jaxStore);
         assert.equal(await page.getAttribute('.game-links .text-link', 'href'), jaxStory);

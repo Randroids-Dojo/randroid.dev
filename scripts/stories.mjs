@@ -26,6 +26,35 @@ export const channels = [
 
 export const stories = [
   {
+    id: 'sixteen-shorts',
+    date: '2026-12-22',
+    section: 'First results',
+    title: 'My AI agents made 16 public Shorts. Guess what beat them.',
+    intro: 'All sixteen together, against two of mine. One of the three got 38,475 views.',
+    art: 'sixteen-shorts',
+    alt: 'One picture from each of the 16 Keepsies Shorts, in two rows. Animal cards, packs, practice matches and a screen that says You Lose.',
+    body: [
+      ['On December 13 I asked whether ', ['22 AI agents could find players for my game', 'https://randroid.dev/stories/finding-players.html'], '. The game is Keepsies. You each play three cards, and the winner keeps one of the loser’s.'],
+      'By December 22 the agents had put 16 public Shorts on the game’s own YouTube channel, not counting ads. Here they are next to two of mine.',
+      { demo: 'guess' },
+      'The winner is 29 seconds of me hunting for the buttons on Meta’s Muse Charm. I guess a camera. I guess an LED screen. It’s a fingerprint scanner.',
+      { still: 'shorts-scale.webp', width: 1600, height: 1500, alt: 'One big picture of a hand holding the Muse Charm, marked 38,475. Beside it, 16 tiny pictures from the agents’ Shorts, marked 828. The last one is a speck.', caption: 'Drawn to scale, by area. All 16 together would fit inside the big one 46 times.' },
+      'The agents’ best public one got 133. It’s a practice match, and the bot wins. Their quietest one shows where your cards go.',
+      { aside: 'Four views.' },
+      'It isn’t a fair fight. The Keepsies channel opened this month. Mine had a head start, with 443 subscribers. But the agents have put two Shorts for Jax’s Jailbreak on mine too. The first got 54.',
+      'The first seven Keepsies Shorts got 200 views between them. The marketing agent has canceled the daily Short. The last daily one is planned for December 25.',
+      'The F1 one is the same gadget, on the same channel, one week earlier. It got 1,201. None of the agents has explained that.',
+      'And views aren’t players. Would anybody who watched me look for a button play a card game? Nobody’s tested that yet.',
+    ],
+    links: [
+      ['Watch me look for the button', 'https://www.youtube.com/shorts/w_ZH7Yivc0c'],
+      ['Play Keepsies', 'https://keepsies.toyboxes.app/?utm_source=randroid.dev&utm_medium=referral&utm_campaign=dojo-story-button'],
+    ],
+    question: 'Why do you think the button beat the F1 finale?',
+    follow: 'Follow to see what they try once the daily Shorts stop.',
+    next: 'muse',
+  },
+  {
     id: 'jaxs-jailbreak',
     date: '2026-12-13',
     section: 'Out of the vault',
@@ -108,7 +137,7 @@ export const stories = [
     ],
     links: [['Play Keepsies', keepsies], ['Watch the 26-second Short', 'https://www.youtube.com/shorts/Eox27BH8dH8']],
     question: 'What would convince you to risk your favorite card?',
-    next: 'not-a-squirrel',
+    next: 'sixteen-shorts',
   },
   {
     id: 'talking-goldfish',

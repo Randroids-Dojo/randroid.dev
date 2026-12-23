@@ -226,6 +226,22 @@
     section.hidden = false;
   }
 
+  function setupGuess(section) {
+    const choices = $$('.lineup button', section);
+    choices.forEach(choice => choice.addEventListener('click', () => {
+      if (section.classList.contains('revealed')) return;
+      section.classList.add('revealed');
+      choice.classList.add('chosen');
+      choices.forEach(c => {
+        $('b', c).hidden = false;
+        c.setAttribute('aria-disabled', 'true');
+      });
+      $('.result', section).textContent = choice.dataset.result;
+    }));
+    $('.lineup', section).hidden = false;
+    $('.paper-guess', section).hidden = true;
+  }
+
   function setupTV(hero) {
     const poster = $('#host');
     const theater = $('#theater');
@@ -445,6 +461,7 @@
   setupFeed();
   $$('.aquarium').forEach(setupFish);
   if ($('#pick')) setupPick($('#pick'));
+  if ($('#guess')) setupGuess($('#guess'));
   if ($('#knock')) setupJax($('#knock'));
   window.addEventListener('pagehide', stopAudio);
   if ($('#hero')) {
