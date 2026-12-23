@@ -82,7 +82,7 @@ function artwork(story, prefix = '', loading = 'lazy') {
 const gameLabel = story => story.gameLabel ? `<span class="game-label">${esc(story.gameLabel)}</span>` : '';
 
 function feature(story) {
-  const game = ['finding-players', 'sixteen-shorts'].includes(story.id) ? ['Play Keepsies', keepsies] :
+  const game = ['finding-players', 'sixteen-shorts', 'his-favorite-now'].includes(story.id) ? ['Play Keepsies', keepsies] :
     story.art === 'jax' ? ['Play Jax', jaxHome] : null;
   // An interactive cover must never be nested in a link.
   const print = story.art === 'fish' ? artwork(story) :
@@ -225,7 +225,7 @@ function postcard(story, caption, prefix) {
         </figure>`;
 }
 
-const inlineCover = s => s.body.some(p => p.demo === 'cover');
+const inlineCover = s => s.body.some(p => p.demo === 'cover' || p.demo === 'spot');
 
 function paragraphs(story, prefix) {
   return story.body.map(p => {
@@ -264,6 +264,16 @@ function paragraphs(story, prefix) {
     if (p.demo === 'pick') {
       if (prefix === origin) return `<p><a href="${url(story)}#pick">Try a sample hand on randroid.dev</a></p>`;
       return blindPick();
+    }
+    if (p.demo === 'spot') {
+      if (prefix === origin) return `<p><a href="${url(story)}#spot">Watch the 15-second Keepsies spot</a></p>`;
+      const base = prefix + 'assets/station/';
+      return `<figure class="spot" id="spot">
+          <video width="1280" height="720" controls playsinline preload="none" poster="${base}${story.art}.webp" src="${base}keepsies-r1.mp4" aria-label="Keepsies. A Kinkajou changes hands in a match between friends.">
+            <track kind="captions" label="English" srclang="en" src="${base}keepsies-r1.vtt">
+          </video>
+          <figcaption>Keepsies · 15 seconds <button type="button" hidden>Replay the punchline</button></figcaption>
+        </figure>`;
     }
     if (p.demo === 'guess') {
       if (prefix === origin) return `<p><a href="${url(story)}#guess">Take a guess on randroid.dev</a></p>`;

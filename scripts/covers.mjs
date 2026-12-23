@@ -89,7 +89,16 @@ try {
       name.className = 'credit';
       name.textContent = get('[rel=author]').textContent.trim();
       sign.append(get('.avatar'), name);
-      block.append(get('.station'), get('h1'), get('.article-print'), sign);
+      const photo = get('.article-print') || document.createElement('div');
+      if (get('#spot video')) {
+        const still = new Image();
+        still.src = get('#spot video').poster;
+        photo.className = 'article-print';
+        still.style.objectPosition = '49% center';
+        still.style.transform = 'scale(1.18)';
+        photo.append(still);
+      }
+      block.append(get('.station'), get('h1'), photo, sign);
       document.body.replaceChildren(block);
       if (get('#knock')) {
         get('#knock').removeAttribute('data-state');

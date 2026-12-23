@@ -909,6 +909,11 @@ dialog::backdrop { background:#0d0c08d9 }
 .prose .phone-shots figcaption { margin-top:.5em;font:400 clamp(1.15rem,3vw,1.6rem)/1.3 var(--pen);transform:rotate(-3deg) }
 
 /* A whole TV frame in a follow-up. Each still opens at its native size. */
+.prose .spot { margin:1.2em 0 2em;scroll-margin-top:1em }
+.spot video { display:block;width:100%;height:auto;background:var(--ink);border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink) }
+.prose .spot figcaption { display:flex;flex-wrap:wrap;align-items:center;gap:.25em 1em;margin-top:.8em }
+.spot button { padding:.45em 0;font:inherit;text-decoration:underline;text-underline-offset:.2em }
+.spot button:hover { color:var(--hot) }
 .prose .still { margin-block:1.8em 2em }
 .still a { display:block;cursor:zoom-in;border:2px solid;box-shadow:4px 4px 0 var(--ink) }
 .still a:is(:hover,:focus-visible) { box-shadow:4px 4px 0 var(--hot) }

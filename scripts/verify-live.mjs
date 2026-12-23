@@ -42,6 +42,8 @@ for (let i = 0; i < images.length; i += 4) {
   await Promise.all(images.slice(i, i + 4).map(file => check(file)));
 }
 await check('assets/station/trailer.mp4', true);
+await check('assets/station/keepsies-r1.mp4', true);
+await check('assets/station/keepsies-r1.vtt');
 const counter = await fetch(new URL('_vercel/insights/script.js', origin), { signal: AbortSignal.timeout(20000) });
 assert.equal(counter.status, 200, 'Vercel Web Analytics script is not served. Is Web Analytics enabled for the project?');
 console.log(`Verified ${origin} against this revision. ${stories.length} stories, RSS, scripts, CSS, ${images.length} images, SplitShot pages, privacy and subscribe pages, the page counter and trailer seeking passed.`);
