@@ -186,10 +186,17 @@ function guess() {
     ['shorts-button', 'Where Are the Buttons on Meta’s AI Gadget?', '38,475', 'Yep. 38,475 views for looking for a button.'],
     ['shorts-agents', 'All 16 public Keepsies Shorts, added up', '828', 'All sixteen together got 828. The button got 38,475.'],
   ];
-  return `<section id="guess" aria-label="Guess which one got 38,475 views" hidden>
+  return `<section id="guess" aria-label="Guess which one got 38,475 views">
           <h2>One of these got 38,475 views.</h2>
           <p class="sample">Pick it. Views as of December 22, 2026.</p>
-          <div class="lineup">
+          <div class="paper-guess">
+            <p>${shorts.map(([, label]) => esc(label)).join(' · ')}</p>
+            <details>
+              <summary>Show the view counts</summary>
+              <p>${shorts.map(([, label, views]) => `${esc(label)} — <b>${views}</b>`).join('<br>')}</p>
+            </details>
+          </div>
+          <div class="lineup" hidden>
             ${shorts.map(([image, label, views, result]) => `<button type="button" data-result="${esc(result)}">
               <span class="frame">${photo(image, '', '../')}<b hidden>${views}</b></span>
               <span class="label">${esc(label)}</span>

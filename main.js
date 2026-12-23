@@ -238,7 +238,8 @@
       });
       $('.result', section).textContent = choice.dataset.result;
     }));
-    section.hidden = false;
+    $('.lineup', section).hidden = false;
+    $('.paper-guess', section).hidden = true;
   }
 
   function setupTV(hero) {
