@@ -233,7 +233,9 @@ function paragraphs(story, prefix) {
     if (Array.isArray(p)) return `<p>${p.map(part => typeof part === 'string' ? esc(part) :
       `<a href="${esc(part[1])}" target="_blank" rel="noopener">${esc(part[0])}</a>`).join('')}</p>`;
     if (p.update) {
-      return `<p class="update-note" id="update"><time datetime="${p.update}">Updated ${day(p.update)}</time></p>
+      // The byline links to the newest update, so only that one carries the id.
+      const newest = p === story.body.findLast(q => q.update);
+      return `<p class="update-note"${newest ? ' id="update"' : ''}><time datetime="${p.update}">Updated ${day(p.update)}</time></p>
         <h2${p.anchor ? ` id="${esc(p.anchor)}"` : ''}>${esc(p.heading)}</h2>`;
     }
     if (p.comparison) {
