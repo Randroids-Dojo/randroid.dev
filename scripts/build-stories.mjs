@@ -136,6 +136,9 @@ function dial() {
   }).join('\n');
 }
 
+// The masthead fills the first screen, so the newest story needs a way in from there.
+const latest = s => `      <a class="latest" href="${link(s)}"><span class="mono kicker">Latest story</span> <b>${esc(s.title)} ${icons.next}</b></a>`;
+
 function front() {
   const [lead, ...others] = stories;
   const picked = spotlight && spotlight !== lead.id ? get(spotlight) : null;
@@ -462,7 +465,7 @@ for (const [i, s] of stories.entries()) {
   output(link(s), article(s).replace(/[ \t]+$/gm, ''));
 }
 
-const index = section(read('index.html'), 'brands', brands, 4);
+const index = section(section(read('index.html'), 'brands', brands, 4), 'latest', latest(stories[0]), 6);
 function section(html, name, content, indent) {
   const begin = `<!-- Start ${name} -->`;
   const end = `<!-- End ${name} -->`;
