@@ -163,7 +163,7 @@ async function browserChecks(engine, width, height) {
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width, file + ' overflow');
     };
     await open('index.html');
-    if (stories[0].art === 'jax') assert.equal(await page.getAttribute('.feature .text-link', 'href'), jaxHome);
+    if (stories[0].art === 'jax' || stories[0].id === 'build-the-prison') assert.equal(await page.getAttribute('.feature .text-link', 'href'), jaxHome);
     for (const i of [2,3,1]) {
       await page.click(`.dial button:nth-child(${i})`);
       await page.locator('#host').evaluate(el => el.decode());
@@ -210,6 +210,15 @@ async function browserChecks(engine, width, height) {
     await page.waitForURL(origin + '/subscribe/check.html');
     assert.equal(signups, 1);
     await open('index.html');
+    // The masthead fills the window. This line is the only story a visitor sees before scrolling.
+    const latest = page.locator('.latest');
+    const line = await latest.boundingBox();
+    assert.ok(line.height >= 44 && line.y + line.height < page.viewportSize().height, 'Latest story on the first screen');
+    const trailer = await page.locator('#watch').boundingBox();
+    assert.ok(trailer.y + trailer.height < page.viewportSize().height, 'Trailer button on the first screen');
+    await latest.click();
+    await page.waitForURL(origin + '/stories/' + stories[0].id + '.html');
+    await page.goBack();
     await page.click('#feedback');
     await page.fill('#feedback-form textarea', 'Local fixture');
     await page.click('#feedback-form button');

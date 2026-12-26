@@ -6,7 +6,32 @@
     <atom:link href="https://randroid.dev/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Randy Lutcavich’s experiments with games, AI, gadgets and music.</description>
     <language>en-US</language>
-    <lastBuildDate>Wed, 23 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>You can’t publish your prison until you escape it.</title>
+      <link>https://randroid.dev/stories/build-the-prison.html</link>
+      <guid isPermaLink="true">https://randroid.dev/stories/build-the-prison.html</guid>
+      <pubDate>Sat, 26 Dec 2026 00:00:00 GMT</pubDate>
+      <dc:creator>Randy Lutcavich</dc:creator>
+      <description>&lt;p&gt;Jax’s Jailbreak now lets you build the jail on the web. The first room has one guard. This copy has five.&lt;/p&gt;&lt;p&gt;A Toyboxes Outgrown game&lt;/p&gt;&lt;img src=&quot;https://randroid.dev/assets/station/build-the-prison.webp&quot; alt=&quot;A cell block seen from above. Jax is alone in the first cell. Five guards are spread across the hall outside.&quot; loading=&quot;eager&quot;&gt;&lt;p&gt;The first room in Jax’s Jailbreak has one guard. One of my AI agents put in four more.&lt;/p&gt;
+        &lt;figure class=&quot;still&quot;&gt;
+          &lt;a href=&quot;https://randroid.dev/assets/station/jax-workshop.webp&quot;&gt;&lt;img src=&quot;https://randroid.dev/assets/station/jax-workshop.webp&quot; width=&quot;1920&quot; height=&quot;1080&quot; loading=&quot;lazy&quot; alt=&quot;The Workshop, with a cell block seen from above. Jax stands in an open cell. Five guards, each marked SMG, wait in the hall between him and the way out.&quot;&gt;&lt;/a&gt;
+          &lt;figcaption&gt;Five guards, one open cell. It took the agent four drags.&lt;/figcaption&gt;
+        &lt;/figure&gt;
+        &lt;p&gt;The new Workshop, in the web version only, has rooms from every wing. There are cells, the mess hall, the laundry and the rain court. You can start with an empty floor or take one of the game’s own levels apart. Then you press Play and you’re standing in it.&lt;/p&gt;
+        &lt;figure class=&quot;still&quot;&gt;
+          &lt;a href=&quot;https://randroid.dev/assets/station/jax-workshop-play.webp&quot;&gt;&lt;img src=&quot;https://randroid.dev/assets/station/jax-workshop-play.webp&quot; width=&quot;1920&quot; height=&quot;1080&quot; loading=&quot;lazy&quot; alt=&quot;The same room in the game. Jax aims a pistol at his cell wall. Guards in blue wait in the hall just outside.&quot;&gt;&lt;/a&gt;
+          &lt;figcaption&gt;The same room, right after pressing Play.&lt;/figcaption&gt;
+        &lt;/figure&gt;
+        &lt;p&gt;There’s one catch. Publish stays gray, with a note under it.&lt;/p&gt;
+        &lt;blockquote&gt;“Press Play and beat it first.”&lt;/blockquote&gt;
+        &lt;p&gt;So if you put five guards outside your own cell, you have to get past all five before anybody else can try.&lt;/p&gt;
+        &lt;p&gt;The game has a test bot that can play it. With one guard, the bot is out in under four seconds. With five, its eight finished runs took about ten to thirteen.&lt;/p&gt;
+        &lt;p&gt;The bot doesn’t panic. No person has tried this one yet.&lt;/p&gt;
+        &lt;p&gt;Once you’ve beaten your level, you can publish it. It gets a six-character code, and anyone can play it.&lt;/p&gt;
+        &lt;p&gt;As of December 23, no player had published one. The board just said “Nothing here yet. Publish the first.”&lt;/p&gt;
+        &lt;p&gt;To start, press Workshop on the title screen. It’s best on a computer. Blood and gun violence. For players 16 and older.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://jaxs-jailbreak.vercel.app/&quot;&gt;Build a prison&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://randroid.dev/stories/build-the-prison.html&quot;&gt;Read on randroid.dev&lt;/a&gt;&lt;/p&gt;</description>
+    </item>
     <item>
       <title>My favorite card is his favorite now.</title>
       <link>https://randroid.dev/stories/his-favorite-now.html</link>
@@ -150,7 +175,7 @@
         &lt;p&gt;By the end of the unboxing I’d decided to let it record the intro to my YouTube channel. It gave me a perfectly reasonable introduction to a tech channel I would never watch.&lt;/p&gt;
         &lt;blockquote&gt;“Stop, stop, stop, stop. That was the driest intro ever.”&lt;/blockquote&gt;
         &lt;p&gt;If you watched the trailer on the front page, that’s where the audio came from. I’m still tickled that I got more use out of the bad take.&lt;/p&gt;
-        &lt;p class=&quot;update-note&quot; id=&quot;update&quot;&gt;&lt;time datetime=&quot;2026-12-17&quot;&gt;Updated December 17, 2026&lt;/time&gt;&lt;/p&gt;
+        &lt;p class=&quot;update-note&quot;&gt;&lt;time datetime=&quot;2026-12-17&quot;&gt;Updated December 17, 2026&lt;/time&gt;&lt;/p&gt;
         &lt;h2 id=&quot;notes-in-texas&quot;&gt;Muse Notes stopped in Texas&lt;/h2&gt;
         &lt;p&gt;I tried to take notes with my Muse Charm in Texas. The screen said “Notes is unavailable in your location”.&lt;/p&gt;
         &lt;figure class=&quot;still&quot;&gt;
@@ -158,7 +183,17 @@
           &lt;figcaption&gt;Muse Charm at 00:10.600.&lt;/figcaption&gt;
         &lt;/figure&gt;
         &lt;p&gt;&lt;a href=&quot;https://www.youtube.com/watch?v=1KG4UBA8Sz8&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Watch the 31-second test&lt;/a&gt;. &lt;a href=&quot;https://www.meta.com/help/muse-charm/1170061678695896/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Meta’s help page&lt;/a&gt; says Notes is unavailable in Illinois and Texas.&lt;/p&gt;
-        &lt;p&gt;Would that same Start button work if I took the Charm across the state line?&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://youtu.be/EqU9WQeCKWg&quot;&gt;Watch the unboxing · 16:57&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://www.youtube.com/shorts/EBu_RP71yDA&quot;&gt;The strap test · 0:26&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://www.youtube.com/shorts/7RnFOPiNXPE&quot;&gt;See the finger test&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://randroid.dev/stories/muse.html&quot;&gt;Read on randroid.dev&lt;/a&gt;&lt;/p&gt;</description>
+        &lt;p&gt;Would that same Start button work if I took the Charm across the state line?&lt;/p&gt;
+        &lt;p class=&quot;update-note&quot; id=&quot;update&quot;&gt;&lt;time datetime=&quot;2026-12-26&quot;&gt;Updated December 26, 2026&lt;/time&gt;&lt;/p&gt;
+        &lt;h2 id=&quot;voice-training&quot;&gt;Meta’s AI trains on your voice by default&lt;/h2&gt;
+        &lt;p&gt;During setup the Muse app says your interactions, including voice, are used to improve AI at Meta. The setting is on when you first use Muse.&lt;/p&gt;
+        &lt;figure class=&quot;still&quot;&gt;
+          &lt;a href=&quot;https://randroid.dev/assets/station/muse-data-controls.jpg&quot;&gt;&lt;img src=&quot;https://randroid.dev/assets/station/muse-data-controls.jpg&quot; width=&quot;1080&quot; height=&quot;490&quot; loading=&quot;lazy&quot; alt=&quot;A phone showing a section headed “Improving our AI models”. It says the setting is on when you first use Muse, that you can change it in Settings under “Data controls”, and that changes also apply to previous interactions.&quot;&gt;&lt;/a&gt;
+          &lt;figcaption&gt;Muse’s privacy policy, open on my phone during setup.&lt;/figcaption&gt;
+        &lt;/figure&gt;
+        &lt;p&gt;You can turn it off. The toggle is in the Muse app’s Settings, under “Data controls”. The policy says that once it’s off, your interactions won’t be used to improve Meta’s AI in future, and that goes for previous ones too.&lt;/p&gt;
+        &lt;p&gt;If you leave it on, the policy says Meta removes certain personal details before training, like names and email addresses.&lt;/p&gt;
+        &lt;p&gt;&lt;a href=&quot;https://www.youtube.com/shorts/hlsegjKN9kY&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Watch the 30-second clip&lt;/a&gt;.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://youtu.be/EqU9WQeCKWg&quot;&gt;Watch the unboxing · 16:57&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://www.youtube.com/shorts/EBu_RP71yDA&quot;&gt;The strap test · 0:26&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://www.youtube.com/shorts/7RnFOPiNXPE&quot;&gt;See the finger test&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://randroid.dev/stories/muse.html&quot;&gt;Read on randroid.dev&lt;/a&gt;&lt;/p&gt;</description>
     </item>
     <item>
       <title>Can I play my own game with a TV remote?</title>

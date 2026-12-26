@@ -79,6 +79,9 @@
       <p class="tape" id="tagline">I’m Randy. I build weird stuff on camera.</p>
     </div>
     <div class="tuner wrap">
+      <!-- Start latest -->
+      <a class="latest" href="stories/build-the-prison.html"><span class="mono kicker">Latest story</span> <b>You can’t publish your prison until you escape it. <span aria-hidden="true">→</span></b></a>
+      <!-- End latest -->
       <div class="program" aria-live="polite" aria-atomic="true">
         <span class="mono" id="channel">Ch 01 &nbsp;/&nbsp; Channel trailer &nbsp;/&nbsp; 0:40</span>
         <h2 id="program-title">I let an AI introduce me.</h2>
@@ -108,16 +111,16 @@
     <section id="stories" class="wrap stories" aria-label="Stories from the Dojo">
       <!-- Start stories -->
       <article class="feature">
-        <a class="feature-print art" href="stories/his-favorite-now.html" tabindex="-1" aria-hidden="true">
-          <img src="assets/station/his-favorite-now.webp" alt="A little gold Kinkajou looks out from the card that changes hands in the Keepsies spot." loading="lazy">
+        <a class="feature-print art" href="stories/build-the-prison.html" tabindex="-1" aria-hidden="true">
+          <img src="assets/station/build-the-prison.webp" alt="A cell block seen from above. Jax is alone in the first cell. Five guards are spread across the hall outside." loading="lazy">
         </a>
         <div class="copy">
-          <p class="mono kicker">Inside the edit</p>
-          <h2><a href="stories/his-favorite-now.html">My favorite card is his favorite now.</a></h2>
-          <p>I had 15 seconds to explain Keepsies. Listen for the one second when nobody says a word.</p>
+          <p class="mono kicker">Your turn</p>
+          <h2><a href="stories/build-the-prison.html">You can’t publish your prison until you escape it.</a></h2>
+          <p>Jax’s Jailbreak now lets you build the jail on the web. The first room has one guard. This copy has five.</p><span class="game-label">A Toyboxes Outgrown game</span>
           <div class="story-links">
-            <a class="stamp" href="stories/his-favorite-now.html">Read &amp; play <span aria-hidden="true">→</span></a>
-            <a class="text-link" href="https://keepsies.toyboxes.app/?utm_source=randroid.dev&amp;utm_medium=referral&amp;utm_campaign=dojo-card" target="_blank" rel="noopener">Play Keepsies <span aria-hidden="true">↗</span></a>
+            <a class="stamp" href="stories/build-the-prison.html">Read &amp; play <span aria-hidden="true">→</span></a>
+            <a class="text-link" href="https://jaxs-jailbreak.vercel.app/?utm_source=randroid.dev&amp;utm_medium=referral&amp;utm_campaign=jax-story" target="_blank" rel="noopener">Play Jax <span aria-hidden="true">↗</span></a>
           </div>
         </div>
       </article>
@@ -135,10 +138,10 @@
           <p>I wanted a toddler to be able to tap an animal on a tablet and hear the sound it makes. This works pretty well until you get to the goldfish.</p>
         </article>
         <article class="highlight">
-          <a class="art" href="stories/sixteen-shorts.html" aria-hidden="true" tabindex="-1"><img src="assets/station/sixteen-shorts.webp" alt="One picture from each of the 16 Keepsies Shorts, in two rows. Animal cards, packs, practice matches and a screen that says You Lose." loading="lazy"></a>
-          <p class="mono">First results</p>
-          <h3><a href="stories/sixteen-shorts.html">My AI agents made 16 public Shorts. Guess what beat them. <span aria-hidden="true">→</span></a></h3>
-          <p>All sixteen together, against two of mine. One of the three got 38,475 views.</p>
+          <a class="art" href="stories/his-favorite-now.html" aria-hidden="true" tabindex="-1"><img src="assets/station/his-favorite-now.webp" alt="A little gold Kinkajou looks out from the card that changes hands in the Keepsies spot." loading="lazy"></a>
+          <p class="mono">Inside the edit</p>
+          <h3><a href="stories/his-favorite-now.html">My favorite card is his favorite now. <span aria-hidden="true">→</span></a></h3>
+          <p>I had 15 seconds to explain Keepsies. Listen for the one second when nobody says a word.</p>
         </article>
       </div>
       <div class="more-header">
@@ -149,6 +152,11 @@
         </button>
       </div>
       <ul class="more-stories">
+          <li><a class="story-entry" href="stories/sixteen-shorts.html">
+            <div class="thumb sixteen-shorts-art" aria-hidden="true"><img src="assets/station/sixteen-shorts.webp" alt="One picture from each of the 16 Keepsies Shorts, in two rows. Animal cards, packs, practice matches and a screen that says You Lose." loading="lazy"></div>
+            <div><span class="mono">First results</span><h3>My AI agents made 16 public Shorts. Guess what beat them.</h3></div>
+            <span aria-hidden="true">→</span>
+          </a></li>
           <li><a class="story-entry" href="stories/jaxs-jailbreak.html">
             <div class="thumb jax-art" aria-hidden="true"><div class="jax-print">
             <img src="assets/station/jax.webp" alt="Jax in his yellow prison uniform, looking through the bars at the little striped Jax from 2012." loading="lazy">
@@ -934,6 +942,16 @@
       <button type="button" data-close>← Back to the archive</button>
     </div>
     <article class="prose"></article>
+    <aside class="reader-follow">
+      <form class="newsletter" action="https://app.kit.com/forms/10329117/subscriptions" method="post">
+        <label for="reader-email">Get the next experiment by email</label>
+        <div class="newsletter-row">
+          <input id="reader-email" type="email" name="email_address" required autocomplete="email" placeholder="you@example.com">
+          <button class="stamp" type="submit">Sign me up</button>
+        </div>
+        <p class="newsletter-note">One email when a new story goes up. Unsubscribe anytime. <a href="privacy.html">Privacy</a></p>
+      </form>
+    </aside>
   </dialog>
   <dialog id="feedback-panel" class="paper-dialog" aria-labelledby="feedback-title">
     <div class="dialog-bar">

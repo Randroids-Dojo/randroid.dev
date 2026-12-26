@@ -11,7 +11,7 @@ The published pages are plain HTML, CSS and JavaScript. Open [index.html](index.
 3. Run `node scripts/build-stories.mjs`. It updates the marked sections in [index.html](index.html), the [full-text RSS feed](feed.xml), the [sitemap](sitemap.xml) and each page in [stories](stories/). Make story edits in the source list so they survive the next build.
 4. Run `node scripts/verify.mjs` to check URLs, referenced assets, feed entries, metadata and archive counts. Commit the source and generated files together.
 
-The newest story leads the homepage. Set `spotlight` in `scripts/stories.mjs` to the ID of a favorite hands-on piece to keep it alongside another recent story. Set it to `null` for strict chronological order. Remaining pieces appear under **More stories**. A new story gets the Dojo TV cover for sharing until its own image is available.
+The newest story leads the homepage and fills the **Latest story** line on the first screen. Keep new titles to about 50 characters so that line takes two rows on a phone and leaves the trailer button in view. Set `spotlight` in `scripts/stories.mjs` to the ID of a favorite hands-on piece to keep it alongside another recent story. Set it to `null` for strict chronological order. Remaining pieces appear under **More stories**. A new story gets the Dojo TV cover for sharing until its own image is available.
 
 ## Change the channel lineup
 

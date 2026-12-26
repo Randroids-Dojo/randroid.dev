@@ -88,9 +88,10 @@ button svg,a svg { flex-shrink:0 }
 .stamp:active { transform:translate(3px,4px);box-shadow:1px 1px var(--ink) }
 
 /* The cover is the TV. Only the requested channel needs a picture. */
-#hero { --cover:var(--acid) }
+#hero { --cover:var(--acid);--latest:46px }
 .poster {
-  height:clamp(42vw,81svh,52.5vw);
+  --tall:clamp(42vw,81svh,52.5vw);
+  height:calc(var(--tall) - var(--latest));
   position:relative;
   isolation:isolate;
   container-type:size;
@@ -213,14 +214,29 @@ button svg,a svg { flex-shrink:0 }
 }
 .tuner {
   width:calc(100% - 2 * var(--edge));
-  display:flex;
+  display:grid;
+  grid-template-columns:1fr auto;
   align-items:center;
-  justify-content:space-between;
-  gap:2.5vw;
+  align-content:center;
+  column-gap:2.5vw;
   min-height:clamp(124px,19svh,12vw);
   padding-block:1.75vw 2.75vw;
   border-bottom:3px solid var(--ink);
 }
+.latest {
+  grid-column:1/-1;
+  display:flex;
+  align-items:center;
+  gap:.3em 1.1em;
+  min-height:44px;
+  padding-block:5px;
+  margin-bottom:clamp(8px,1vw,18px);
+  border-bottom:2px solid var(--ink);
+  line-height:1.2;
+}
+.latest .mono { flex:none }
+.latest b { font-weight:800;font-size:clamp(.95rem,1.35vw,1.6rem);letter-spacing:-.03em;word-spacing:.1em;text-wrap:balance;text-decoration:underline;text-underline-offset:.22em;text-decoration-thickness:.09em }
+.latest:hover b { text-decoration-color:var(--hot) }
 .program h2 { font-size:clamp(1.5rem,2.68vw,3.45rem);margin-top:.18em;letter-spacing:-.058em;text-wrap:balance }
 .controls,.dial { display:flex;align-items:center;flex:none }
 .dial { gap:clamp(6px,.7vw,14px) }
@@ -260,7 +276,7 @@ button svg,a svg { flex-shrink:0 }
   .subscribe { padding-inline:.9em }
 }
 @media (min-width:761px) and (max-width:1100px) and (max-aspect-ratio: 11/10) {
-  .poster { height:clamp(63vw,70svh,80vw) }
+  .poster { --tall:clamp(63vw,70svh,80vw) }
   .masthead { inset:4% var(--edge) auto;width:auto;font-size:1.65vw;border-bottom:2px solid;padding-bottom:1.5vw }
   .masthead .station { margin-right:16% }
   .paste,.portrait { width:128%;top:16%;right:-18% }
@@ -273,18 +289,22 @@ button svg,a svg { flex-shrink:0 }
 
 @media (max-width:760px) and (aspect-ratio < 1/1) {
   :root { --edge:5.3vw }
-  .poster { height:clamp(126vw,72svh,160vw) }
+  #hero { --latest:56px }
+  .latest { gap:.75em }
+  .latest .mono { font-size:.69rem;letter-spacing:0 }
+  .latest b { font-size:clamp(.82rem,3.9vw,1.1rem) }
+  .poster { --tall:clamp(126vw,72svh,160vw) }
   .masthead { inset:3.3% var(--edge) auto;width:auto;font-size:clamp(10px,2.73vw,16px);border-bottom:2px solid;padding-bottom:2.45vw }
   .masthead a:not(.subscribe) { min-height:32px }
   .masthead .station { gap:.46em;letter-spacing:-.045em }
   .masthead .station svg { width:2.25em }
   .masthead .subscribe { min-height:32px;padding:.65em .69em;gap:.48em }
   .masthead .subscribe svg { width:1.42em }
-  .paste,.portrait { height:auto;width:181%;right:-11%;top:39.6%;transform:rotate(5deg) }
+  .paste,.portrait { height:auto;width:181%;right:-11%;top:33.5%;transform:rotate(5deg) }
   .paste { margin-right:3.2% }
-  .logo { left:4.4%;top:14.3%;font-size:min(31vw,22.4cqh) }
+  .logo { left:4.4%;top:15.8%;font-size:min(31vw,22.4cqh) }
   .logo i { right:-15%;bottom:13% }
-  .scribble { top:20%;left:66%;width:26%;transform:rotate(87deg) }
+  .scribble { top:19.4%;left:67%;width:23.5%;transform:rotate(87deg) }
   .tape { bottom:7%;left:5%;font-size:4.05vw;padding:.22em .7em .3em }
   .poster:after { height:5.6vw }
   .tuner { min-height:0;display:block;padding-block:clamp(17px,4.5vw,30px) clamp(27px,7vw,42px) }
@@ -298,7 +318,7 @@ button svg,a svg { flex-shrink:0 }
   #hero:not([data-channel="1"]) .scribble { top:21%;left:65%;transform:rotate(90deg) }
 }
 @media (min-width:480px) and (max-width:760px) and (aspect-ratio < 1/1) {
-  .poster { height:clamp(91vw,72svh,109vw) }
+  .poster { --tall:clamp(91vw,72svh,109vw) }
   .paste,.portrait { width:145%;top:35%;right:-13% }
   .tuner { padding-block:15px 24px }
   .controls { margin-top:22px;--key:54px }
@@ -323,7 +343,7 @@ button svg,a svg { flex-shrink:0 }
 
 /* Keep the host and the controls together on a phone held sideways. */
 @media (max-width:1024px) and (aspect-ratio > 11/10), (max-width:760px) and (min-aspect-ratio:1/1) {
-  .poster { height:clamp(36.5vw,75svh,53vw) }
+  .poster { --tall:clamp(36.5vw,75svh,53vw) }
   .masthead { width:52%;top:3.4%;font-size:clamp(.625rem,1.6vw,.84rem) }
   .masthead a:not(.subscribe) { min-height:34px }
   .masthead .subscribe { padding:.62em .9em }
@@ -351,7 +371,7 @@ button svg,a svg { flex-shrink:0 }
   .logo { top:23% }
 }
 @media (min-aspect-ratio:2/1) and (min-width:1025px) {
-  .poster { height:clamp(32vw,79svh,41vw) }
+  .poster { --tall:clamp(32vw,79svh,41vw) }
   .paste,.portrait { width:88%;right:-1% }
   .logo { font-size:45cqh;left:6% }
   .tape { left:6.5% }
@@ -663,6 +683,9 @@ dialog::backdrop { background:#0d0c08d9 }
 #reader { width:840px }
 #reader .dialog-bar button { font:730 1rem/1.24 var(--type) }
 #reader .prose { padding:clamp(22px,4vw,62px);margin:0 auto;max-width:none;width:100% }
+.reader-follow { background:var(--ink);color:var(--paper);padding:clamp(24px,4vw,54px) clamp(22px,4vw,62px) }
+.reader-follow .newsletter { margin-top:0 }
+.reader-follow :focus-visible { outline-color:var(--paper) }
 .paper-dialog { width:32rem }
 .paper-dialog .dialog-bar h2 { font-size:1.3rem;letter-spacing:-.035em }
 .dialog-body { display:grid;gap:1.15rem;padding:1.65rem }
@@ -728,6 +751,13 @@ dialog::backdrop { background:#0d0c08d9 }
 .prose li { margin:.55em 0 }
 .prose :is(ol,ul) { padding-left:1.5em }
 .prose a:not(.stamp) { text-decoration:underline;text-underline-offset:.16em }
+/* A post's own video, as a card with a small icon. */
+.prose a.blog-youtube-link { display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:1rem;margin:1.4em 0 1.8em;padding:.9rem 1.1rem;border:2px solid;box-shadow:4px 4px 0 var(--ink);text-decoration:none }
+.prose a.blog-youtube-link:is(:hover,:focus-visible) { box-shadow:4px 4px 0 var(--hot) }
+.blog-youtube-icon { width:2.4rem;height:2.4rem;fill:var(--hot) }
+.blog-youtube-copy { display:grid;gap:.15rem }
+.blog-youtube-label { font:400 .8em/1.4 var(--code) }
+.blog-youtube-title { font-weight:740;line-height:1.3 }
 .prose pre { white-space:pre-wrap;font-size:.9em;border-left:4px solid;padding:1rem }
 .prose img { width:100%;height:auto;margin-block:1.8em .6em }
 .prose .article-print { width:100%;margin-block:2em 1.4em }

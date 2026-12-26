@@ -83,7 +83,7 @@ const gameLabel = story => story.gameLabel ? `<span class="game-label">${esc(sto
 
 function feature(story) {
   const game = ['finding-players', 'sixteen-shorts', 'his-favorite-now'].includes(story.id) ? ['Play Keepsies', keepsies] :
-    story.art === 'jax' ? ['Play Jax', jaxHome] : null;
+    story.art === 'jax' || story.id === 'build-the-prison' ? ['Play Jax', jaxHome] : null;
   // An interactive cover must never be nested in a link.
   const print = story.art === 'fish' ? artwork(story) :
     `<a class="feature-print art" href="${link(story)}" tabindex="-1" aria-hidden="true">
@@ -135,6 +135,9 @@ function dial() {
             data-name="${esc(clip.name)}" data-href="${esc(link[1])}">${n}</button>`;
   }).join('\n');
 }
+
+// The masthead fills the first screen, so the newest story needs a way in from there.
+const latest = s => `      <a class="latest" href="${link(s)}"><span class="mono kicker">Latest story</span> <b>${esc(s.title)} ${icons.next}</b></a>`;
 
 function front() {
   const [lead, ...others] = stories;
@@ -233,7 +236,9 @@ function paragraphs(story, prefix) {
     if (Array.isArray(p)) return `<p>${p.map(part => typeof part === 'string' ? esc(part) :
       `<a href="${esc(part[1])}" target="_blank" rel="noopener">${esc(part[0])}</a>`).join('')}</p>`;
     if (p.update) {
-      return `<p class="update-note" id="update"><time datetime="${p.update}">Updated ${day(p.update)}</time></p>
+      // The byline links to the newest update, so only that one carries the id.
+      const newest = p === story.body.findLast(q => q.update);
+      return `<p class="update-note"${newest ? ' id="update"' : ''}><time datetime="${p.update}">Updated ${day(p.update)}</time></p>
         <h2${p.anchor ? ` id="${esc(p.anchor)}"` : ''}>${esc(p.heading)}</h2>`;
     }
     if (p.comparison) {
@@ -460,7 +465,7 @@ for (const [i, s] of stories.entries()) {
   output(link(s), article(s).replace(/[ \t]+$/gm, ''));
 }
 
-const index = section(read('index.html'), 'brands', brands, 4);
+const index = section(section(read('index.html'), 'brands', brands, 4), 'latest', latest(stories[0]), 6);
 function section(html, name, content, indent) {
   const begin = `<!-- Start ${name} -->`;
   const end = `<!-- End ${name} -->`;
