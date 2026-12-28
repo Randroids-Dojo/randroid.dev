@@ -6,16 +6,38 @@
   const localAssets = (document.body.classList.contains('article-page') ? '../' : '') + 'assets/station/';
   const isPlainClick = e => !e.metaKey && !e.altKey && !e.ctrlKey && !e.shiftKey && e.button === 0;
 
-  const spot = $('#spot video');
-  if (spot) {
-    const replay = $('#spot button');
-    spot.addEventListener('timeupdate', () => {
-      if (spot.currentTime >= 9) replay.hidden = false;
-    });
-    replay.addEventListener('click', () => {
-      spot.currentTime = 2.92;
-      spot.play().catch(() => spot.focus());
-    });
+  for (const figure of $$('.spot')) {
+    const video = $('video', figure);
+    for (const button of $$('button[data-at]', figure)) {
+      const reveal = () => {
+        if (video.currentTime < Number(button.dataset.showAt || 0)) return;
+        button.hidden = false;
+        video.removeEventListener('timeupdate', reveal);
+      };
+      video.addEventListener('timeupdate', reveal);
+      reveal();
+      button.addEventListener('click', () => {
+        const freeze = button.hasAttribute('data-freeze');
+        if (freeze) video.pause();
+        // A first click on a cue can precede even the metadata with preload="none".
+        if (!video.readyState) video.preload = 'auto';
+        video.currentTime = Number(button.dataset.at);
+        if (!freeze) video.play().catch(() => video.focus());
+      });
+    }
+  }
+
+  const street = $('.street');
+  if (street) {
+    const slider = $('input', street);
+    const reveal = () => {
+      street.style.setProperty('--split', slider.value + '%');
+      slider.setAttribute('aria-valuetext', `${slider.value}% day two, ${100 - slider.value}% day six`);
+    };
+    slider.addEventListener('input', reveal);
+    reveal();
+    slider.hidden = false;
+    $('#overstay figcaption span').hidden = false;
   }
 
   const playLinks = $$('template[data-jax-play]');

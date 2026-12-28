@@ -84,6 +84,8 @@ const gameLabel = story => story.gameLabel ? `<span class="game-label">${esc(sto
 function feature(story) {
   const game = ['finding-players', 'sixteen-shorts', 'his-favorite-now'].includes(story.id) ? ['Play Keepsies', keepsies] :
     story.art === 'jax' || story.id === 'build-the-prison' ? ['Play Jax', jaxHome] : null;
+  const video = story.body.some(p => p.demo === 'spot');
+  const other = game || (video && story.links.find(([, href]) => href.startsWith('https://youtu.be/')));
   // An interactive cover must never be nested in a link.
   const print = story.art === 'fish' ? artwork(story) :
     `<a class="feature-print art" href="${link(story)}" tabindex="-1" aria-hidden="true">
@@ -96,8 +98,8 @@ function feature(story) {
           <h2><a href="${link(story)}">${esc(story.title)}</a></h2>
           <p>${esc(story.intro)}</p>${gameLabel(story)}
           <div class="story-links">
-            <a class="stamp" href="${link(story)}">${game ? 'Read &amp; play' : 'Read the story'} ${icons.next}</a>
-            ${game ? `<a class="text-link" href="${esc(game[1])}" target="_blank" rel="noopener">${esc(game[0])} ${icons.out}</a>` : ''}
+            <a class="stamp" href="${link(story)}">${game ? 'Read &amp; play' : video ? 'Watch &amp; read' : 'Read the story'} ${icons.next}</a>${other ? `
+            ${action(game ? game[0] : 'YouTube', other[1])}` : ''}
           </div>
         </div>
       </article>`;
@@ -271,13 +273,35 @@ function paragraphs(story, prefix) {
       return blindPick();
     }
     if (p.demo === 'spot') {
-      if (prefix === origin) return `<p><a href="${url(story)}#spot">Watch the 15-second Keepsies spot</a></p>`;
+      if (prefix === origin) return `<p><a href="${url(story)}#spot">Watch ${esc(p.label)}</a></p>`;
       const base = prefix + 'assets/station/';
       return `<figure class="spot" id="spot">
-          <video width="1280" height="720" controls playsinline preload="none" poster="${base}${story.art}.webp" src="${base}keepsies-r1.mp4" aria-label="Keepsies. A Kinkajou changes hands in a match between friends.">
-            <track kind="captions" label="English" srclang="en" src="${base}keepsies-r1.vtt">
+          <video width="${p.width}" height="${p.height}" controls playsinline preload="none" poster="${base}${story.art}.webp" src="${base}${p.file}.mp4" aria-label="${esc(p.alt)}">
+            <track kind="captions" label="English" srclang="en" src="${base}${p.file}.vtt">
           </video>
-          <figcaption>Keepsies · 15 seconds <button type="button" hidden>Replay the punchline</button></figcaption>
+          <figcaption>${esc(p.label)} <button type="button" data-at="${p.at}" data-show-at="${p.showAt}" hidden>${esc(p.replay)}</button></figcaption>
+        </figure>`;
+    }
+    if (p.demo === 'throw') {
+      if (prefix === origin) return `<p><a href="${url(story)}#throw">Watch both throws side by side at half speed</a></p>`;
+      return `<figure class="spot" id="throw">
+          <div class="days mono"><span>Day 1</span><span>Day 2</span></div>
+          <video width="1280" height="640" controls playsinline muted preload="none" poster="../assets/station/option2-throw.webp" src="../assets/station/option2-throw.mp4" aria-label="Two silent throws at half speed. On the left the blue player has already let go while on the right the player in the suit is still winding up."></video>
+          <figcaption>Half speed
+            <button type="button" data-at="0" hidden>Throw both</button>
+            <button type="button" data-at="3.82" data-freeze hidden>Freeze the throw</button>
+          </figcaption>
+        </figure>`;
+    }
+    if (p.demo === 'overstay') {
+      if (prefix === origin) return `<p><a href="${url(story)}#overstay">Slide between day two and day six outside the hotel</a></p>`;
+      return `<figure id="overstay">
+          <div class="street">
+            <div><img width="1280" height="720" loading="lazy" src="../assets/station/overstay-day-6.webp" alt="On day six, red and blue police lights shine through the fog. A puddle reflects two posters on the hotel wall."><span class="mono">Day 6</span></div>
+            <div><img width="1280" height="720" loading="lazy" src="../assets/station/overstay-day-2.webp" alt="On day two, the same hotel has clean windows, flat lighting and a dry street."><span class="mono">Day 2</span></div>
+            <input type="range" min="0" max="100" value="48" aria-label="Compare the hotel on day two and day six" hidden>
+          </div>
+          <figcaption>The Overstay, from the same spot on the crosswalk.<span hidden> Drag the line to change days.</span></figcaption>
         </figure>`;
     }
     if (p.demo === 'guess') {

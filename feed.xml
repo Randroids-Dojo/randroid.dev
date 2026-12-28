@@ -6,7 +6,37 @@
     <atom:link href="https://randroid.dev/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Randy Lutcavich’s experiments with games, AI, gadgets and music.</description>
     <language>en-US</language>
-    <lastBuildDate>Sat, 26 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>He could throw a trash can before he had elbows.</title>
+      <link>https://randroid.dev/stories/the-last-roll.html</link>
+      <guid isPermaLink="true">https://randroid.dev/stories/the-last-roll.html</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+      <dc:creator>Randy Lutcavich</dc:creator>
+      <description>&lt;p&gt;We’re building a co-op brawler about running out of toilet paper. Here are the first six days of Option2 in one minute.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://randroid.dev/stories/the-last-roll.html#spot&quot;&gt;Watch Option2 · The Last Roll · 1 minute&lt;/a&gt;&lt;/p&gt;
+        &lt;p&gt;About nine seconds in, a guy takes a trash can to the chest. Watch the guy who threw it. His hands almost hit the carpet.&lt;/p&gt;
+        &lt;p&gt;On December 23, our hero was a blue capsule with a visor. Each arm was one piece. You could pick up a trash can, let go of the button and throw a punch. The can took the hint.&lt;/p&gt;
+        &lt;p&gt;By the next day he had knees, elbows and a suit. We still had to convince you the can weighed something.&lt;/p&gt;
+        &lt;p&gt;For this story I had my coding agent run those two builds side by side. Same camera, same starting positions. Both guys get the signal to pick up the can at the same time. Then they get the signal to throw.&lt;/p&gt;
+        &lt;p&gt;&lt;a href=&quot;https://randroid.dev/stories/the-last-roll.html#throw&quot;&gt;Watch both throws side by side at half speed&lt;/a&gt;&lt;/p&gt;
+        &lt;p&gt;Hit “Freeze the throw.” The blue guy’s can is already in midair. The guy in the suit is still winding up.&lt;/p&gt;
+        &lt;p&gt;The game recorded those two releases exactly half a second apart. That’s how much time we bought him to plant his feet, lean back and put his whole body into it.&lt;/p&gt;
+        &lt;blockquote&gt;We had ten camera angles on a trash can.&lt;/blockquote&gt;
+        &lt;p&gt;There are two of us building Option2 with our coding agents. We wanted to compare our throw with one in Fighting Force on the original PlayStation. So we wrote a little program that could play our game a frame at a time.&lt;/p&gt;
+        &lt;p&gt;It runs the server and the browser on the same clock, presses the controller buttons and records where everything is 60 times a second. In one early build we stopped on the frame the other guy reacted. The can was still 2.26 meters away.&lt;/p&gt;
+        &lt;p&gt;Then I asked my agent for a trailer with the energy of a Fortnite season reveal. Turns out we’d already built the camera we needed.&lt;/p&gt;
+        &lt;p&gt;For the opening run we pulled four versions of the game out of Git. We gave the runner the same directions in each one and moved the camera along the same path. That got us close. In the first cut he had two faces for a couple of frames.&lt;/p&gt;
+        &lt;p&gt;We used optical flow to estimate where each part of one frame belonged in the next build. We nudged the two pictures toward each other as a streak of light crossed the screen. He gets a new body in the middle of a stride. A second and a half later he’s running through a hotel.&lt;/p&gt;
+        &lt;p&gt;At 0:16 we did it again outside. Find the two missing persons posters to the left of the hotel door. Slide the line all the way left and look down.&lt;/p&gt;
+        &lt;p&gt;&lt;a href=&quot;https://randroid.dev/stories/the-last-roll.html#overstay&quot;&gt;Slide between day two and day six outside the hotel&lt;/a&gt;&lt;/p&gt;
+        &lt;p&gt;The posters show up twice. We draw the street upside down for the puddles. To get that rotating police light to hang in the fog, the game works out how much light reaches the air between you and the hotel, 48 layers deep.&lt;/p&gt;
+        &lt;p&gt;We used eight builds in the finished cut. The news bulletin and the van crashing through the doors are from the game’s opening movie. Even that runs in the browser. Change your outfit and you’ll be wearing it behind the wheel.&lt;/p&gt;
+        &lt;p&gt;The music drops out long enough to hear the empty cardboard tube squeak. The newsreader, voiced with ElevenLabs, tells everybody to stay home. Then the brass comes back in and we drive through the garage door. The track is “They Brought More Forks,” made with Suno.&lt;/p&gt;
+        &lt;p&gt;At 0:38, watch what happens as more people press the same button. Two players go back to back with guns. A third grabs their hands and spins them around, feet first.&lt;/p&gt;
+        &lt;p&gt;When a fourth joins, the first three pick that player up, count to three and throw them up to 11 meters down the aisle.&lt;/p&gt;
+        &lt;p&gt;To keep all four screens in sync, the server tells everyone who joined, in what order and how far along the move is. Each browser works out where the hands and feet go. The last person to press the button is always the rocket.&lt;/p&gt;
+        &lt;p&gt;My advice is to press the button third.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://youtu.be/pqFSns3_Lw0&quot;&gt;Watch The Last Roll on YouTube&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://randroid.dev/stories/the-last-roll.html&quot;&gt;Read on randroid.dev&lt;/a&gt;&lt;/p&gt;</description>
+    </item>
     <item>
       <title>You can’t publish your prison until you escape it.</title>
       <link>https://randroid.dev/stories/build-the-prison.html</link>
@@ -38,7 +68,7 @@
       <guid isPermaLink="true">https://randroid.dev/stories/his-favorite-now.html</guid>
       <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
       <dc:creator>Randy Lutcavich</dc:creator>
-      <description>&lt;p&gt;I had 15 seconds to explain Keepsies. Listen for the one second when nobody says a word.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://randroid.dev/stories/his-favorite-now.html#spot&quot;&gt;Watch the 15-second Keepsies spot&lt;/a&gt;&lt;/p&gt;
+      <description>&lt;p&gt;I had 15 seconds to explain Keepsies. Listen for the one second when nobody says a word.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://randroid.dev/stories/his-favorite-now.html#spot&quot;&gt;Watch Keepsies · 15 seconds&lt;/a&gt;&lt;/p&gt;
         &lt;p&gt;One of the first lines I cut from this ad was “Practice against the bot.”&lt;/p&gt;
         &lt;p&gt;I built the bot. I like the bot. I do not care what the bot thinks of my Kinkajou.&lt;/p&gt;
         &lt;p&gt;My best friend, on the other hand, would send me a screenshot of that thing in his collection every single day.&lt;/p&gt;

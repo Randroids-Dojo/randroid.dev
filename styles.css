@@ -944,6 +944,25 @@ dialog::backdrop { background:#0d0c08d9 }
 .prose .spot figcaption { display:flex;flex-wrap:wrap;align-items:center;gap:.25em 1em;margin-top:.8em }
 .spot button { padding:.45em 0;font:inherit;text-decoration:underline;text-underline-offset:.2em }
 .spot button:hover { color:var(--hot) }
+.days { display:grid;grid-template-columns:1fr 1fr;background:var(--ink);color:var(--paper);box-shadow:4px 4px var(--ink) }
+.days span { padding:.45em .8em }
+.days span+span { color:var(--acid) }
+.street { position:relative;border:2px solid;box-shadow:4px 4px var(--ink) }
+.street>div { position:relative }
+.prose .street img { display:block;margin:0 }
+.street .mono { position:absolute;top:5%;right:3%;padding:.22em .6em;background:var(--ink);color:var(--acid) }
+.street>div+div .mono { right:auto;left:3%;color:var(--paper) }
+.street:has(input:not([hidden]))>div+div { position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--split)) 0 0) }
+.street input { position:absolute;inset:0;width:100%;height:100%;margin:0;cursor:ew-resize;opacity:0;touch-action:pan-y }
+.street:has(input:focus-visible) { outline:3px solid #1855fc;outline-offset:6px }
+.street:has(input:not([hidden])):before,.street:has(input:not([hidden])):after {
+  content:"";position:absolute;left:var(--split);top:0;bottom:0;width:3px;transform:translateX(-50%);pointer-events:none;z-index:1;background:var(--acid);
+}
+.street:has(input:not([hidden])):after {
+  content:"↔";top:50%;bottom:auto;transform:translate(-50%,-50%);width:40px;height:40px;display:grid;place-items:center;
+  color:var(--ink);border:2px solid;border-radius:50%;font:bold 1.45rem/1 system-ui;box-shadow:2px 2px var(--ink);
+}
+.prose #overstay figcaption { margin-top:.75em }
 .prose .still { margin-block:1.8em 2em }
 .still a { display:block;cursor:zoom-in;border:2px solid;box-shadow:4px 4px 0 var(--ink) }
 .still a:is(:hover,:focus-visible) { box-shadow:4px 4px 0 var(--hot) }

@@ -8,14 +8,14 @@ export const subscribe = 'https://www.youtube.com/@RandroidsDojo?sub_confirmatio
 export const discord = 'https://discord.gg/v48FQc5Ay8';
 
 // One hands-on story stays on the front page as new stories arrive. Set to null for chronological order.
-export const spotlight = 'talking-goldfish';
+export const spotlight = 'sixteen-shorts';
 
 // The trailer stays on 01. Each other channel is a clip from a published story.
 export const channels = [
   {
-    story: 'his-favorite-now', video: 'cjdB6Ucc-T4', label: 'Keepsies for keeps',
-    caption: 'Game spot  /  0:15', line: 'That used to be mine.', name: 'I put my favorite card on the line.',
-    picture: 'his-favorite-now', alt: 'The gold Kinkajou card from Keepsies.',
+    story: 'the-last-roll', video: 'pqFSns3_Lw0', label: 'Option2 game trailer',
+    caption: 'Game trailer  /  1:00', line: 'All this for toilet paper.', name: 'Option2 — The Last Roll',
+    picture: 'option2-run', alt: 'Our hero in a brown suit and gold chain running down a wet street.',
   },
   {
     story: 'muse', video: 'EBu_RP71yDA', label: 'Muse Charm lanyard test',
@@ -25,6 +25,48 @@ export const channels = [
 ];
 
 export const stories = [
+  {
+    id: 'the-last-roll',
+    date: '2026-12-28',
+    section: 'Making Option2',
+    title: 'He could throw a trash can before he had elbows.',
+    intro: 'We’re building a co-op brawler about running out of toilet paper. Here are the first six days of Option2 in one minute.',
+    art: 'option2', coverArt: 'option2-run',
+    alt: 'The Last Roll. The blue prototype stands beside the same character six days into development, in shades and a brown suit.',
+    body: [
+      {
+        demo: 'spot', file: 'option2', width: 1024, height: 576, label: 'Option2 · The Last Roll · 1 minute',
+        alt: 'The blue prototype grows into a 1970s brawler. Four friends take a van through the front doors of a store in search of toilet paper.',
+        replay: 'Jump to the run at 0:54', at: 54, showAt: 0,
+      },
+      'About nine seconds in, a guy takes a trash can to the chest. Watch the guy who threw it. His hands almost hit the carpet.',
+      'On December 23, our hero was a blue capsule with a visor. Each arm was one piece. You could pick up a trash can, let go of the button and throw a punch. The can took the hint.',
+      'By the next day he had knees, elbows and a suit. We still had to convince you the can weighed something.',
+      'For this story I had my coding agent run those two builds side by side. Same camera, same starting positions. Both guys get the signal to pick up the can at the same time. Then they get the signal to throw.',
+      { demo: 'throw' },
+      'Hit “Freeze the throw.” The blue guy’s can is already in midair. The guy in the suit is still winding up.',
+      'The game recorded those two releases exactly half a second apart. That’s how much time we bought him to plant his feet, lean back and put his whole body into it.',
+      { aside: 'We had ten camera angles on a trash can.' },
+      'There are two of us building Option2 with our coding agents. We wanted to compare our throw with one in Fighting Force on the original PlayStation. So we wrote a little program that could play our game a frame at a time.',
+      'It runs the server and the browser on the same clock, presses the controller buttons and records where everything is 60 times a second. In one early build we stopped on the frame the other guy reacted. The can was still 2.26 meters away.',
+      'Then I asked my agent for a trailer with the energy of a Fortnite season reveal. Turns out we’d already built the camera we needed.',
+      'For the opening run we pulled four versions of the game out of Git. We gave the runner the same directions in each one and moved the camera along the same path. That got us close. In the first cut he had two faces for a couple of frames.',
+      'We used optical flow to estimate where each part of one frame belonged in the next build. We nudged the two pictures toward each other as a streak of light crossed the screen. He gets a new body in the middle of a stride. A second and a half later he’s running through a hotel.',
+      'At 0:16 we did it again outside. Find the two missing persons posters to the left of the hotel door. Slide the line all the way left and look down.',
+      { demo: 'overstay' },
+      'The posters show up twice. We draw the street upside down for the puddles. To get that rotating police light to hang in the fog, the game works out how much light reaches the air between you and the hotel, 48 layers deep.',
+      'We used eight builds in the finished cut. The news bulletin and the van crashing through the doors are from the game’s opening movie. Even that runs in the browser. Change your outfit and you’ll be wearing it behind the wheel.',
+      'The music drops out long enough to hear the empty cardboard tube squeak. The newsreader, voiced with ElevenLabs, tells everybody to stay home. Then the brass comes back in and we drive through the garage door. The track is “They Brought More Forks,” made with Suno.',
+      'At 0:38, watch what happens as more people press the same button. Two players go back to back with guns. A third grabs their hands and spins them around, feet first.',
+      'When a fourth joins, the first three pick that player up, count to three and throw them up to 11 meters down the aisle.',
+      'To keep all four screens in sync, the server tells everyone who joined, in what order and how far along the move is. Each browser works out where the hands and feet go. The last person to press the button is always the rocket.',
+      'My advice is to press the button third.',
+    ],
+    links: [['Watch The Last Roll on YouTube', 'https://youtu.be/pqFSns3_Lw0']],
+    question: 'What should we try to throw next?',
+    follow: 'Follow along for the next build of Option2.',
+    next: 'his-favorite-now',
+  },
   {
     id: 'build-the-prison',
     date: '2026-12-26',
@@ -64,7 +106,11 @@ export const stories = [
     art: 'his-favorite-now',
     alt: 'A little gold Kinkajou looks out from the card that changes hands in the Keepsies spot.',
     body: [
-      { demo: 'spot' },
+      {
+        demo: 'spot', file: 'keepsies-r1', width: 1280, height: 720, label: 'Keepsies · 15 seconds',
+        alt: 'Keepsies. A Kinkajou changes hands in a match between friends.',
+        replay: 'Replay the punchline', at: 2.92, showAt: 9,
+      },
       'One of the first lines I cut from this ad was “Practice against the bot.”',
       'I built the bot. I like the bot. I do not care what the bot thinks of my Kinkajou.',
       'My best friend, on the other hand, would send me a screenshot of that thing in his collection every single day.',

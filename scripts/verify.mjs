@@ -63,6 +63,12 @@ for (const file of [...pages, ...extras]) {
     assert.ok(html.includes('kind="captions"') && html.includes('keepsies-r1.vtt'));
     assert.ok(read('assets/station/keepsies-r1.vtt').includes("It's his favorite now."));
   }
+  if (file === 'stories/the-last-roll.html') {
+    for (const id of ['spot', 'throw', 'overstay']) {
+      assert.ok(feed.includes(address + '#' + id) && html.includes(`id="${id}"`), 'RSS path for ' + id);
+    }
+    assert.ok(html.includes('option2.vtt') && read('assets/station/option2.vtt').includes('Stay home.'));
+  }
   if (file === 'stories/jaxs-jailbreak.html') {
     assert.equal(schema.datePublished, '2026-12-13');
     assert.ok(schema.dateModified >= '2026-12-19');
@@ -235,6 +241,30 @@ async function browserChecks(engine, width, height) {
         assert.ok(await still.evaluate(img => (img.closest('.comparison') ? img.src.replace('-crop.png', '.png') : img.src) === img.closest('a').href &&
           img.naturalWidth === +img.getAttribute('width') && img.naturalHeight === +img.getAttribute('height')), file + ' still');
         assert.ok(await still.evaluate(img => img.alt.length > 40 && img.closest('figure').querySelector('figcaption').textContent.trim()), file + ' still text');
+      }
+      if (file === 'stories/the-last-roll.html') {
+        // Cue buttons also have to work before the viewer has played either clip.
+        await page.click('#spot button');
+        await page.waitForFunction(() => {
+          const v = document.querySelector('#spot video');
+          return !v.paused && v.currentTime >= 54 && v.currentTime < 56 && v.readyState >= 2;
+        });
+        await page.locator('#spot video').evaluate(v => v.pause());
+        await page.click('#throw [data-freeze]');
+        await page.waitForFunction(() => {
+          const v = document.querySelector('#throw video');
+          return v.paused && !v.seeking && v.readyState >= 2 && Math.abs(v.currentTime - 3.82) < .04;
+        });
+        await page.getByRole('button', { name: 'Throw both' }).click();
+        await page.waitForFunction(() => {
+          const v = document.querySelector('#throw video');
+          return !v.paused && v.currentTime > 0 && v.currentTime < 2;
+        });
+        const slider = page.locator('#overstay input');
+        await slider.press('Home');
+        assert.equal(await slider.getAttribute('aria-valuetext'), '0% day two, 100% day six');
+        await slider.press('End');
+        assert.equal(await page.locator('.street').evaluate(el => el.style.getPropertyValue('--split')), '100%');
       }
       if (file === 'stories/his-favorite-now.html') {
         const video = page.locator('#spot video');

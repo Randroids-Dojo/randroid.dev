@@ -78,7 +78,7 @@ try {
     if (selected.length && !selected.includes(s.id)) continue;
     await load('stories/' + s.id + '.html', 1200, 630);
     await page.addStyleTag({ content: posterCSS });
-    await page.evaluate(async bg => {
+    await page.evaluate(async ({ bg, coverArt }) => {
       document.body.style.setProperty('--bg', bg);
       const get = selector => document.querySelector(selector);
       const block = document.createElement('div');
@@ -92,7 +92,7 @@ try {
       const photo = get('.article-print') || document.createElement('div');
       if (get('#spot video')) {
         const still = new Image();
-        still.src = get('#spot video').poster;
+        still.src = coverArt ? '../assets/station/' + coverArt + '.webp' : get('#spot video').poster;
         photo.className = 'article-print';
         still.style.objectPosition = '49% center';
         still.style.transform = 'scale(1.18)';
@@ -113,7 +113,7 @@ try {
         title.style.fontSize = --size + 'px';
       }
       if (title.offsetHeight > 388) throw Error(title.textContent + ' is too long');
-    }, colors[i % colors.length]);
+    }, { bg: colors[i % colors.length], coverArt: s.coverArt });
     await page.screenshot({path: output('assets/covers/' + s.id + '.jpg'), quality: 86});
   }
 } finally {
