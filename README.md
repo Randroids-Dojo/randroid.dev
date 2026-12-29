@@ -41,4 +41,4 @@ The SplitShot pages under [splitshot](splitshot/) are independent of the homepag
 
 ### Jax store links
 
-The Jax story always links to the App Store and browser game. Its two Google Play links stay in templates until `/api/jax-play` confirms the public US package, title and price. The server checks a fixed URL and caches the result at the edge for 15 minutes. If Google changes the page or the package changes, verify the real listing before updating the check and story together. Run `node --test scripts/jax-play.test.mjs` for the availability cases and `node scripts/verify.mjs --browser` for both story layouts.
+The Jax story always links to the App Store and browser game. Its two Google Play links stay in templates until `/api/jax-play` confirms the public US package, title and price. The server checks a fixed URL and caches a verified offer at the edge for 15 minutes and an unavailable result for 15 seconds. If Google changes the page or the package changes, verify the real listing before updating the check and story together. Run `node --test scripts/jax-play.test.mjs` for the availability cases and `node scripts/verify.mjs --browser` for both story layouts.

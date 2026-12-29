@@ -230,7 +230,13 @@ function postcard(story, caption, prefix) {
         </figure>`;
 }
 
-const inlineCover = s => s.body.some(p => p.demo === 'cover' || p.demo === 'spot');
+function credit(id) {
+  if (id === 'steam-controller-xbox') return 'Randy posted this in July. His AI agents reworked it in December.';
+  if (['saved-her-spot', 'build-the-prison', 'sixteen-shorts'].includes(id)) return 'Randy’s AI agents wrote this. “I” means Randy.';
+  return '';
+}
+
+const inlineCover = s => s.body.some(p => p.clip || p.demo === 'cover' || p.demo === 'spot');
 
 function paragraphs(story, prefix) {
   return story.body.map(p => {
@@ -242,6 +248,24 @@ function paragraphs(story, prefix) {
       const newest = p === story.body.findLast(q => q.update);
       return `<p class="update-note"${newest ? ' id="update"' : ''}><time datetime="${p.update}">Updated ${day(p.update)}</time></p>
         <h2${p.anchor ? ` id="${esc(p.anchor)}"` : ''}>${esc(p.heading)}</h2>`;
+    }
+    if (p.heading) return `<h2>${esc(p.heading)}</h2>`;
+    if (p.steps || p.list) {
+      const items = (p.steps || p.list).map(text => `<li>${esc(text)}</li>`).join('');
+      return p.steps ? `<ol>${items}</ol>` : `<ul>${items}</ul>`;
+    }
+    if (p.clip) {
+      if (prefix === origin) return `<p><a href="${url(story)}#clip">Watch the clip</a></p>`;
+      const media = file => {
+        const path = 'assets/station/' + file;
+        if (!existsSync(base + path)) throw new Error('Missing video asset ' + path);
+        return esc(prefix + path);
+      };
+      return `<figure id="clip" class="spot">
+          <video controls playsinline muted preload="none" aria-label="${esc(p.label)}"
+            src="${media(p.clip)}" poster="${media(p.poster)}" width="${p.width}" height="${p.height}"></video>
+          <figcaption>${esc(p.caption)}</figcaption>
+        </figure>`;
     }
     if (p.comparison) {
       // The side-by-side frames belong in the article body only.
@@ -401,7 +425,8 @@ function article(s) {
           <time datetime="${s.date}">${readable(s)}</time>${updated(s) ? `
           <a class="updated" href="#update">Updated ${day(updated(s))}</a>` : ''}
           <button class="share" type="button" hidden>Copy link</button>
-        </div>
+        </div>${credit(s.id) ? `
+        <p class="written-by">${esc(credit(s.id))}</p>` : ''}
       </header>${inlineCover(s) ? '' : `
       <div class="article-print ${s.art}-art">
         ${artwork(s, '../', 'eager')}
@@ -450,6 +475,7 @@ function rssItem(s) {
     paragraphs(s, origin),
     ...s.links.map(([label, href, feedHref = href]) => `<p><a href="${esc(feedHref)}">${esc(label)}</a></p>`),
     `<p><a href="${url(s)}">${s.art === 'fish' ? 'Hear the fish' : 'Read on randroid.dev'}</a></p>`,
+    credit(s.id) ? `<p>${esc(credit(s.id))}</p>` : '',
   ].join('');
   return `    <item>
       <title>${esc(s.title)}</title>

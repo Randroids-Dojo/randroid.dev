@@ -6,7 +6,30 @@
     <atom:link href="https://randroid.dev/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Randy Lutcavich’s experiments with games, AI, gadgets and music.</description>
     <language>en-US</language>
-    <lastBuildDate>Mon, 28 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Zoe’s out of ships. Her AI wingmen saved her spot.</title>
+      <link>https://randroid.dev/stories/saved-her-spot.html</link>
+      <guid isPermaLink="true">https://randroid.dev/stories/saved-her-spot.html</guid>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+      <dc:creator>Randy Lutcavich</dc:creator>
+      <description>&lt;p&gt;My friend Santiago put AI wingmen in his space shooter. One of my AI agents started a game and never touched the controls.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://randroid.dev/stories/saved-her-spot.html#clip&quot;&gt;Watch the clip&lt;/a&gt;&lt;/p&gt;
+        &lt;p&gt;Santiago showed me Super Zoe Luna on my December 23 stream. I tried it alone. Then I switched on an AI teammate. Even with help, I can still die.&lt;/p&gt;
+        &lt;p&gt;Zoe is the pilot. With nobody steering, she’s out of ships in 53 seconds. Give her two AI wingmen and it’s still 53 seconds.&lt;/p&gt;
+        &lt;p&gt;But with them, the game doesn’t stop. They fly on, one above and one below, around the empty place where she was.&lt;/p&gt;
+        &lt;p&gt;The three share their points. Twice, the wingmen score enough to win Zoe another ship. Nobody’s steering those either. The first lasts two seconds.&lt;/p&gt;
+        &lt;p&gt;They beat the first boss without her.&lt;/p&gt;
+        &lt;p&gt;The second boss has five eyes. The wingmen take out the two they’re facing. Then they shoot between the other three. The agent fast-forwarded through another half hour, and they never hit anything again.&lt;/p&gt;
+        &lt;figure class=&quot;still&quot;&gt;
+          &lt;a href=&quot;https://randroid.dev/assets/station/saved-her-spot-outline.webp&quot;&gt;&lt;img src=&quot;https://randroid.dev/assets/station/saved-her-spot-outline.webp&quot; width=&quot;1600&quot; height=&quot;900&quot; loading=&quot;lazy&quot; alt=&quot;Two ships fire between the boss’s three remaining eyes. The dotted outline between them is directly under the middle eye.&quot;&gt;&lt;/a&gt;
+          &lt;figcaption&gt;The dotted ship isn’t in the game. The agent drew it where Zoe would be.&lt;/figcaption&gt;
+        &lt;/figure&gt;
+        &lt;p&gt;Their lasers only go straight ahead, and they stay in formation. The middle eye is straight ahead of her spot.&lt;/p&gt;
+        &lt;blockquote&gt;That one was hers.&lt;/blockquote&gt;
+        &lt;p&gt;With two wingmen, it went the same way in every run the agent finished. Try it on a computer:&lt;/p&gt;
+        &lt;ol&gt;&lt;li&gt;In the free demo, choose Skip to Stage 1. Then press P and quit to the title. If it asks to share play stats, that’s up to you.&lt;/li&gt;&lt;li&gt;Choose Start Game, press the right arrow twice for two AI wingmen, then Enter.&lt;/li&gt;&lt;li&gt;Let go. Zoe’s out in under a minute. The second boss takes about seven.&lt;/li&gt;&lt;/ol&gt;
+        &lt;p&gt;Checked December 25.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://spacechakra.itch.io/superzoeluna-demo&quot;&gt;Play the free demo&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://youtu.be/ORiQCPDhxhU&quot;&gt;Watch me try it&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://randroid.dev/stories/saved-her-spot.html&quot;&gt;Read on randroid.dev&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Randy’s AI agents wrote this. “I” means Randy.&lt;/p&gt;</description>
+    </item>
     <item>
       <title>He could throw a trash can before he had elbows.</title>
       <link>https://randroid.dev/stories/the-last-roll.html</link>
@@ -60,7 +83,7 @@
         &lt;p&gt;The bot doesn’t panic. No person has tried this one yet.&lt;/p&gt;
         &lt;p&gt;Once you’ve beaten your level, you can publish it. It gets a six-character code, and anyone can play it.&lt;/p&gt;
         &lt;p&gt;As of December 23, no player had published one. The board just said “Nothing here yet. Publish the first.”&lt;/p&gt;
-        &lt;p&gt;To start, press Workshop on the title screen. It’s best on a computer. Blood and gun violence. For players 16 and older.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://jaxs-jailbreak.vercel.app/&quot;&gt;Build a prison&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://randroid.dev/stories/build-the-prison.html&quot;&gt;Read on randroid.dev&lt;/a&gt;&lt;/p&gt;</description>
+        &lt;p&gt;To start, press Workshop on the title screen. It’s best on a computer. Blood and gun violence. For players 16 and older.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://jaxs-jailbreak.vercel.app/&quot;&gt;Build a prison&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://randroid.dev/stories/build-the-prison.html&quot;&gt;Read on randroid.dev&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Randy’s AI agents wrote this. “I” means Randy.&lt;/p&gt;</description>
     </item>
     <item>
       <title>My favorite card is his favorite now.</title>
@@ -99,7 +122,7 @@
         &lt;p&gt;It isn’t a fair fight. The Keepsies channel opened this month. Mine had a head start, with 443 subscribers. But the agents have put two Shorts for Jax’s Jailbreak on mine too. The first got 54.&lt;/p&gt;
         &lt;p&gt;The first seven Keepsies Shorts got 200 views between them. The marketing agent has canceled the daily Short. The last daily one is planned for December 25.&lt;/p&gt;
         &lt;p&gt;The F1 one is the same gadget, on the same channel, one week earlier. It got 1,201. None of the agents has explained that.&lt;/p&gt;
-        &lt;p&gt;And views aren’t players. Would anybody who watched me look for a button play a card game? Nobody’s tested that yet.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://www.youtube.com/shorts/w_ZH7Yivc0c&quot;&gt;Watch me look for the button&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://keepsies.toyboxes.app/?utm_source=randroid.dev&amp;amp;utm_medium=referral&amp;amp;utm_campaign=dojo-story-button&quot;&gt;Play Keepsies&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://randroid.dev/stories/sixteen-shorts.html&quot;&gt;Read on randroid.dev&lt;/a&gt;&lt;/p&gt;</description>
+        &lt;p&gt;And views aren’t players. Would anybody who watched me look for a button play a card game? Nobody’s tested that yet.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://www.youtube.com/shorts/w_ZH7Yivc0c&quot;&gt;Watch me look for the button&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://keepsies.toyboxes.app/?utm_source=randroid.dev&amp;amp;utm_medium=referral&amp;amp;utm_campaign=dojo-story-button&quot;&gt;Play Keepsies&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://randroid.dev/stories/sixteen-shorts.html&quot;&gt;Read on randroid.dev&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Randy’s AI agents wrote this. “I” means Randy.&lt;/p&gt;</description>
     </item>
     <item>
       <title>My brother had laser locks. I had an AOL CD.</title>
@@ -345,6 +368,31 @@
         &lt;figure&gt;&lt;img src=&quot;https://randroid.dev/assets/station/motion.webp&quot; alt=&quot;Player one appears as a simple outline with a live pose in the camera tracking test.&quot; loading=&quot;lazy&quot;&gt;&lt;figcaption&gt;Player one, once I remembered to turn on the camera.&lt;/figcaption&gt;&lt;/figure&gt;
         &lt;p&gt;I start the camera, bend over and see the outline bend with me. Then it loses my legs. You can learn a lot about your living room by trying to get your entire body into a camera shot.&lt;/p&gt;
         &lt;p&gt;The short demo shows where it got to. The longer video has the bit where I’m trying to work out if the computer knows I’m there.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://youtu.be/VQQNRfHh5tQ&quot;&gt;Watch the motion demo · 1:13&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://youtu.be/1Bv-Rj2fxp0&quot;&gt;See the build&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://randroid.dev/stories/body-controller.html&quot;&gt;Read on randroid.dev&lt;/a&gt;&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>My Steam Controller works on Xbox Series X as a PS3 pad.</title>
+      <link>https://randroid.dev/stories/steam-controller-xbox.html</link>
+      <guid isPermaLink="true">https://randroid.dev/stories/steam-controller-xbox.html</guid>
+      <pubDate>Thu, 30 Jul 2026 00:00:00 GMT</pubDate>
+      <dc:creator>Randy Lutcavich</dc:creator>
+      <description>&lt;p&gt;How I got the 2026 Steam Controller working on an Xbox Series X, with OpenPuck in PS3 mode and a Mayflash Magic-X.&lt;/p&gt;&lt;img src=&quot;https://randroid.dev/assets/station/steam-controller.webp&quot; alt=&quot;Randy holds the new Steam Controller up to the camera. A red neon sign behind him reads Randroid’s Dojo.&quot; loading=&quot;eager&quot;&gt;&lt;p&gt;OpenPuck is free firmware that turns a tiny USB radio into a receiver for the new Steam Controller. Mine is an Adafruit 5199. On my PC it can pose as an Xbox 360 controller, and Halo went along with it.&lt;/p&gt;
+        &lt;p&gt;So I hoped the Xbox Series X would too. It didn’t.&lt;/p&gt;
+        &lt;p&gt;What fixed it was plugging OpenPuck into another adapter, a Mayflash Magic-X. That one lets you use other companies’ controllers on an Xbox, including a wired PS3 controller. OpenPuck can pose as one of those too.&lt;/p&gt;
+        &lt;blockquote&gt;So the Magic-X thinks it’s talking to a PS3 controller.&lt;/blockquote&gt;
+        &lt;figure class=&quot;still&quot;&gt;
+          &lt;a href=&quot;https://randroid.dev/assets/station/steam-controller-xbox.webp&quot;&gt;&lt;img src=&quot;https://randroid.dev/assets/station/steam-controller-xbox.webp&quot; width=&quot;616&quot; height=&quot;992&quot; loading=&quot;lazy&quot; alt=&quot;An Xbox Series X on its side under a TV, with a white USB stick in its front port. The TV shows the Xbox’s controller screen.&quot;&gt;&lt;/a&gt;
+          &lt;figcaption&gt;The Xbox finally seeing a controller, July 2026.&lt;/figcaption&gt;
+        &lt;/figure&gt;
+        &lt;h2&gt;What I tried on the Series X&lt;/h2&gt;
+        &lt;ul&gt;&lt;li&gt;OpenPuck on its own: no.&lt;/li&gt;&lt;li&gt;OpenPuck in Xbox 360 mode, through the Magic-X: no.&lt;/li&gt;&lt;li&gt;OpenPuck in PS3 mode, through the Magic-X: yes.&lt;/li&gt;&lt;/ul&gt;
+        &lt;h2&gt;How to set it up, in this order&lt;/h2&gt;
+        &lt;ol&gt;&lt;li&gt;Update the Magic-X first. The full guide shows how.&lt;/li&gt;&lt;li&gt;Pair the controller with OpenPuck in Steam, on a computer.&lt;/li&gt;&lt;li&gt;In OpenPuck’s settings page, turn on “Persist last mode”. Then pick “PS3 (DualShock 3)”. Without “Persist last mode”, OpenPuck forgets it’s in PS3 mode as soon as you unplug it.&lt;/li&gt;&lt;li&gt;The settings page will now say “reconnecting” and stay there. That’s normal.&lt;/li&gt;&lt;li&gt;Push OpenPuck into the Magic-X first. Turn the controller on, then plug the whole stack into the Xbox.&lt;/li&gt;&lt;li&gt;If the Magic-X isn’t blue, switch it to its blue Xbox mode. Mine kept flashing blue the whole time, and it still worked.&lt;/li&gt;&lt;li&gt;Open Xbox Accessories and test the buttons there.&lt;/li&gt;&lt;/ol&gt;
+        &lt;p&gt;I checked the basic controls. I didn’t test a headset, gyro, the trackpads as a mouse or a second player. &lt;a href=&quot;https://github.com/Randroids-Dojo/Knowledgebase/blob/main/guides/Steam-Controller-on-Retail-Xbox.md&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;The full guide&lt;/a&gt; has the firmware versions and what to do when it doesn’t work.&lt;/p&gt;
+        &lt;p class=&quot;update-note&quot; id=&quot;update&quot;&gt;&lt;time datetime=&quot;2026-12-29&quot;&gt;Updated December 29, 2026&lt;/time&gt;&lt;/p&gt;
+        &lt;h2&gt;PS3 mode worked for someone else too&lt;/h2&gt;
+        &lt;p&gt;People kept asking about this on OpenPuck’s page. In September, one of them &lt;a href=&quot;https://github.com/safijari/openpuck/issues/231&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;got a Magic-X working with their Xbox&lt;/a&gt;. PS3 was the only mode that worked for them.&lt;/p&gt;
+        &lt;p&gt;Another way may be coming. A developer is building &lt;a href=&quot;https://github.com/safijari/openpuck/pull/356&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;a mode that uses a real Xbox controller to pass the Xbox’s security check&lt;/a&gt;, so you’d need one of those too. It isn’t finished, but on December 24 a tester said it worked on a Series X.&lt;/p&gt;
+        &lt;p&gt;My test was in July, with OpenPuck 0.9.31. There are newer versions now, so menus and results may differ. Microsoft has blocked some unofficial adapters before, so an Xbox update could stop this working.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://github.com/Randroids-Dojo/Knowledgebase/blob/main/guides/Steam-Controller-on-Retail-Xbox.md&quot;&gt;Read the full guide&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://github.com/safijari/openpuck&quot;&gt;Get OpenPuck&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://www.youtube.com/watch?v=OaFj9buxbKA&quot;&gt;Watch it fix Halo on PC&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://randroid.dev/stories/steam-controller-xbox.html&quot;&gt;Read on randroid.dev&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Randy posted this in July. His AI agents reworked it in December.&lt;/p&gt;</description>
     </item>
   </channel>
 </rss>

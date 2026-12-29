@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Steam Controller works on Xbox Series X as a PS3 pad.</title>
+  <meta name="description" content="How I got the 2026 Steam Controller working on an Xbox Series X, with OpenPuck in PS3 mode and a Mayflash Magic-X.">
+  <meta name="author" content="Randy Lutcavich">
+  <meta name="theme-color" content="#ebfa19">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://randroid.dev/stories/steam-controller-xbox.html">
+  <meta property="og:title" content="My Steam Controller works on Xbox Series X as a PS3 pad.">
+  <meta property="og:description" content="How I got the 2026 Steam Controller working on an Xbox Series X, with OpenPuck in PS3 mode and a Mayflash Magic-X.">
+  <meta property="og:image" content="https://randroid.dev/assets/covers/steam-controller-xbox.jpg">
+  <meta property="og:image:alt" content="My Steam Controller works on Xbox Series X as a PS3 pad. • Randy Lutcavich">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://randroid.dev/stories/steam-controller-xbox.html">
+  <link rel="alternate" type="application/rss+xml" title="Stories from Randroid’s Dojo" href="../feed.xml">
+  <link rel="icon" href="../assets/station/signal.svg">
+  <link rel="stylesheet" href="../styles.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"My Steam Controller works on Xbox Series X as a PS3 pad.","description":"How I got the 2026 Steam Controller working on an Xbox Series X, with OpenPuck in PS3 mode and a Mayflash Magic-X.","datePublished":"2026-07-30","dateModified":"2026-12-29","mainEntityOfPage":"https://randroid.dev/stories/steam-controller-xbox.html","image":"https://randroid.dev/assets/covers/steam-controller-xbox.jpg","author":{"@type":"Person","@id":"https://randroid.dev/#randy","name":"Randy Lutcavich","url":"https://randroid.dev/"}}</script>
+  <script src="../main.js" defer></script>
+  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body class="article-page">
+  <header>
+    <nav class="wrap" aria-label="Main">
+      <a class="station" href="../index.html"><svg aria-hidden="true" viewBox="0 0 56 36"><circle cx="28" cy="18" r="7"/><path d="M15 7q-9 11 0 22M41 7q9 11 0 22M9 2Q-4 18 9 34M47 2q13 16 0 32" fill="none" stroke="currentColor" stroke-width="4.5"/></svg> Randroid.dev</a>
+      <a href="../index.html#stories">All stories</a>
+      <a href="https://www.youtube.com/@RandroidsDojo?sub_confirmation=1" class="subscribe" target="_blank" rel="noopener" aria-label="Subscribe on YouTube">Subscribe <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+  <main>
+    <article>
+      <header class="article-title">
+        <p class="mono kicker">Hardware</p>
+        <h1>My Steam Controller works on Xbox Series X as a PS3 pad.</h1>
+        <p class="intro">How I got the 2026 Steam Controller working on an Xbox Series X, with OpenPuck in PS3 mode and a Mayflash Magic-X.</p>
+        <div class="byline">
+          <a href="../index.html" rel="author"><span class="avatar"></span> Randy Lutcavich</a>
+          <time datetime="2026-07-30">July 2026</time>
+          <a class="updated" href="#update">Updated December 29, 2026</a>
+          <button class="share" type="button" hidden>Copy link</button>
+        </div>
+        <p class="written-by">Randy posted this in July. His AI agents reworked it in December.</p>
+      </header>
+      <div class="article-print steam-controller-art">
+        <img src="../assets/station/steam-controller.webp" alt="Randy holds the new Steam Controller up to the camera. A red neon sign behind him reads Randroid’s Dojo." loading="eager">
+      </div>
+      <div class="prose">
+        <p>OpenPuck is free firmware that turns a tiny USB radio into a receiver for the new Steam Controller. Mine is an Adafruit 5199. On my PC it can pose as an Xbox 360 controller, and Halo went along with it.</p>
+        <p>So I hoped the Xbox Series X would too. It didn’t.</p>
+        <p>What fixed it was plugging OpenPuck into another adapter, a Mayflash Magic-X. That one lets you use other companies’ controllers on an Xbox, including a wired PS3 controller. OpenPuck can pose as one of those too.</p>
+        <blockquote>So the Magic-X thinks it’s talking to a PS3 controller.</blockquote>
+        <figure class="still">
+          <a href="../assets/station/steam-controller-xbox.webp"><img src="../assets/station/steam-controller-xbox.webp" width="616" height="992" loading="lazy" alt="An Xbox Series X on its side under a TV, with a white USB stick in its front port. The TV shows the Xbox’s controller screen."></a>
+          <figcaption>The Xbox finally seeing a controller, July 2026.</figcaption>
+        </figure>
+        <h2>What I tried on the Series X</h2>
+        <ul><li>OpenPuck on its own: no.</li><li>OpenPuck in Xbox 360 mode, through the Magic-X: no.</li><li>OpenPuck in PS3 mode, through the Magic-X: yes.</li></ul>
+        <h2>How to set it up, in this order</h2>
+        <ol><li>Update the Magic-X first. The full guide shows how.</li><li>Pair the controller with OpenPuck in Steam, on a computer.</li><li>In OpenPuck’s settings page, turn on “Persist last mode”. Then pick “PS3 (DualShock 3)”. Without “Persist last mode”, OpenPuck forgets it’s in PS3 mode as soon as you unplug it.</li><li>The settings page will now say “reconnecting” and stay there. That’s normal.</li><li>Push OpenPuck into the Magic-X first. Turn the controller on, then plug the whole stack into the Xbox.</li><li>If the Magic-X isn’t blue, switch it to its blue Xbox mode. Mine kept flashing blue the whole time, and it still worked.</li><li>Open Xbox Accessories and test the buttons there.</li></ol>
+        <p>I checked the basic controls. I didn’t test a headset, gyro, the trackpads as a mouse or a second player. <a href="https://github.com/Randroids-Dojo/Knowledgebase/blob/main/guides/Steam-Controller-on-Retail-Xbox.md" target="_blank" rel="noopener">The full guide</a> has the firmware versions and what to do when it doesn’t work.</p>
+        <p class="update-note" id="update"><time datetime="2026-12-29">Updated December 29, 2026</time></p>
+        <h2>PS3 mode worked for someone else too</h2>
+        <p>People kept asking about this on OpenPuck’s page. In September, one of them <a href="https://github.com/safijari/openpuck/issues/231" target="_blank" rel="noopener">got a Magic-X working with their Xbox</a>. PS3 was the only mode that worked for them.</p>
+        <p>Another way may be coming. A developer is building <a href="https://github.com/safijari/openpuck/pull/356" target="_blank" rel="noopener">a mode that uses a real Xbox controller to pass the Xbox’s security check</a>, so you’d need one of those too. It isn’t finished, but on December 24 a tester said it worked on a Series X.</p>
+        <p>My test was in July, with OpenPuck 0.9.31. There are newer versions now, so menus and results may differ. Microsoft has blocked some unofficial adapters before, so an Xbox update could stop this working.</p>
+        <div class="story-links">
+          <a class="stamp" href="https://github.com/Randroids-Dojo/Knowledgebase/blob/main/guides/Steam-Controller-on-Retail-Xbox.md" target="_blank" rel="noopener">Read the full guide <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="https://github.com/safijari/openpuck" target="_blank" rel="noopener">Get OpenPuck <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="https://www.youtube.com/watch?v=OaFj9buxbKA" target="_blank" rel="noopener">Watch it fix Halo on PC <span aria-hidden="true">↗</span></a>
+        </div>
+        <p class="signature">Randy</p>
+      </div>
+    </article>
+    <aside class="article-outro">
+      <p class="mono">Over to you</p>
+      <h2>What’s the strangest controller you’ve used on the wrong console?</h2>
+      <a href="https://discord.gg/v48FQc5Ay8" class="text-link" target="_blank" rel="noopener">Tell me on Discord <span aria-hidden="true">↗</span></a>
+      <div class="story-links">
+        <a class="stamp" href="https://www.youtube.com/@RandroidsDojo?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube <span aria-hidden="true">↗</span></a>
+        <a class="text-link feed-link" href="../feed.xml">Get new stories by RSS</a>
+      </div>
+      <form class="newsletter" action="https://app.kit.com/forms/10329117/subscriptions" method="post">
+          <label for="newsletter-email">Get the next experiment by email</label>
+          <div class="newsletter-row">
+            <input id="newsletter-email" type="email" name="email_address" required autocomplete="email" placeholder="you@example.com">
+            <button class="stamp" type="submit">Sign me up</button>
+          </div>
+          <p class="newsletter-note">One email when a new story goes up. Unsubscribe anytime. <a href="../privacy.html">Privacy</a></p>
+        </form>
+    </aside>
+    <a href="body-controller.html" class="next-story">
+      <span class="mono">Read next</span>
+      <strong>That board in my hand? I’m making a game console. <span aria-hidden="true">→</span></strong>
+    </a>
+  </main>
+  <footer class="wrap site-footer">
+    <a href="../index.html">← Dojo TV</a>
+    <a href="../index.html#stories">Stories</a>
+    <a href="../index.html#projects">Projects</a>
+    <a href="../index.html#follow">Follow Randy</a>
+    <div class="brands">
+      <small>© 2026 Randroid LLC</small>
+      <a href="https://toyboxes.app" target="_blank" rel="noopener">Toyboxes</a>
+      <a href="https://outgrown.toyboxes.app" target="_blank" rel="noopener">Toyboxes Outgrown</a>
+    </div>
+  </footer>
+</body>
+</html>
