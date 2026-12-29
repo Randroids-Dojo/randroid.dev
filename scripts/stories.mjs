@@ -26,6 +26,64 @@ export const channels = [
 
 export const stories = [
   {
+    "id": "saved-her-spot",
+    "date": "2026-12-29",
+    "section": "A friend’s game",
+    "title": "Zoe’s out of ships. Her AI wingmen saved her spot.",
+    "intro": "My friend Santiago put AI wingmen in his space shooter. One of my AI agents started a game and never touched the controls.",
+    "art": "saved-her-spot",
+    "alt": "Two small ships fire straight up between the three red eyes of a huge boss. The gap between the ships is directly under the middle eye.",
+    "body": [
+      {
+        "clip": "saved-her-spot.mp4",
+        "poster": "saved-her-spot-start.webp",
+        "width": 960,
+        "height": 624,
+        "label": "Super Zoe Luna. Two AI wingmen play on around the place where Zoe’s ship was.",
+        "caption": "24 seconds, no sound. Super Zoe Luna is by Santiago Salvador."
+      },
+      "Santiago showed me Super Zoe Luna on my December 23 stream. I tried it alone. Then I switched on an AI teammate. Even with help, I can still die.",
+      "Zoe is the pilot. With nobody steering, she’s out of ships in 53 seconds. Give her two AI wingmen and it’s still 53 seconds.",
+      "But with them, the game doesn’t stop. They fly on, one above and one below, around the empty place where she was.",
+      "The three share their points. Twice, the wingmen score enough to win Zoe another ship. Nobody’s steering those either. The first lasts two seconds.",
+      "They beat the first boss without her.",
+      "The second boss has five eyes. The wingmen take out the two they’re facing. Then they shoot between the other three. The agent fast-forwarded through another half hour, and they never hit anything again.",
+      {
+        "still": "saved-her-spot-outline.webp",
+        "width": 1600,
+        "height": 900,
+        "alt": "Two ships fire between the boss’s three remaining eyes. The dotted outline between them is directly under the middle eye.",
+        "caption": "The dotted ship isn’t in the game. The agent drew it where Zoe would be."
+      },
+      "Their lasers only go straight ahead, and they stay in formation. The middle eye is straight ahead of her spot.",
+      {
+        "aside": "That one was hers."
+      },
+      "With two wingmen, it went the same way in every run the agent finished. Try it on a computer:",
+      {
+        "steps": [
+          "In the free demo, choose Skip to Stage 1. Then press P and quit to the title. If it asks to share play stats, that’s up to you.",
+          "Choose Start Game, press the right arrow twice for two AI wingmen, then Enter.",
+          "Let go. Zoe’s out in under a minute. The second boss takes about seven."
+        ]
+      },
+      "Checked December 25."
+    ],
+    "links": [
+      [
+        "Play the free demo",
+        "https://spacechakra.itch.io/superzoeluna-demo"
+      ],
+      [
+        "Watch me try it",
+        "https://youtu.be/ORiQCPDhxhU"
+      ]
+    ],
+    "question": "Should Santiago teach them to take her shot, or leave her spot open?",
+    "follow": "Follow along for the next experiment.",
+    "next": "jaxs-jailbreak"
+  },
+  {
     id: 'the-last-roll',
     date: '2026-12-28',
     section: 'Making Option2',
@@ -500,5 +558,98 @@ export const stories = [
     links: [['Watch the motion demo · 1:13', 'https://youtu.be/VQQNRfHh5tQ'], ['See the build', 'https://youtu.be/1Bv-Rj2fxp0']],
     question: 'What would you play if your whole body were the controller?',
     next: 'muse',
+  },
+  {
+    "id": "steam-controller-xbox",
+    "date": "2026-07-30",
+    "section": "Hardware",
+    "title": "My Steam Controller works on Xbox Series X as a PS3 pad.",
+    "intro": "How I got the 2026 Steam Controller working on an Xbox Series X, with OpenPuck in PS3 mode and a Mayflash Magic-X.",
+    "art": "steam-controller",
+    "alt": "Randy holds the new Steam Controller up to the camera. A red neon sign behind him reads Randroid’s Dojo.",
+    "body": [
+      "OpenPuck is free firmware that turns a tiny USB radio into a receiver for the new Steam Controller. Mine is an Adafruit 5199. On my PC it can pose as an Xbox 360 controller, and Halo went along with it.",
+      "So I hoped the Xbox Series X would too. It didn’t.",
+      "What fixed it was plugging OpenPuck into another adapter, a Mayflash Magic-X. That one lets you use other companies’ controllers on an Xbox, including a wired PS3 controller. OpenPuck can pose as one of those too.",
+      {
+        "aside": "So the Magic-X thinks it’s talking to a PS3 controller."
+      },
+      {
+        "still": "steam-controller-xbox.webp",
+        "width": 616,
+        "height": 992,
+        "alt": "An Xbox Series X on its side under a TV, with a white USB stick in its front port. The TV shows the Xbox’s controller screen.",
+        "caption": "The Xbox finally seeing a controller, July 2026."
+      },
+      {
+        "heading": "What I tried on the Series X"
+      },
+      {
+        "list": [
+          "OpenPuck on its own: no.",
+          "OpenPuck in Xbox 360 mode, through the Magic-X: no.",
+          "OpenPuck in PS3 mode, through the Magic-X: yes."
+        ]
+      },
+      {
+        "heading": "How to set it up, in this order"
+      },
+      {
+        "steps": [
+          "Update the Magic-X first. The full guide shows how.",
+          "Pair the controller with OpenPuck in Steam, on a computer.",
+          "In OpenPuck’s settings page, turn on “Persist last mode”. Then pick “PS3 (DualShock 3)”. Without “Persist last mode”, OpenPuck forgets it’s in PS3 mode as soon as you unplug it.",
+          "The settings page will now say “reconnecting” and stay there. That’s normal.",
+          "Push OpenPuck into the Magic-X first. Turn the controller on, then plug the whole stack into the Xbox.",
+          "If the Magic-X isn’t blue, switch it to its blue Xbox mode. Mine kept flashing blue the whole time, and it still worked.",
+          "Open Xbox Accessories and test the buttons there."
+        ]
+      },
+      [
+        "I checked the basic controls. I didn’t test a headset, gyro, the trackpads as a mouse or a second player. ",
+        [
+          "The full guide",
+          "https://github.com/Randroids-Dojo/Knowledgebase/blob/main/guides/Steam-Controller-on-Retail-Xbox.md"
+        ],
+        " has the firmware versions and what to do when it doesn’t work."
+      ],
+      {
+        "update": "2026-12-29",
+        "heading": "PS3 mode worked for someone else too"
+      },
+      [
+        "People kept asking about this on OpenPuck’s page. In September, one of them ",
+        [
+          "got a Magic-X working with their Xbox",
+          "https://github.com/safijari/openpuck/issues/231"
+        ],
+        ". PS3 was the only mode that worked for them."
+      ],
+      [
+        "Another way may be coming. A developer is building ",
+        [
+          "a mode that uses a real Xbox controller to pass the Xbox’s security check",
+          "https://github.com/safijari/openpuck/pull/356"
+        ],
+        ", so you’d need one of those too. It isn’t finished, but on December 24 a tester said it worked on a Series X."
+      ],
+      "My test was in July, with OpenPuck 0.9.31. There are newer versions now, so menus and results may differ. Microsoft has blocked some unofficial adapters before, so an Xbox update could stop this working."
+    ],
+    "links": [
+      [
+        "Read the full guide",
+        "https://github.com/Randroids-Dojo/Knowledgebase/blob/main/guides/Steam-Controller-on-Retail-Xbox.md"
+      ],
+      [
+        "Get OpenPuck",
+        "https://github.com/safijari/openpuck"
+      ],
+      [
+        "Watch it fix Halo on PC",
+        "https://www.youtube.com/watch?v=OaFj9buxbKA"
+      ]
+    ],
+    "question": "What’s the strangest controller you’ve used on the wrong console?",
+    "next": "body-controller"
   },
 ];

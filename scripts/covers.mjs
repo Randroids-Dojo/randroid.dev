@@ -90,12 +90,13 @@ try {
       name.textContent = get('[rel=author]').textContent.trim();
       sign.append(get('.avatar'), name);
       const photo = get('.article-print') || document.createElement('div');
-      if (get('#spot video')) {
+      const video = get('#spot video, #clip video');
+      if (video) {
         const still = new Image();
-        still.src = coverArt ? '../assets/station/' + coverArt + '.webp' : get('#spot video').poster;
+        still.src = coverArt ? '../assets/station/' + coverArt + '.webp' : video.poster.replace('-start.webp', '.webp');
         photo.className = 'article-print';
         still.style.objectPosition = '49% center';
-        still.style.transform = 'scale(1.18)';
+        if (!get('#clip')) still.style.transform = 'scale(1.18)';
         photo.append(still);
       }
       block.append(get('.station'), get('h1'), photo, sign);

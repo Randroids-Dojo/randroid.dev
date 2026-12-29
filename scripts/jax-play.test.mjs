@@ -20,15 +20,16 @@ test('only the public Jax listing with an offer enables Google Play', async t =>
       if (!status) throw Error('offline');
       return new Response(body, { status });
     });
-    let code;
+    let code, cache;
     const result = await handler({method:'GET'}, {
       status(n) { code = n; return this; },
-      setHeader() {}, json(value) { return value; },
+      setHeader(name, value) { if (name === 'Cache-Control') cache = value; }, json(value) { return value; },
     });
     assert.equal(get.mock.callCount(), 1);
     assert.equal(get.mock.calls[0].arguments[0], listing + '&hl=en_US&gl=US');
     assert.equal(code, 200);
     assert.deepEqual(result, { available });
+    assert.equal(cache, 'public, max-age=0, s-maxage=' + (available ? 900 : 15));
     get.mock.restore();
   }
 });

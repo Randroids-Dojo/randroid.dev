@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://randroid.dev/</loc></url>
+  <url><loc>https://randroid.dev/stories/saved-her-spot.html</loc></url>
   <url><loc>https://randroid.dev/stories/the-last-roll.html</loc></url>
   <url><loc>https://randroid.dev/stories/build-the-prison.html</loc></url>
   <url><loc>https://randroid.dev/stories/his-favorite-now.html</loc></url>
@@ -19,4 +20,5 @@
   <url><loc>https://randroid.dev/stories/moving-the-world.html</loc></url>
   <url><loc>https://randroid.dev/stories/model-kit.html</loc></url>
   <url><loc>https://randroid.dev/stories/body-controller.html</loc></url>
+  <url><loc>https://randroid.dev/stories/steam-controller-xbox.html</loc></url>
 </urlset>

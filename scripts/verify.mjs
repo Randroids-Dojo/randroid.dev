@@ -242,6 +242,21 @@ async function browserChecks(engine, width, height) {
           img.naturalWidth === +img.getAttribute('width') && img.naturalHeight === +img.getAttribute('height')), file + ' still');
         assert.ok(await still.evaluate(img => img.alt.length > 40 && img.closest('figure').querySelector('figcaption').textContent.trim()), file + ' still text');
       }
+      if (file === 'stories/saved-her-spot.html') {
+        const clip = page.locator('#clip video');
+        assert.ok(await clip.isVisible());
+        assert.ok(await clip.evaluate(v => v.controls && v.muted && v.playsInline));
+        await clip.scrollIntoViewIfNeeded();
+        await clip.evaluate(v => v.play());
+        await page.waitForFunction(() => document.querySelector('#clip video').currentTime > 0.1);
+        await clip.evaluate(v => v.pause());
+        assert.ok(feed.includes('saved-her-spot.html#clip'));
+      }
+      if (file === 'stories/steam-controller-xbox.html') {
+        assert.equal(await page.getAttribute('.byline time', 'datetime'), '2026-07-30');
+        assert.equal(await page.getAttribute('#update time', 'datetime'), '2026-12-29');
+        assert.equal(await page.locator('.prose ol li').count(), 7);
+      }
       if (file === 'stories/the-last-roll.html') {
         // Cue buttons also have to work before the viewer has played either clip.
         await page.click('#spot button');
