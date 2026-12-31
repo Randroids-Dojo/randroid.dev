@@ -4,6 +4,7 @@ export const keepsies = 'https://keepsies.toyboxes.app/?utm_source=randroid.dev&
 const jaxGame = 'https://jaxs-jailbreak.vercel.app/';
 export const jaxHome = jaxGame + '?utm_source=randroid.dev&utm_medium=referral&utm_campaign=jax-story';
 const jaxStory = jaxGame + '?utm_source=randroid.dev&utm_medium=story&utm_campaign=jax-story';
+const spaceChakra = ['SpaceChakra', 'https://www.youtube.com/@spacechakra'];
 export const subscribe = 'https://www.youtube.com/@RandroidsDojo?sub_confirmation=1';
 export const discord = 'https://discord.gg/v48FQc5Ay8';
 
@@ -45,7 +46,7 @@ export const stories = [
       ['I went looking for a video of the inside and sent him ', ['Mad Traveler’s tour of the house', 'https://youtu.be/aGjc0VjpWbc?t=137'], '.'],
       '“Dude look at that crazy wood panel walk up to his room. So creepy.”',
       'Watch the turn at the top of those stairs. You walk past rows of wood shingles toward a window so bright that when you turn left, the next flight disappears into the dark.',
-      ['SpaceChakra and I are making ', ['Option2', 'https://www.option2.app/'], ', a co-op game about running out of toilet paper. Obviously we needed those stairs.'],
+      [spaceChakra, ' and I are making ', ['Option2', 'https://www.option2.app/'], ', a co-op game about running out of toilet paper. Obviously we needed those stairs.'],
       'I had my coding agent build a wood-paneled stairway beside the hotel elevators. I wanted that same left turn, so I kept the daylight pouring through the blind. It’s the middle of the night outside our hotel.',
       'At 1:55 the first version was in the game. By 2:10 I’d recorded the walk upstairs for Miguel.',
       { heading: 'My first student' },
@@ -88,7 +89,7 @@ export const stories = [
       'Then, 582 days after my first pitch to Miguel and Jessica, this popped up on my phone.',
       { aside: '“Interesting is this the vibe coding thing?”' },
       'I gave him a thumbs-up.',
-      ['That’s when it clicked for Miguel. He’d seen xQc making games with AI agents the way ', ['SpaceChakra and I do', 'https://randroid.dev/stories/the-last-roll.html'], '. He’d watched his trip to Aberdeen turn into a secret passage in a game we could play together. This is what game development looks like now.'],
+      ['That’s when it clicked for Miguel. He’d seen xQc making games with AI agents the way ', spaceChakra, ' and I do. He’d watched his trip to Aberdeen turn into a secret passage in ', ['a game we could play together', 'https://randroid.dev/stories/the-last-roll.html'], '. This is what game development looks like now.'],
       'For two years I’d been sending him videos about how I make games. In one weekend he’d sent me a dev video and scouted a location for our game.',
     ],
     links: [
