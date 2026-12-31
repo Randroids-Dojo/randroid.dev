@@ -344,18 +344,22 @@ function paragraphs(story, prefix) {
 }
 const action = (title, href, style = 'text-link') =>
   `<a class="${style}" href="${esc(href)}" target="_blank" rel="noopener">${esc(title)} ${icons.out}</a>`;
-// Keep the browser game and Apple link usable even with scripting disabled.
-const playLink = (stores, style) =>
-  `<template data-jax-play>${action('Google Play', stores.play, style)}</template>`;
+// The demo and Apple link work without JavaScript. Both Play links require a verified US offer.
+const storeButton = (store, device, href) =>
+  `<a class="stamp" href="${esc(href)}" target="_blank" rel="noopener"><span>${esc(store)} <small>${esc(device)} · US $2.99</small></span> ${icons.out}</a>`;
+const playLink = link => `<template data-jax-play>${link}</template>`;
 const gameLinks = s => !s.stores ? '' : `
         <div class="game-links" role="group" aria-label="Play Jax’s Jailbreak">
-          ${action('App Store', s.stores.apple, 'stamp')}
-          ${playLink(s.stores, 'stamp')}
-          ${action('Play in browser', s.links[0][1])}
+          ${storeButton('App Store', 'iPhone', s.stores.apple)}
+          ${playLink(storeButton('Google Play', 'Android', s.stores.play))}
+          ${action(...s.stores.demo)}
         </div>`;
 const actions = s => [
   ...s.links.map(([title, href], i) => action(title, href, i ? 'text-link' : 'stamp')),
-  ...(s.stores ? [action('Jax’s Jailbreak on the App Store, iPhone (US $2.99)', s.stores.apple), playLink(s.stores)] : []),
+  ...(s.stores ? [
+    action('Jax’s Jailbreak on the App Store, iPhone (US $2.99)', s.stores.apple),
+    playLink(action('Jax’s Jailbreak on Google Play, Android (US $2.99)', s.stores.play)),
+  ] : []),
 ].join('\n          ');
 
 const brands = `    <div class="brands">

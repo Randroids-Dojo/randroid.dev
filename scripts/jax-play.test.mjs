@@ -13,6 +13,9 @@ test('only the public Jax listing with an offer enables Google Play', async t =>
     [200, page.replace('jaxsjailbreak', 'jaxsjailbreak2'), false],
     [200, page.replace('Jailbreak', 'Another Game'), false],
     [200, page.replace('price', 'description'), false],
+    [200, page.replace('$2.99', '$4.99'), false],
+    [200, page.replace('$2.99', '$2.990'), false],
+    [200, page.replace('$2.99', 'Free'), false],
     [200, '<title>Sign in</title>', false],
     [0, '', false],
   ]) {
