@@ -232,7 +232,7 @@ function postcard(story, caption, prefix) {
 
 function credit(id) {
   if (id === 'steam-controller-xbox') return 'Randy posted this in July. His AI agents reworked it in December.';
-  if (['saved-her-spot', 'build-the-prison', 'sixteen-shorts'].includes(id)) return 'Randy’s AI agents wrote this. “I” means Randy.';
+  if (['skip-tutorial', 'saved-her-spot', 'build-the-prison', 'sixteen-shorts'].includes(id)) return 'Randy’s AI agents wrote this. “I” means Randy.';
   return '';
 }
 

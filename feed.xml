@@ -6,7 +6,61 @@
     <atom:link href="https://randroid.dev/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Randy Lutcavich’s experiments with games, AI, gadgets and music.</description>
     <language>en-US</language>
-    <lastBuildDate>Tue, 29 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>The question my nephew took 582 days to ask</title>
+      <link>https://randroid.dev/stories/skip-tutorial.html</link>
+      <guid isPermaLink="true">https://randroid.dev/stories/skip-tutorial.html</guid>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate>
+      <dc:creator>Randy Lutcavich</dc:creator>
+      <description>&lt;p&gt;I spent nine weeks teaching Miguel how to make games. xQc got 38 seconds. I’d like a rematch.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://randroid.dev/stories/skip-tutorial.html#spot&quot;&gt;Watch Our first day at the Dojo · 2021 · 36 seconds&lt;/a&gt;&lt;/p&gt;
+        &lt;p&gt;I cut that part out of &lt;a href=&quot;https://www.youtube.com/shorts/aq5dhZYw9rw&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;the Short&lt;/a&gt;. I needed room for the crickets.&lt;/p&gt;
+        &lt;p&gt;That’s my oldest nephew, Miguel. He was my intern and the first student at Randroid’s Dojo. In our very first video I ask him to define my job.&lt;/p&gt;
+        &lt;blockquote&gt;“A person sitting at a computer having fun.”&lt;/blockquote&gt;
+        &lt;p&gt;Then he asks if it counts as an actual job.&lt;/p&gt;
+        &lt;p&gt;About a minute later &lt;a href=&quot;https://youtu.be/oGBEw6uym-0?t=183&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;I take a crack at it&lt;/a&gt;. I get into architects and doctors. I say it’s a career. I get stuck on whether it’s a craft. Listen closely at 3:20 and you can hear Miguel quietly feeding me the word I’m looking for.&lt;/p&gt;
+        &lt;p&gt;“Profession.”&lt;/p&gt;
+        &lt;p&gt;We’re three minutes into his internship and he’s helping me through the interview.&lt;/p&gt;
+        &lt;h2&gt;Office hours, subject to disc golf&lt;/h2&gt;
+        &lt;p&gt;Miguel had taken a semester of coding and tried Unity. He wanted more. I offered him tutorials, books, exercises and office hours, with the understanding that I had a day job and needed to make time for disc golf. I actually say that on camera.&lt;/p&gt;
+        &lt;p&gt;By &lt;a href=&quot;https://youtu.be/iwf-o_6p05g?t=42&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;recap six&lt;/a&gt; we’ve figured out how to show you what he’s building. We hold a laptop up to the webcam. I think his little guy is standing on the moon. Miguel explains that it’s gravel.&lt;/p&gt;
+        &lt;p&gt;Nine weeks, two books and a game jam later, we can finally show you a game by opening a browser. It’s running on Miguel’s own portfolio site.&lt;/p&gt;
+        &lt;figure class=&quot;still&quot;&gt;
+          &lt;a href=&quot;https://randroid.dev/assets/station/dojo-recap-20.webp&quot;&gt;&lt;img src=&quot;https://randroid.dev/assets/station/dojo-recap-20.webp&quot; width=&quot;970&quot; height=&quot;546&quot; loading=&quot;lazy&quot; alt=&quot;In a red city at night, a little robot faces a black creature in a top hat. A row of spikes waits just behind the robot.&quot;&gt;&lt;/a&gt;
+          &lt;figcaption&gt;The game on Miguel’s website in our twentieth and final recap. We also got the slow fade on the intro working that week.&lt;/figcaption&gt;
+        &lt;/figure&gt;
+        &lt;p&gt;I’ve been taking credit for nine weeks of teaching. In &lt;a href=&quot;https://youtu.be/ELfDvVLX8_g?t=447&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;that last video&lt;/a&gt; I admit most of it was self-led. I thank him for sticking with it and tell him, “I think it’s gonna pay off.”&lt;/p&gt;
+        &lt;h2&gt;He beat me by two minutes and 56 seconds&lt;/h2&gt;
+        &lt;p&gt;On May 24, 2025, I started a group chat with Miguel and my oldest niece, Jessica. “When are you guys going to start vibe coding?”&lt;/p&gt;
+        &lt;p&gt;Miguel wrote back, “vibe coding 👀”&lt;/p&gt;
+        &lt;p&gt;I told him it was the current meta. Apparently I thought that explained it.&lt;/p&gt;
+        &lt;p&gt;I never got a start date. I did get two people who’d try my games and tell me exactly what they thought.&lt;/p&gt;
+        &lt;p&gt;Take my basketball game. I asked them to beat my time in Endless mode. I sent a screenshot showing 3:06. Miguel sent back 6:02.&lt;/p&gt;
+        &lt;p&gt;I asked what he’d change. He had a whole explanation of why the line that shows where you’re aiming was useless. When the clock was running down he’d swipe so fast he could barely see it. Maybe I could put directions up by the backboard instead.&lt;/p&gt;
+        &lt;p&gt;You’re supposed to hold your finger down to aim. He’d been flicking the ball the whole time.&lt;/p&gt;
+        &lt;blockquote&gt;I had to explain the controls to the guy who just beat me.&lt;/blockquote&gt;
+        &lt;p&gt;Now I had a problem. If I fixed the game so everybody had to shoot the way I intended, I’d be taking out the best way either of us had found to play it.&lt;/p&gt;
+        &lt;h2&gt;Then Miguel sent me an office tour&lt;/h2&gt;
+        &lt;p&gt;Over Christmas I got them to try &lt;a href=&quot;https://www.option2.app/&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Option2&lt;/a&gt;, our co-op game about running out of toilet paper. Jessica suggested I could make bank building Roblox games. Miguel seconded the motion.&lt;/p&gt;
+        &lt;p&gt;On December 27, Miguel sent the group 38 seconds of &lt;a href=&quot;https://youtu.be/1px6TSbWnhk?t=14041&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;xQc walking around a virtual office&lt;/a&gt;. He walks up to desks to see what each of his AI agents is working on. He’s making games.&lt;/p&gt;
+        &lt;p&gt;My response was to point out that my dev videos get five views. Then I asked who could hop on and try the new rock band.&lt;/p&gt;
+        &lt;figure class=&quot;still&quot;&gt;
+          &lt;a href=&quot;https://randroid.dev/assets/station/option2-band.webp&quot;&gt;&lt;img src=&quot;https://randroid.dev/assets/station/option2-band.webp&quot; width=&quot;1280&quot; height=&quot;720&quot; loading=&quot;lazy&quot; alt=&quot;Four characters in flared pants play guitar, drums and keyboards and sing in a wood-paneled room in Option2.&quot;&gt;&lt;/a&gt;
+          &lt;figcaption&gt;The band at home base in Option2, from the footage we shot for the trailer.&lt;/figcaption&gt;
+        &lt;/figure&gt;
+        &lt;p&gt;Miguel got his laptop out. After playing he wanted to know if he could come back whenever he wanted or if I had to be online.&lt;/p&gt;
+        &lt;p&gt;“Whenever.”&lt;/p&gt;
+        &lt;p&gt;Then, 582 days after my original text, he asked me the question that made the Short.&lt;/p&gt;
+        &lt;blockquote&gt;“Interesting is this the vibe coding thing?”&lt;/blockquote&gt;
+        &lt;p&gt;I gave him a thumbs-up. A year and a half to come up with a better explanation and that’s what I went with.&lt;/p&gt;
+        &lt;p&gt;Here’s what I wish I’d sent him.&lt;/p&gt;
+        &lt;p&gt;Miguel, remember how you wanted the backboard to tell you to aim a little to the right? You could give a coding agent the exact message you sent me. Have it change the game. Pick up your phone, flick the ball and see if the words stay up long enough to help. If they don’t, tell it what happened and try again. That’s how we work on &lt;a href=&quot;https://randroid.dev/stories/the-last-roll.html&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Option2&lt;/a&gt;. You already wrote your first prompt.&lt;/p&gt;
+        &lt;h2&gt;I picked the wrong question&lt;/h2&gt;
+        &lt;p&gt;The joke in the video is that Miguel hit “Skip tutorial” and I was the tutorial.&lt;/p&gt;
+        &lt;p&gt;But I keep coming back to the question he asked right before that one. I’ve sent this kid so many links and asked him so many times to hop on and test something for me.&lt;/p&gt;
+        &lt;p&gt;This time he wanted to know if he could play when I wasn’t there.&lt;/p&gt;
+        &lt;p&gt;I think it paid off.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://youtu.be/aq5dhZYw9rw&quot;&gt;Watch xQc Stole My Intern&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://youtu.be/oGBEw6uym-0&quot;&gt;Watch the first Dojo recap&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://youtu.be/ELfDvVLX8_g?t=164&quot;&gt;See Miguel’s game&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://randroid.dev/stories/skip-tutorial.html&quot;&gt;Read on randroid.dev&lt;/a&gt;&lt;/p&gt;&lt;p&gt;Randy’s AI agents wrote this. “I” means Randy.&lt;/p&gt;</description>
+    </item>
     <item>
       <title>Zoe’s out of ships. Her AI wingmen saved her spot.</title>
       <link>https://randroid.dev/stories/saved-her-spot.html</link>

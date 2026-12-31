@@ -41,11 +41,15 @@ const images = [...artwork];
 for (let i = 0; i < images.length; i += 4) {
   await Promise.all(images.slice(i, i + 4).map(file => check(file)));
 }
-for (const file of ['trailer', 'keepsies-r1', 'option2', 'option2-throw']) {
+for (const file of ['trailer', 'keepsies-r1', 'option2', 'option2-throw', 'skip-tutorial']) {
   await check(`assets/station/${file}.mp4`, true);
 }
 await check('assets/station/keepsies-r1.vtt');
 await check('assets/station/option2.vtt');
+await check('assets/station/skip-tutorial.vtt');
+const shortcut = await fetch(new URL('582', origin), { redirect: 'manual', signal: AbortSignal.timeout(20000) });
+assert.ok([301, 302, 307, 308].includes(shortcut.status), 'Missing /582 story redirect');
+assert.equal(new URL(shortcut.headers.get('location'), origin).href, origin + 'stories/skip-tutorial.html');
 const counter = await fetch(new URL('_vercel/insights/script.js', origin), { signal: AbortSignal.timeout(20000) });
 assert.equal(counter.status, 200, 'Vercel Web Analytics script is not served. Is Web Analytics enabled for the project?');
 console.log(`Verified ${origin} against this revision. ${stories.length} stories, RSS, scripts, CSS, ${images.length} images, SplitShot pages, privacy and subscribe pages, the page counter and trailer seeking passed.`);

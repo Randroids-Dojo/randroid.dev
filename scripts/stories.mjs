@@ -8,23 +8,95 @@ export const subscribe = 'https://www.youtube.com/@RandroidsDojo?sub_confirmatio
 export const discord = 'https://discord.gg/v48FQc5Ay8';
 
 // One hands-on story stays on the front page as new stories arrive. Set to null for chronological order.
-export const spotlight = 'sixteen-shorts';
+export const spotlight = 'build-the-prison';
 
 // The trailer stays on 01. Each other channel is a clip from a published story.
 export const channels = [
+  {
+    story: 'skip-tutorial', video: 'aq5dhZYw9rw', label: 'xQc Stole My Intern',
+    caption: 'Family chat  /  0:49', line: 'I was the tutorial.', name: 'xQc Stole My Intern',
+    picture: 'skip-tutorial-cover', alt: 'Randy grinning on the couch during the first Dojo recap in 2021.',
+  },
   {
     story: 'the-last-roll', video: 'pqFSns3_Lw0', label: 'Option2 game trailer',
     caption: 'Game trailer  /  1:00', line: 'All this for toilet paper.', name: 'Option2 — The Last Roll',
     picture: 'option2-run', alt: 'Our hero in a brown suit and gold chain running down a wet street.',
   },
-  {
-    story: 'muse', video: 'EBu_RP71yDA', label: 'Muse Charm lanyard test',
-    caption: 'Gadget test  /  0:26', line: 'Can you flip your video?', name: 'My camera hangs upside down.',
-    picture: 'muse', alt: 'Randy filming his reflection in the Meta AI companion.',
-  },
 ];
 
 export const stories = [
+  {
+    id: 'skip-tutorial',
+    date: '2026-12-30',
+    section: 'The first student',
+    title: 'The question my nephew took 582 days to ask',
+    intro: 'I spent nine weeks teaching Miguel how to make games. xQc got 38 seconds. I’d like a rematch.',
+    art: 'skip-tutorial', coverArt: 'skip-tutorial-cover',
+    alt: 'Randy and Miguel laugh on the couch with a big microphone hanging between them.',
+    body: [
+      {
+        demo: 'spot', file: 'skip-tutorial', width: 1280, height: 720, label: 'Our first day at the Dojo · 2021 · 36 seconds',
+        alt: 'On the couch, I ask Miguel what a software engineer is. Halfway through his answer I pick up a cat.',
+        replay: 'Hear Miguel’s answer', at: 9.4, showAt: 0,
+      },
+      ['I cut that part out of ', ['the Short', 'https://www.youtube.com/shorts/aq5dhZYw9rw'], '. I needed room for the crickets.'],
+      'That’s my oldest nephew, Miguel. He was my intern and the first student at Randroid’s Dojo. In our very first video I ask him to define my job.',
+      { aside: '“A person sitting at a computer having fun.”' },
+      'Then he asks if it counts as an actual job.',
+      ['About a minute later ', ['I take a crack at it', 'https://youtu.be/oGBEw6uym-0?t=183'], '. I get into architects and doctors. I say it’s a career. I get stuck on whether it’s a craft. Listen closely at 3:20 and you can hear Miguel quietly feeding me the word I’m looking for.'],
+      '“Profession.”',
+      'We’re three minutes into his internship and he’s helping me through the interview.',
+      { heading: 'Office hours, subject to disc golf' },
+      'Miguel had taken a semester of coding and tried Unity. He wanted more. I offered him tutorials, books, exercises and office hours, with the understanding that I had a day job and needed to make time for disc golf. I actually say that on camera.',
+      ['By ', ['recap six', 'https://youtu.be/iwf-o_6p05g?t=42'], ' we’ve figured out how to show you what he’s building. We hold a laptop up to the webcam. I think his little guy is standing on the moon. Miguel explains that it’s gravel.'],
+      'Nine weeks, two books and a game jam later, we can finally show you a game by opening a browser. It’s running on Miguel’s own portfolio site.',
+      {
+        still: 'dojo-recap-20.webp', width: 970, height: 546,
+        alt: 'In a red city at night, a little robot faces a black creature in a top hat. A row of spikes waits just behind the robot.',
+        caption: 'The game on Miguel’s website in our twentieth and final recap. We also got the slow fade on the intro working that week.',
+      },
+      ['I’ve been taking credit for nine weeks of teaching. In ', ['that last video', 'https://youtu.be/ELfDvVLX8_g?t=447'], ' I admit most of it was self-led. I thank him for sticking with it and tell him, “I think it’s gonna pay off.”'],
+      { heading: 'He beat me by two minutes and 56 seconds' },
+      'On May 24, 2025, I started a group chat with Miguel and my oldest niece, Jessica. “When are you guys going to start vibe coding?”',
+      'Miguel wrote back, “vibe coding 👀”',
+      'I told him it was the current meta. Apparently I thought that explained it.',
+      'I never got a start date. I did get two people who’d try my games and tell me exactly what they thought.',
+      'Take my basketball game. I asked them to beat my time in Endless mode. I sent a screenshot showing 3:06. Miguel sent back 6:02.',
+      'I asked what he’d change. He had a whole explanation of why the line that shows where you’re aiming was useless. When the clock was running down he’d swipe so fast he could barely see it. Maybe I could put directions up by the backboard instead.',
+      'You’re supposed to hold your finger down to aim. He’d been flicking the ball the whole time.',
+      { aside: 'I had to explain the controls to the guy who just beat me.' },
+      'Now I had a problem. If I fixed the game so everybody had to shoot the way I intended, I’d be taking out the best way either of us had found to play it.',
+      { heading: 'Then Miguel sent me an office tour' },
+      ['Over Christmas I got them to try ', ['Option2', 'https://www.option2.app/'], ', our co-op game about running out of toilet paper. Jessica suggested I could make bank building Roblox games. Miguel seconded the motion.'],
+      ['On December 27, Miguel sent the group 38 seconds of ', ['xQc walking around a virtual office', 'https://youtu.be/1px6TSbWnhk?t=14041'], '. He walks up to desks to see what each of his AI agents is working on. He’s making games.'],
+      'My response was to point out that my dev videos get five views. Then I asked who could hop on and try the new rock band.',
+      {
+        still: 'option2-band.webp', width: 1280, height: 720,
+        alt: 'Four characters in flared pants play guitar, drums and keyboards and sing in a wood-paneled room in Option2.',
+        caption: 'The band at home base in Option2, from the footage we shot for the trailer.',
+      },
+      'Miguel got his laptop out. After playing he wanted to know if he could come back whenever he wanted or if I had to be online.',
+      '“Whenever.”',
+      'Then, 582 days after my original text, he asked me the question that made the Short.',
+      { aside: '“Interesting is this the vibe coding thing?”' },
+      'I gave him a thumbs-up. A year and a half to come up with a better explanation and that’s what I went with.',
+      'Here’s what I wish I’d sent him.',
+      ['Miguel, remember how you wanted the backboard to tell you to aim a little to the right? You could give a coding agent the exact message you sent me. Have it change the game. Pick up your phone, flick the ball and see if the words stay up long enough to help. If they don’t, tell it what happened and try again. That’s how we work on ', ['Option2', 'https://randroid.dev/stories/the-last-roll.html'], '. You already wrote your first prompt.'],
+      { heading: 'I picked the wrong question' },
+      'The joke in the video is that Miguel hit “Skip tutorial” and I was the tutorial.',
+      'But I keep coming back to the question he asked right before that one. I’ve sent this kid so many links and asked him so many times to hop on and test something for me.',
+      'This time he wanted to know if he could play when I wasn’t there.',
+      'I think it paid off.',
+    ],
+    links: [
+      ['Watch xQc Stole My Intern', 'https://youtu.be/aq5dhZYw9rw'],
+      ['Watch the first Dojo recap', 'https://youtu.be/oGBEw6uym-0'],
+      ['See Miguel’s game', 'https://youtu.be/ELfDvVLX8_g?t=164'],
+    ],
+    question: 'Would you teach Miguel how to aim or ask him to teach you how to flick?',
+    follow: 'Follow along for the next family playtest.',
+    next: 'the-last-roll',
+  },
   {
     "id": "saved-her-spot",
     "date": "2026-12-29",

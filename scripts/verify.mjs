@@ -58,6 +58,12 @@ for (const file of [...pages, ...extras]) {
     assert.ok(home.includes(`href="${file}"`), file + ' missing on homepage');
     assert.ok(feed.includes(`<guid isPermaLink="true">${address}</guid>`));
   }
+  if (file === 'stories/skip-tutorial.html') {
+    assert.ok(feed.includes(address + '#spot') && html.includes('skip-tutorial.vtt'));
+    assert.ok(read('assets/station/skip-tutorial.vtt').includes('a person sitting at a computer'));
+    const shortcut = JSON.parse(read('vercel.json')).redirects.find(r => r.source === '/582');
+    assert.equal(shortcut?.destination, '/' + file);
+  }
   if (file === 'stories/his-favorite-now.html') {
     assert.ok(feed.includes(address + '#spot'));
     assert.ok(html.includes('kind="captions"') && html.includes('keepsies-r1.vtt'));
@@ -241,6 +247,20 @@ async function browserChecks(engine, width, height) {
         assert.ok(await still.evaluate(img => (img.closest('.comparison') ? img.src.replace('-crop.png', '.png') : img.src) === img.closest('a').href &&
           img.naturalWidth === +img.getAttribute('width') && img.naturalHeight === +img.getAttribute('height')), file + ' still');
         assert.ok(await still.evaluate(img => img.alt.length > 40 && img.closest('figure').querySelector('figcaption').textContent.trim()), file + ' still text');
+      }
+      if (file === 'stories/skip-tutorial.html') {
+        const video = page.locator('#spot video');
+        await video.evaluate(v => {
+          v.muted = true;
+          v.textTracks[0].mode = 'hidden';
+        });
+        await page.click('#spot button');
+        await page.waitForFunction(() => {
+          const v = document.querySelector('#spot video');
+          return !v.paused && v.currentTime >= 9.4 && v.currentTime < 12 && v.readyState >= 2;
+        });
+        await video.evaluate(v => v.pause());
+        await page.waitForFunction(() => document.querySelector('#spot video').textTracks[0].cues?.length > 0);
       }
       if (file === 'stories/saved-her-spot.html') {
         const clip = page.locator('#clip video');
