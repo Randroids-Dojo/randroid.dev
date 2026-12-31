@@ -230,12 +230,6 @@ function postcard(story, caption, prefix) {
         </figure>`;
 }
 
-function credit(id) {
-  if (id === 'steam-controller-xbox') return 'Randy posted this in July. His AI agents reworked it in December.';
-  if (['skip-tutorial', 'saved-her-spot', 'build-the-prison', 'sixteen-shorts'].includes(id)) return 'Randy’s AI agents wrote this. “I” means Randy.';
-  return '';
-}
-
 const inlineCover = s => s.body.some(p => p.clip || p.demo === 'cover' || p.demo === 'spot');
 
 function paragraphs(story, prefix) {
@@ -425,8 +419,7 @@ function article(s) {
           <time datetime="${s.date}">${readable(s)}</time>${updated(s) ? `
           <a class="updated" href="#update">Updated ${day(updated(s))}</a>` : ''}
           <button class="share" type="button" hidden>Copy link</button>
-        </div>${credit(s.id) ? `
-        <p class="written-by">${esc(credit(s.id))}</p>` : ''}
+        </div>
       </header>${inlineCover(s) ? '' : `
       <div class="article-print ${s.art}-art">
         ${artwork(s, '../', 'eager')}
@@ -475,7 +468,6 @@ function rssItem(s) {
     paragraphs(s, origin),
     ...s.links.map(([label, href, feedHref = href]) => `<p><a href="${esc(feedHref)}">${esc(label)}</a></p>`),
     `<p><a href="${url(s)}">${s.art === 'fish' ? 'Hear the fish' : 'Read on randroid.dev'}</a></p>`,
-    credit(s.id) ? `<p>${esc(credit(s.id))}</p>` : '',
   ].join('');
   return `    <item>
       <title>${esc(s.title)}</title>
