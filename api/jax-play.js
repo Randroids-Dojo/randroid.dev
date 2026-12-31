@@ -14,7 +14,7 @@ export default async function handler(req, res) {
       const canonical = page.match(/<link rel="canonical" href="([^"]+)"/i)?.[1].split('&')[0];
       available = canonical === listing &&
         /<title[^>]*>Jax(?:['’]|&#39;|&#x27;|&apos;)s Jailbreak\b/i.test(page) &&
-        /<meta itemprop="price" content="[^"]+"/i.test(page);
+        /<meta itemprop="price" content="\$2\.99"/i.test(page);
     }
   } catch {
     // Network errors, redirects and consent pages must never enable a download link.

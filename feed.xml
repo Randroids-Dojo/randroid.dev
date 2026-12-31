@@ -6,7 +6,7 @@
     <atom:link href="https://randroid.dev/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Randy Lutcavich’s experiments with games, AI, gadgets and music.</description>
     <language>en-US</language>
-    <lastBuildDate>Wed, 30 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 00:00:00 GMT</lastBuildDate>
     <item>
       <title>When vibe coding went mainstream</title>
       <link>https://randroid.dev/vibe-coding-went-mainstream</link>
@@ -136,7 +136,7 @@
         &lt;p&gt;The bot doesn’t panic. No person has tried this one yet.&lt;/p&gt;
         &lt;p&gt;Once you’ve beaten your level, you can publish it. It gets a six-character code, and anyone can play it.&lt;/p&gt;
         &lt;p&gt;As of December 23, no player had published one. The board just said “Nothing here yet. Publish the first.”&lt;/p&gt;
-        &lt;p&gt;To start, press Workshop on the title screen. It’s best on a computer. Blood and gun violence. For players 16 and older.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://jaxs-jailbreak.vercel.app/&quot;&gt;Build a prison&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://randroid.dev/stories/build-the-prison.html&quot;&gt;Read on randroid.dev&lt;/a&gt;&lt;/p&gt;</description>
+        &lt;p&gt;To make your own level, choose “Build a prison” below, then press Workshop on the title screen. It’s best on a computer. Blood and gun violence. For players 16 and older.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://jaxs-jailbreak.vercel.app/&quot;&gt;Build a prison&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://www.crazygames.com/game/jax-s-jailbreak&quot;&gt;Play the demo on CrazyGames&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://randroid.dev/stories/build-the-prison.html&quot;&gt;Read on randroid.dev&lt;/a&gt;&lt;/p&gt;</description>
     </item>
     <item>
       <title>My favorite card is his favorite now.</title>
@@ -183,7 +183,7 @@
       <guid isPermaLink="true">https://randroid.dev/stories/jaxs-jailbreak.html</guid>
       <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
       <dc:creator>Randy Lutcavich</dc:creator>
-      <description>&lt;p&gt;My little brother and I used to play Jailbreak in our blue metal bunk beds. These days I hide things in a game called Jax’s Jailbreak.&lt;/p&gt;&lt;p&gt;A Toyboxes Outgrown game&lt;/p&gt;&lt;p&gt;One nice thing about getting arrested in our room was that you got a few minutes’ notice.&lt;/p&gt;
+      <description>&lt;p&gt;My little brother and I used to turn our blue metal bunk beds into a prison. Now I hide things in Jax’s Jailbreak. Try knocking twice on the title.&lt;/p&gt;&lt;p&gt;A Toyboxes Outgrown game&lt;/p&gt;&lt;p&gt;One nice thing about getting arrested in our room was that you got a few minutes’ notice.&lt;/p&gt;
         &lt;p&gt;If my brother Mason was the guard, I’d grab a few toys and whatever else I could find around the house and stash them in my bunk. Then he’d lock me up and tell me what kind of lock he’d invented this time.&lt;/p&gt;
         &lt;p&gt;A laser lock? Good. I had one of those free AOL trial CDs in my pillowcase.&lt;/p&gt;
         &lt;p&gt;I’d wait for Mason to look away, fish it out and show him how I could reflect the laser with the shiny side. You had to make your case to the guard.&lt;/p&gt;
@@ -221,11 +221,15 @@
         &lt;p&gt;There’s Jax in his old striped shirt, bouncing from ledge to ledge again. This time he’s delivering Nell’s mail to a pigeon on the roof.&lt;/p&gt;
         &lt;p&gt;Something changes on the title screen if you get all six letters up there in one trip.&lt;/p&gt;
         &lt;p&gt;I’m the guard this time. I’m going to pretend I didn’t see it.&lt;/p&gt;
-        &lt;p class=&quot;update-note&quot; id=&quot;update&quot;&gt;&lt;time datetime=&quot;2026-12-19&quot;&gt;Updated December 19, 2026&lt;/time&gt;&lt;/p&gt;
+        &lt;p class=&quot;update-note&quot;&gt;&lt;time datetime=&quot;2026-12-19&quot;&gt;Updated December 19, 2026&lt;/time&gt;&lt;/p&gt;
         &lt;h2 id=&quot;crazygames&quot;&gt;Dust instead of blood&lt;/h2&gt;
         &lt;p&gt;On December 19 we sent Jax's Jailbreak to CrazyGames, a browser-game site for players 13 and up. The site wants games that fit PEGI 12, and Jax sprays blood. So the CrazyGames copy is a second edition: a hit throws up dust and sparks, and the pools and gore marks are gone. The bottles and pills in the 2012 art were swapped out as well.&lt;/p&gt;
         &lt;p&gt;&lt;a href=&quot;https://randroid.dev/stories/jaxs-jailbreak.html#crazygames&quot;&gt;Compare the two frames&lt;/a&gt;&lt;/p&gt;
-        &lt;p&gt;The web version keeps its blood. CrazyGames' testers play every submission and answer by email. We'll post what they say here, including a no, and every fix it takes.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://jaxs-jailbreak.vercel.app/&quot;&gt;Play Jax’s Jailbreak&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://randroid.dev/stories/jaxs-jailbreak.html&quot;&gt;Read on randroid.dev&lt;/a&gt;&lt;/p&gt;</description>
+        &lt;p class=&quot;update-note&quot; id=&quot;update&quot;&gt;&lt;time datetime=&quot;2026-12-31&quot;&gt;Updated December 31, 2026&lt;/time&gt;&lt;/p&gt;
+        &lt;h2 id=&quot;phone&quot;&gt;Back on my phone, fourteen years later&lt;/h2&gt;
+        &lt;p&gt;CrazyGames said yes on the first try. You can play the demo there now, dust and all.&lt;/p&gt;
+        &lt;p&gt;Jax’s Jailbreak is back on iPhone and Android, too. In 2012 you tilted your phone to catch Jax. Now you move with one thumb and aim with the other. The phone games keep the blood.&lt;/p&gt;
+        &lt;p&gt;If you miss the jumping, knock twice on the title. I left the old striped shirt in there for you.&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://www.crazygames.com/game/jax-s-jailbreak&quot;&gt;Play the demo on CrazyGames&lt;/a&gt;&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;https://randroid.dev/stories/jaxs-jailbreak.html&quot;&gt;Read on randroid.dev&lt;/a&gt;&lt;/p&gt;</description>
     </item>
     <item>
       <title>Can 22 AI agents find players for my game?</title>

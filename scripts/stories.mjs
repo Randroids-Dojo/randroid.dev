@@ -1,9 +1,16 @@
 // Newest first. These are the dates of the stories, independent of the original video or game.
 export const keepsies = 'https://keepsies.toyboxes.app/?utm_source=randroid.dev&utm_medium=referral&utm_campaign=dojo-card';
-// Keep the original game URL in RSS so feed readers do not count as site visitors.
+// The level editor needs the original game. Both stories offer the same demo and phone links.
 const jaxGame = 'https://jaxs-jailbreak.vercel.app/';
 export const jaxHome = jaxGame + '?utm_source=randroid.dev&utm_medium=referral&utm_campaign=jax-story';
-const jaxStory = jaxGame + '?utm_source=randroid.dev&utm_medium=story&utm_campaign=jax-story';
+const jaxDemo = ['Play the demo on CrazyGames', 'https://www.crazygames.com/game/jax-s-jailbreak'];
+const jaxStores = {
+  demo: jaxDemo,
+  apple: 'https://apps.apple.com/us/app/jaxs-jailbreak/id6847793828',
+  play: 'https://play.google.com/store/apps/details?id=dev.randroid.jaxsjailbreak&referrer=' +
+    encodeURIComponent('utm_source=randroid.dev&utm_medium=story&utm_campaign=jax-play-launch'),
+};
+const jaxCredit = 'App Store and iPhone are trademarks of Apple Inc., registered in the U.S. and other countries. Android and Google Play are trademarks of Google LLC.';
 const spaceChakra = ['SpaceChakra', 'https://www.youtube.com/@spacechakra'];
 export const subscribe = 'https://www.youtube.com/@RandroidsDojo?sub_confirmation=1';
 export const discord = 'https://discord.gg/v48FQc5Ay8';
@@ -228,11 +235,14 @@ export const stories = [
       'The bot doesn’t panic. No person has tried this one yet.',
       'Once you’ve beaten your level, you can publish it. It gets a six-character code, and anyone can play it.',
       'As of December 23, no player had published one. The board just said “Nothing here yet. Publish the first.”',
-      'To start, press Workshop on the title screen. It’s best on a computer. Blood and gun violence. For players 16 and older.',
+      'To make your own level, choose “Build a prison” below, then press Workshop on the title screen. It’s best on a computer. Blood and gun violence. For players 16 and older.',
     ],
     links: [
       ['Build a prison', 'https://jaxs-jailbreak.vercel.app/?utm_source=randroid.dev&utm_medium=story&utm_campaign=toyboxes-outgrown-launch', jaxGame],
+      jaxDemo,
     ],
+    stores: jaxStores,
+    credit: jaxCredit,
     question: 'What would you put outside the first cell?',
     follow: 'Follow to see the first prison somebody publishes.',
     next: 'jaxs-jailbreak',
@@ -305,7 +315,7 @@ export const stories = [
     date: '2026-12-13',
     section: 'Out of the vault',
     title: 'My brother had laser locks. I had an AOL CD.',
-    intro: 'My little brother and I used to play Jailbreak in our blue metal bunk beds. These days I hide things in a game called Jax’s Jailbreak.',
+    intro: 'My little brother and I used to turn our blue metal bunk beds into a prison. Now I hide things in Jax’s Jailbreak. Try knocking twice on the title.',
     gameLabel: 'A Toyboxes Outgrown game',
     art: 'jax',
     alt: 'Jax in his yellow prison uniform, looking through the bars at the little striped Jax from 2012.',
@@ -349,16 +359,15 @@ export const stories = [
         { file: 'jax-web.png', crop: 'jax-web-crop.png', alt: 'The web version. A hit leaves a red spray by the guard and blood on the kitchen tiles.' },
         { file: 'jax-crazygames.png', crop: 'jax-crazygames-crop.png', alt: 'The CrazyGames edition. A flash surrounds the same guard and the tiles stay clean.' },
       ], caption: 'The same hit. Left: the web version. Right: the CrazyGames edition.', anchor: 'crazygames' },
-      "The web version keeps its blood. CrazyGames' testers play every submission and answer by email. We'll post what they say here, including a no, and every fix it takes.",
+      { update: '2026-12-31', anchor: 'phone', heading: 'Back on my phone, fourteen years later' },
+      'CrazyGames said yes on the first try. You can play the demo there now, dust and all.',
+      'Jax’s Jailbreak is back on iPhone and Android, too. In 2012 you tilted your phone to catch Jax. Now you move with one thumb and aim with the other. The phone games keep the blood.',
+      'If you miss the jumping, knock twice on the title. I left the old striped shirt in there for you.',
     ],
-    follow: 'Follow to see whether it passes.',
-    links: [['Play Jax’s Jailbreak', jaxStory, jaxGame]],
-    stores: {
-      apple: 'https://apps.apple.com/us/app/jaxs-jailbreak/id6847793828',
-      play: 'https://play.google.com/store/apps/details?id=dev.randroid.jaxsjailbreak&referrer=' +
-        encodeURIComponent('utm_source=randroid.dev&utm_medium=story&utm_campaign=jax-play-launch'),
-    },
-    credit: 'App Store and iPhone are trademarks of Apple Inc., registered in the U.S. and other countries.',
+    follow: 'Follow along for the next game out of the vault.',
+    links: [jaxDemo],
+    stores: jaxStores,
+    credit: jaxCredit,
     question: 'What did you hide in your bunk, and how’s it getting you out?',
     next: 'theseus',
   },

@@ -26,8 +26,10 @@ assert.equal(front[0], storyPath(stories[0]), 'Newest story leads');
 const jaxStore = 'https://apps.apple.com/us/app/jaxs-jailbreak/id6847793828';
 const jaxGame = 'https://jaxs-jailbreak.vercel.app/';
 const jaxHome = jaxGame + '?utm_source=randroid.dev&utm_medium=referral&utm_campaign=jax-story';
-const jaxStory = jaxGame + '?utm_source=randroid.dev&utm_medium=story&utm_campaign=jax-story';
-assert.ok(feed.includes(`href=&quot;${jaxGame}&quot;`), 'Jax RSS keeps its untagged game link');
+const jaxDemo = 'https://www.crazygames.com/game/jax-s-jailbreak';
+const jaxStories = ['stories/build-the-prison.html', 'stories/jaxs-jailbreak.html'];
+const workshop = jaxGame + '?utm_source=randroid.dev&utm_medium=story&utm_campaign=toyboxes-outgrown-launch';
+assert.ok(feed.includes(`href=&quot;${jaxGame}&quot;`), 'The Workshop still links to the original game');
 if (spotlight) assert.ok(front.includes(storyPath(stories.find(s => s.id === spotlight))), 'Spotlight is visible');
 const listed = [...storySection.matchAll(/class="story-entry" href="([^"]+)"/g)].map(m => m[1]);
 assert.deepEqual([...front, ...listed].sort(), stories.map(storyPath).sort(), 'Each story appears once');
@@ -89,15 +91,22 @@ for (const file of [...pages, ...extras]) {
     }
     assert.ok(html.includes('option2.vtt') && read('assets/station/option2.vtt').includes('Stay home.'));
   }
+  const item = feed.split('<item>').find(part => part.includes(`<guid isPermaLink="true">${address}</guid>`));
+  if (jaxStories.includes(file)) {
+    assert.ok(item?.includes(`href=&quot;${jaxDemo}&quot;&gt;Play the demo on CrazyGames`));
+    assert.equal(html.split(`href="${jaxDemo}"`).length - 1, 2);
+    assert.equal(html.split(`href="${jaxStore}"`).length - 1, 2);
+    assert.ok(html.includes('iPhone · US $2.99') && html.includes('Android · US $2.99'));
+    assert.ok(html.includes(`class="text-link" href="${jaxStore}" target="_blank" rel="noopener">Jax’s Jailbreak on the App Store, iPhone (US $2.99)`));
+  }
   if (file === 'stories/jaxs-jailbreak.html') {
     assert.equal(schema.datePublished, '2026-12-13');
-    assert.ok(schema.dateModified >= '2026-12-19');
+    assert.ok(schema.dateModified >= '2026-12-31');
     const anchor = '<h2 id="crazygames">Dust instead of blood</h2>';
-    assert.ok(html.includes(anchor) && html.includes('Follow to see whether it passes.'));
-    const item = feed.split('<item>').find(part => part.includes(`<guid isPermaLink="true">${address}</guid>`));
+    assert.ok(html.includes(anchor) && html.includes('id="update"><time datetime="2026-12-31"'));
     assert.ok(item?.includes('<pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>'));
     assert.ok(item.includes(address + '#crazygames') && item.includes('Dust instead of blood'));
-    assert.ok(html.includes(`class="text-link" href="${jaxStore}" target="_blank" rel="noopener">Jax’s Jailbreak on the App Store, iPhone (US $2.99)`));
+    assert.ok(!html.includes(jaxGame) && !item.includes(jaxGame));
     assert.ok(!home.includes('dev.randroid.jaxsjailbreak') && !feed.includes('dev.randroid.jaxsjailbreak'));
     assert.ok(!home.includes(jaxStore) && !feed.includes(jaxStore));
     for (const frame of ['jax-web.png', 'jax-crazygames.png']) {
@@ -115,7 +124,6 @@ for (const file of [...pages, ...extras]) {
     assert.ok(html.includes('href="#update"'));
     assert.equal(html.match(/id="update"/g)?.length, 1);
     assert.ok(html.includes('<h2 id="notes-in-texas">Muse Notes stopped in Texas</h2>'));
-    const item = feed.split('<item>').find(part => part.includes(`<guid isPermaLink="true">${address}</guid>`));
     assert.ok(item?.includes('<pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>'));
     for (const ref of ['1KG4UBA8Sz8', '1170061678695896/', 'assets/station/muse-notes.png']) {
       assert.ok(html.includes(ref) && item.includes(ref), 'Muse follow-up missing ' + ref);
@@ -372,10 +380,6 @@ async function browserChecks(engine, width, height) {
         assert.deepEqual(await page.locator('#guess details b:visible').allTextContents(), counts);
       }
       if (await page.locator('#knock').count()) {
-        assert.equal(await page.getAttribute('.game-links .stamp', 'href'), jaxStore);
-        assert.equal(await page.getAttribute('.game-links .text-link', 'href'), jaxStory);
-        assert.equal(await page.locator('a[href*="play.google.com"]').count(), 0);
-        assert.equal(await page.getAttribute('.story-links .stamp', 'href'), jaxStory);
         assert.deepEqual(await page.locator('.phone-shots,#postcard,#knock').evaluateAll(nodes => nodes.map(n => n.id || n.className)),
           ['phone-shots', 'postcard', 'knock']);
         const shots = page.locator('.phone-shots img');
@@ -435,17 +439,27 @@ async function browserChecks(engine, width, height) {
         await print.locator('.jax-again').click();
         assert.equal(await print.getAttribute('data-state'), 'closed');
         assert.ok(await door.evaluate(el => el === document.activeElement));
+      }
+      if (jaxStories.includes(file)) {
+        assert.equal(await page.getAttribute('.game-links .stamp', 'href'), jaxStore);
+        assert.equal(await page.getAttribute('.game-links .text-link', 'href'), jaxDemo);
+        assert.equal(await page.locator('a[href*="play.google.com"]').count(), 0);
+        assert.equal(await page.getAttribute('.story-links .stamp', 'href'),
+          file === 'stories/build-the-prison.html' ? workshop : jaxDemo);
+        assert.equal(await page.getByRole('link', { name: 'Play the demo on CrazyGames' }).count(), 2);
         playAvailable = true;
         await open(file);
         const storeLinks = page.locator('a[href*="play.google.com"]');
         await storeLinks.first().waitFor({ state: 'visible' });
         assert.equal(await storeLinks.count(), 2);
         for (const link of await storeLinks.all()) {
+          assert.ok((await link.textContent()).includes('US $2.99'));
           const dest = new URL(await link.getAttribute('href'));
           assert.equal(dest.origin + dest.pathname, 'https://play.google.com/store/apps/details');
           assert.equal(dest.searchParams.get('id'), 'dev.randroid.jaxsjailbreak');
           assert.equal(dest.searchParams.get('referrer'), 'utm_source=randroid.dev&utm_medium=story&utm_campaign=jax-play-launch');
         }
+        playAvailable = false;
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
       }
     }
