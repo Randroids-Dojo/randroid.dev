@@ -4,27 +4,33 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
-import { stories, discord, subscribe, spotlight, channels } from './stories.mjs';
+import { stories, storyFile, storyPath, discord, subscribe, spotlight, channels } from './stories.mjs';
 import { newsletterAction } from './newsletter.mjs';
 
 const root = new URL('../', import.meta.url);
 const host = 'https://randroid.dev/';
 const read = file => readFileSync(new URL(file, root), 'utf8');
-const pages = ['index.html', ...stories.map(s => `stories/${s.id}.html`)];
+const pages = ['index.html', ...stories.map(storyFile)];
+const paths = new Map(stories.map(s => [storyFile(s), storyPath(s)]));
+const files = new Map(stories.map(s => [storyPath(s), storyFile(s)]));
+const publicPath = file => paths.get(file) ?? file;
+const localFile = path => files.get(path) ?? path;
+const routes = JSON.parse(read('vercel.json'));
 const extras = ['privacy.html', 'subscribe/check.html', 'subscribe/welcome.html'];
 const home = read('index.html');
 const feed = read('feed.xml');
 execFileSync(process.execPath, [fileURLToPath(new URL('./build-stories.mjs', import.meta.url)), '--check'], { stdio: 'inherit' });
-const front = [...home.matchAll(/<h[23]><a href="stories\/([a-z0-9-]+)\.html">/g)].map(m => m[1]);
-assert.equal(front[0], stories[0].id, 'Newest story leads');
+const storySection = home.split('<!-- Start stories -->')[1].split('<!-- End stories -->')[0];
+const front = [...storySection.matchAll(/<h[23]><a href="([^"]+)"/g)].map(m => m[1]);
+assert.equal(front[0], storyPath(stories[0]), 'Newest story leads');
 const jaxStore = 'https://apps.apple.com/us/app/jaxs-jailbreak/id6847793828';
 const jaxGame = 'https://jaxs-jailbreak.vercel.app/';
 const jaxHome = jaxGame + '?utm_source=randroid.dev&utm_medium=referral&utm_campaign=jax-story';
 const jaxStory = jaxGame + '?utm_source=randroid.dev&utm_medium=story&utm_campaign=jax-story';
 assert.ok(feed.includes(`href=&quot;${jaxGame}&quot;`), 'Jax RSS keeps its untagged game link');
-if (spotlight) assert.ok(front.includes(spotlight), 'Spotlight is visible');
-const listed = [...home.matchAll(/class="story-entry" href="stories\/([a-z0-9-]+)\.html"/g)].map(m => m[1]);
-assert.deepEqual([...front, ...listed].sort(), stories.map(s => s.id).sort(), 'Each story appears once');
+if (spotlight) assert.ok(front.includes(storyPath(stories.find(s => s.id === spotlight))), 'Spotlight is visible');
+const listed = [...storySection.matchAll(/class="story-entry" href="([^"]+)"/g)].map(m => m[1]);
+assert.deepEqual([...front, ...listed].sort(), stories.map(storyPath).sort(), 'Each story appears once');
 assert.deepEqual([...feed.matchAll(/<guid isPermaLink="true">https:\/\/randroid\.dev\/stories\/([a-z0-9-]+)\.html<\/guid>/g)].map(m => m[1]), stories.map(s => s.id), 'RSS order');
 for (const [id, kind] of [['play', 'playable-card'], ['tools', 'story-card'], ['blog', 'blog-card']]) {
   const header = home.split(`id="${id}"`)[1].split('</summary>')[0];
@@ -47,7 +53,7 @@ for (const file of [...pages, ...extras]) {
     }
     continue;
   }
-  const address = host + (file === 'index.html' ? '' : file);
+  const address = host + (file === 'index.html' ? '' : publicPath(file));
   assert.equal(html.match(/<link rel="canonical" href="(.*?)"/)[1], address);
   assert.ok(read('sitemap.xml').includes(`<loc>${address}</loc>`));
   assert.ok(html.includes('application/rss+xml') && html.includes(discord) && html.includes(subscribe), file);
@@ -55,8 +61,9 @@ for (const file of [...pages, ...extras]) {
   const schema = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]+?)<\/script>/)[1]);
   if (file !== 'index.html') {
     assert.equal(schema.mainEntityOfPage, address);
-    assert.ok(home.includes(`href="${file}"`), file + ' missing on homepage');
-    assert.ok(feed.includes(`<guid isPermaLink="true">${address}</guid>`));
+    assert.ok(home.includes(`href="${publicPath(file)}"`), file + ' missing on homepage');
+    assert.ok(feed.includes(`<link>${address}</link>`));
+    assert.ok(feed.includes(`<guid isPermaLink="true">${host}${file}</guid>`));
   }
   if (file === 'stories/skip-tutorial.html') {
     for (const [id, video] of [['stairs', 'option2-stairs'], ['spot', 'skip-tutorial']]) {
@@ -64,8 +71,12 @@ for (const file of [...pages, ...extras]) {
       assert.equal(html.split('id="' + id + '"').length, 2, 'One video per fragment');
     }
     assert.ok(read('assets/station/skip-tutorial.vtt').includes('a person sitting at a computer'));
-    const shortcut = JSON.parse(read('vercel.json')).redirects.find(r => r.source === '/582');
-    assert.equal(shortcut?.destination, '/' + file);
+    assert.equal(publicPath(file), 'vibe-coding-went-mainstream');
+    for (const source of ['/582', '/' + file]) {
+      assert.equal(routes.redirects.find(r => r.source === source)?.destination, '/' + publicPath(file));
+    }
+    assert.equal(routes.rewrites.find(r => r.source === '/' + publicPath(file))?.destination, '/' + file);
+    assert.equal(html.match(/property="og:url" content="([^"]+)"/)[1], address);
   }
   if (file === 'stories/his-favorite-now.html') {
     assert.ok(feed.includes(address + '#spot'));
@@ -110,13 +121,13 @@ for (const file of [...pages, ...extras]) {
       assert.ok(html.includes(ref) && item.includes(ref), 'Muse follow-up missing ' + ref);
     }
   }
-  const base = new URL(file, host);
+  const base = new URL(address);
   const refs = html.matchAll(/(?:href|src|property="og:image" content)="([^"]+)"/g);
   for (const [, ref] of refs) {
     const url = new URL(ref, base);
     assert.ok(url.protocol === 'https:', 'Unexpected URL ' + ref);
     if (url.origin !== base.origin || url.pathname.startsWith('/_vercel/')) continue;
-    const target = url.pathname === '/' ? 'index.html' : url.pathname.slice(1);
+    const target = url.pathname === '/' ? 'index.html' : localFile(url.pathname.slice(1));
     assert.ok(existsSync(new URL(target, root)), file + ' → ' + target);
     if (url.hash && !url.hash.startsWith('#blog/')) assert.ok(read(target).includes(`id="${url.hash.slice(1)}"`), ref);
   }
@@ -156,7 +167,7 @@ async function browserChecks(engine, width, height) {
         posts++;
         return route.fulfill({status: 201, json: {number: 10}});
       }
-      const path = new URL(url.pathname.slice(1), root);
+      const path = new URL(localFile(url.pathname.slice(1)), root);
       if (!path.href.startsWith(root.href) || !existsSync(path)) return route.abort();
       // Match the host's byte ranges so seeking in a video works offline.
       const range = request.headers().range?.match(/^bytes=(\d+)-(\d*)$/);
@@ -173,7 +184,7 @@ async function browserChecks(engine, width, height) {
       return route.fulfill({ path: fileURLToPath(path) });
     });
     const open = async file => {
-      await page.goto(origin + '/' + file);
+      await page.goto(origin + '/' + publicPath(file));
       await page.evaluate(() => document.fonts.ready);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width, file + ' overflow');
     };
@@ -200,7 +211,7 @@ async function browserChecks(engine, width, height) {
     };
     if (await page.locator('.aquarium').count()) await checkVoice();
     await page.click('.feature .stamp');
-    await page.waitForURL(origin + '/stories/' + stories[0].id + '.html');
+    await page.waitForURL(origin + '/' + storyPath(stories[0]));
     await page.goBack();
     for (const query of ["Jax's", 'Jumping Jax’s Jailbreak', 'Jump Jax!', 'JumpJax', 'JJJB2']) {
       await page.fill('#search', query);
@@ -232,7 +243,7 @@ async function browserChecks(engine, width, height) {
     const trailer = await page.locator('#watch').boundingBox();
     assert.ok(trailer.y + trailer.height < page.viewportSize().height, 'Trailer button on the first screen');
     await latest.click();
-    await page.waitForURL(origin + '/stories/' + stories[0].id + '.html');
+    await page.waitForURL(origin + '/' + storyPath(stories[0]));
     await page.goBack();
     await page.click('#feedback');
     await page.fill('#feedback-form textarea', 'Local fixture');

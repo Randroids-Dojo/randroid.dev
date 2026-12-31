@@ -6,7 +6,7 @@ The published pages are plain HTML, CSS and JavaScript. Open [index.html](index.
 
 ## Add a story
 
-1. Add a record to [scripts/stories.mjs](scripts/stories.mjs), newest first. The date is the date of the story. It can be different from the release date of the game or video it covers. Keep the ID stable once published, since it forms both the article URL and its RSS identifier.
+1. Add a record to [scripts/stories.mjs](scripts/stories.mjs), newest first. The date is the date of the story. It can be different from the release date of the game or video it covers. Keep the ID stable once published. It sets the local filename and the RSS identifier. To give a story a different public address, set `slug` and add the corresponding rewrite and redirects in [vercel.json](vercel.json).
 2. Put the cover in `assets/station/` as a WebP. Use its filename without the extension for `art` and write its alt text. Pick another story’s ID for `next`. Use public links and screenshots for projects developed in private.
 3. Run `node scripts/build-stories.mjs`. It updates the marked sections in [index.html](index.html), the [full-text RSS feed](feed.xml), the [sitemap](sitemap.xml) and each page in [stories](stories/). Make story edits in the source list so they survive the next build.
 4. Run `node scripts/verify.mjs` to check URLs, referenced assets, feed entries, metadata and archive counts. Commit the source and generated files together.

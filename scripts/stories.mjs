@@ -8,6 +8,10 @@ const spaceChakra = ['SpaceChakra', 'https://www.youtube.com/@spacechakra'];
 export const subscribe = 'https://www.youtube.com/@RandroidsDojo?sub_confirmation=1';
 export const discord = 'https://discord.gg/v48FQc5Ay8';
 
+// Keep the original file and RSS identifier even when a story gets a new public address.
+export const storyFile = story => `stories/${story.id}.html`;
+export const storyPath = story => story.slug ?? storyFile(story);
+
 // One hands-on story stays on the front page as new stories arrive. Set to null for chronological order.
 export const spotlight = 'build-the-prison';
 
@@ -28,6 +32,7 @@ export const channels = [
 export const stories = [
   {
     id: 'skip-tutorial',
+    slug: 'vibe-coding-went-mainstream',
     date: '2026-12-30',
     section: 'Family group chat',
     title: 'When vibe coding went mainstream',

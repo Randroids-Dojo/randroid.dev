@@ -1,5 +1,9 @@
 {
   "redirects": [
-    { "source": "/582", "destination": "/stories/skip-tutorial.html", "permanent": false }
+    { "source": "/582", "destination": "/vibe-coding-went-mainstream", "permanent": false },
+    { "source": "/stories/skip-tutorial.html", "destination": "/vibe-coding-went-mainstream", "permanent": false }
+  ],
+  "rewrites": [
+    { "source": "/vibe-coding-went-mainstream", "destination": "/stories/skip-tutorial.html" }
   ]
 }

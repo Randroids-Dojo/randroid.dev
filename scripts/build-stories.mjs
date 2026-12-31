@@ -1,7 +1,7 @@
 // Run with node scripts/build-stories.mjs. No runtime or installation needed on the host.
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { stories, subscribe, discord, keepsies, jaxHome, spotlight, channels } from './stories.mjs';
+import { stories, storyFile, storyPath, subscribe, discord, keepsies, jaxHome, spotlight, channels } from './stories.mjs';
 import { analytics, newsletterForm } from './newsletter.mjs';
 
 const origin = 'https://randroid.dev/';
@@ -12,8 +12,9 @@ const output = (path, html) => {
   else if (read(path) !== html) throw new Error(`Rebuild ${path} with node scripts/build-stories.mjs`);
 };
 const esc = text => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
-const link = story => 'stories/' + story.id + '.html';
-const url = story => origin + link(story);
+const url = story => origin + storyPath(story);
+const storyHref = (story, prefix = '') => `href="${prefix}${storyPath(story)}"` +
+  (story.slug ? ` data-local-story="${prefix}${storyFile(story)}"` : '');
 const date = story => new Date(story.date + 'T00:00:00Z');
 /** A real calendar day written YYYY-MM-DD, so 2026-13-01 or 2026-02-30 never reach a page or the feed. */
 const realDay = d => /^\d{4}-\d{2}-\d{2}$/.test(d) && Number.isFinite(+new Date(d + 'T00:00:00Z')) && new Date(d + 'T00:00:00Z').toISOString().slice(0, 10) === d;
@@ -88,17 +89,17 @@ function feature(story) {
   const other = game || (video && story.links.find(([, href]) => href.startsWith('https://youtu.be/')));
   // An interactive cover must never be nested in a link.
   const print = story.art === 'fish' ? artwork(story) :
-    `<a class="feature-print art" href="${link(story)}" tabindex="-1" aria-hidden="true">
+    `<a class="feature-print art" ${storyHref(story)} tabindex="-1" aria-hidden="true">
           ${artwork(story)}
         </a>`;
   return `      <article class="feature">
         ${print}
         <div class="copy">
           <p class="mono kicker">${esc(story.section)}</p>
-          <h2><a href="${link(story)}">${esc(story.title)}</a></h2>
+          <h2><a ${storyHref(story)}>${esc(story.title)}</a></h2>
           <p>${esc(story.intro)}</p>${gameLabel(story)}
           <div class="story-links">
-            <a class="stamp" href="${link(story)}">${game ? 'Read &amp; play' : video ? 'Watch &amp; read' : 'Read the story'} ${icons.next}</a>${other ? `
+            <a class="stamp" ${storyHref(story)}>${game ? 'Read &amp; play' : video ? 'Watch &amp; read' : 'Read the story'} ${icons.next}</a>${other ? `
             ${action(game ? game[0] : 'YouTube', other[1])}` : ''}
           </div>
         </div>
@@ -106,17 +107,17 @@ function feature(story) {
 }
 function highlight(s) {
   const media = s.art === 'fish' ? artwork(s) :
-    `<a class="art" href="${link(s)}" aria-hidden="true" tabindex="-1">${artwork(s)}</a>`;
+    `<a class="art" ${storyHref(s)} aria-hidden="true" tabindex="-1">${artwork(s)}</a>`;
   return `        <article class="highlight">
           ${media}
           <p class="mono">${esc(s.section)}</p>
-          <h3><a href="${link(s)}">${esc(s.title)} ${icons.next}</a></h3>
+          <h3><a ${storyHref(s)}>${esc(s.title)} ${icons.next}</a></h3>
           <p>${esc(s.intro)}</p>
         </article>`;
 }
 function listing(s) {
   const pic = s.art === 'fish' ? photo('goldfish', s.alt) : artwork(s);
-  return `          <li><a class="story-entry" href="${link(s)}">
+  return `          <li><a class="story-entry" ${storyHref(s)}>
             <div class="thumb ${s.art}-art" aria-hidden="true">${pic}</div>
             <div><span class="mono">${esc(s.section)}</span><h3>${esc(s.title)}</h3></div>
             ${icons.next}
@@ -139,7 +140,7 @@ function dial() {
 }
 
 // The masthead fills the first screen, so the newest story needs a way in from there.
-const latest = s => `      <a class="latest" href="${link(s)}"><span class="mono kicker">Latest story</span> <b>${esc(s.title)} ${icons.next}</b></a>`;
+const latest = s => `      <a class="latest" ${storyHref(s)}><span class="mono kicker">Latest story</span> <b>${esc(s.title)} ${icons.next}</b></a>`;
 
 function front() {
   const [lead, ...others] = stories;
@@ -444,7 +445,7 @@ function article(s) {
       </div>
       ${newsletterForm('newsletter-email', '../')}
     </aside>
-    <a href="${next.id}.html" class="next-story">
+    <a ${s.slug || next.slug ? storyHref(next, '../') : `href="${next.id}.html"`} class="next-story">
       <span class="mono">Read next</span>
       <strong>${esc(next.title)} ${icons.next}</strong>
     </a>
@@ -473,7 +474,7 @@ function rssItem(s) {
   return `    <item>
       <title>${esc(s.title)}</title>
       <link>${url(s)}</link>
-      <guid isPermaLink="true">${url(s)}</guid>
+      <guid isPermaLink="true">${origin}${storyFile(s)}</guid>
       <pubDate>${date(s).toUTCString()}</pubDate>
       <dc:creator>Randy Lutcavich</dc:creator>
       <description>${esc(contents)}</description>
@@ -496,7 +497,7 @@ ${stories.map(rssItem).join('\n')}
 `;
 }
 
-if (new Set(stories.map(s => s.id)).size !== stories.length) throw new Error('Use a unique URL for every story');
+if (new Set(stories.map(s => s.id)).size !== stories.length || new Set(stories.map(storyPath)).size !== stories.length) throw new Error('Use a unique ID and URL for every story');
 if (!process.argv.includes('--check')) mkdirSync(base + 'stories', { recursive: true });
 for (const [i, s] of stories.entries()) {
   if (!/^[a-z0-9-]+$/.test(s.id) || !Number.isFinite(+date(s)) || date(s).toISOString().slice(0, 10) !== s.date) throw new Error('Invalid story ' + s.id);
@@ -505,7 +506,8 @@ for (const [i, s] of stories.entries()) {
   for (const p of s.body.filter(p => p.update)) {
     if (!realDay(p.update) || p.update <= s.date || !p.heading) throw new Error('Invalid update to ' + s.id);
   }
-  output(link(s), article(s).replace(/[ \t]+$/gm, ''));
+  if (s.slug != null && !/^[a-z0-9-]+$/.test(s.slug)) throw new Error('Invalid story URL for ' + s.id);
+  output(storyFile(s), article(s).replace(/[ \t]+$/gm, ''));
 }
 
 const index = section(section(read('index.html'), 'brands', brands, 4), 'latest', latest(stories[0]), 6);

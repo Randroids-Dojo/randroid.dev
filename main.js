@@ -6,6 +6,10 @@
   const localAssets = (document.body.classList.contains('article-page') ? '../' : '') + 'assets/station/';
   const isPlainClick = e => !e.metaKey && !e.altKey && !e.ctrlKey && !e.shiftKey && e.button === 0;
 
+  if (location.protocol === 'file:') {
+    for (const link of $$('a[data-local-story]')) link.href = link.dataset.localStory;
+  }
+
   for (const figure of $$('.spot')) {
     const video = $('video', figure);
     for (const button of $$('button[data-at]', figure)) {
@@ -503,7 +507,7 @@
     setupArchive();
     setupFeedback();
     const shuffle = $('#shuffle');
-    const choices = [...new Set($$('#stories a[href^="stories/"]').map(a => a.href))];
+    const choices = $$('#stories h2 a, #stories h3 a, #stories .story-entry').map(a => a.href);
     shuffle.hidden = false;
     shuffle.addEventListener('click', () => {
       location.assign(choices[Math.floor(Math.random() * choices.length)]);
