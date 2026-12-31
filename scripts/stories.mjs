@@ -58,8 +58,8 @@ export const stories = [
       },
       { aside: '“A person sitting at a computer having fun.”' },
       ['Then he asked if it counted as an actual job. When ', ['I tried to explain it', 'https://youtu.be/oGBEw6uym-0?t=183'], ', I got stuck and Miguel had to feed me the word “profession.”'],
-      ['We made twenty videos that summer. In ', ['the sixth one', 'https://youtu.be/iwf-o_6p05g?t=42'], ', we hold a laptop up to the webcam so you can see his game. I think his little guy is standing on the moon. Miguel explains that it’s gravel.'],
-      ['By ', ['our last recap', 'https://youtu.be/ELfDvVLX8_g?t=447'], ', he’d worked through two books, entered a game jam and put a game on his own website.'],
+      ['We recorded twenty recaps together. In ', ['the sixth one', 'https://youtu.be/iwf-o_6p05g?t=42'], ', we hold a laptop up to the webcam so you can see his game. I think his little guy is standing on the moon. Miguel explains that it’s gravel.'],
+      ['We ran ', ['our own game jam', 'https://youtu.be/C3lttZNKVJU'], ' on stream. By ', ['our last recap', 'https://youtu.be/ELfDvVLX8_g?t=447'], ', Miguel had worked through two books and put a game on his own website.'],
       {
         still: 'dojo-recap-20.webp', width: 970, height: 546,
         alt: 'In a red city at night, a little robot faces a black creature in a top hat. A row of spikes waits just behind the robot.',
