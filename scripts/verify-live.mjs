@@ -41,11 +41,12 @@ const images = [...artwork];
 for (let i = 0; i < images.length; i += 4) {
   await Promise.all(images.slice(i, i + 4).map(file => check(file)));
 }
-for (const file of ['trailer', 'keepsies-r1', 'option2', 'option2-throw', 'skip-tutorial']) {
+for (const file of ['trailer', 'keepsies-r1', 'option2', 'option2-throw', 'option2-stairs', 'skip-tutorial']) {
   await check(`assets/station/${file}.mp4`, true);
 }
 await check('assets/station/keepsies-r1.vtt');
 await check('assets/station/option2.vtt');
+await check('assets/station/option2-stairs.vtt');
 await check('assets/station/skip-tutorial.vtt');
 const shortcut = await fetch(new URL('582', origin), { redirect: 'manual', signal: AbortSignal.timeout(20000) });
 assert.ok([301, 302, 307, 308].includes(shortcut.status), 'Missing /582 story redirect');

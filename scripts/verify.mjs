@@ -59,7 +59,10 @@ for (const file of [...pages, ...extras]) {
     assert.ok(feed.includes(`<guid isPermaLink="true">${address}</guid>`));
   }
   if (file === 'stories/skip-tutorial.html') {
-    assert.ok(feed.includes(address + '#spot') && html.includes('skip-tutorial.vtt'));
+    for (const [id, video] of [['stairs', 'option2-stairs'], ['spot', 'skip-tutorial']]) {
+      assert.ok(feed.includes(address + '#' + id) && html.includes(video + '.vtt'));
+      assert.equal(html.split('id="' + id + '"').length, 2, 'One video per fragment');
+    }
     assert.ok(read('assets/station/skip-tutorial.vtt').includes('a person sitting at a computer'));
     const shortcut = JSON.parse(read('vercel.json')).redirects.find(r => r.source === '/582');
     assert.equal(shortcut?.destination, '/' + file);
@@ -243,10 +246,10 @@ async function browserChecks(engine, width, height) {
       if (file === 'stories/skip-tutorial.html') {
         // Check the opening before scrolling to the stills farther down the page.
         await page.setViewportSize({ width: 360, height: 746 });
-        assert.ok(await page.locator('#spot').evaluate(el => {
+        assert.ok(await page.locator('#stairs').evaluate(el => {
           const box = el.getBoundingClientRect();
           return box.top >= 0 && box.bottom <= innerHeight && document.documentElement.scrollWidth <= innerWidth;
-        }), 'The interview and its cue fit on the first phone screen');
+        }), 'The staircase and its cue fit on the first phone screen');
         await page.setViewportSize({ width, height });
       }
       // Each still opens the full frame, even when the article uses a crop.
@@ -258,18 +261,21 @@ async function browserChecks(engine, width, height) {
         assert.ok(await still.evaluate(img => img.alt.length > 40 && img.closest('figure').querySelector('figcaption').textContent.trim()), file + ' still text');
       }
       if (file === 'stories/skip-tutorial.html') {
-        const video = page.locator('#spot video');
-        await video.evaluate(v => {
-          v.muted = true;
-          v.textTracks[0].mode = 'hidden';
-        });
-        await page.click('#spot button');
-        await page.waitForFunction(() => {
-          const v = document.querySelector('#spot video');
-          return !v.paused && v.currentTime >= 9.4 && v.currentTime < 12 && v.readyState >= 2;
-        });
-        await video.evaluate(v => v.pause());
-        await page.waitForFunction(() => document.querySelector('#spot video').textTracks[0].cues?.length > 0);
+        for (const [selector, time] of [['#stairs', 9.6], ['#spot', 9.4]]) {
+          const figure = page.locator(selector);
+          const video = figure.locator('video');
+          await video.evaluate(v => {
+            v.muted = true;
+            v.textTracks[0].mode = 'hidden';
+          });
+          await figure.locator('button').click();
+          await page.waitForFunction(({selector, time}) => {
+            const v = document.querySelector(selector + ' video');
+            return !v.paused && v.currentTime >= time && v.currentTime < 12 && v.readyState >= 2;
+          }, {selector, time});
+          await video.evaluate(v => v.pause());
+          await page.waitForFunction(v => v.textTracks[0].cues?.length > 0, await video.elementHandle());
+        }
       }
       if (file === 'stories/saved-her-spot.html') {
         const clip = page.locator('#clip video');

@@ -291,10 +291,11 @@ function paragraphs(story, prefix) {
       return blindPick();
     }
     if (p.demo === 'spot') {
-      if (prefix === origin) return `<p><a href="${url(story)}#spot">Watch ${esc(p.label)}</a></p>`;
+      const anchor = esc(p.anchor || 'spot');
+      if (prefix === origin) return `<p><a href="${url(story)}#${anchor}">Watch ${esc(p.label)}</a></p>`;
       const base = prefix + 'assets/station/';
-      return `<figure class="spot" id="spot">
-          <video width="${p.width}" height="${p.height}" controls playsinline preload="none" poster="${base}${story.art}.webp" src="${base}${p.file}.mp4" aria-label="${esc(p.alt)}">
+      return `<figure class="spot" id="${anchor}">
+          <video width="${p.width}" height="${p.height}" controls playsinline preload="none" poster="${base}${p.poster || story.art}.webp" src="${base}${p.file}.mp4" aria-label="${esc(p.alt)}">
             <track kind="captions" label="English" srclang="en" src="${base}${p.file}.vtt">
           </video>
           <figcaption>${esc(p.label)} <button type="button" data-at="${p.at}" data-show-at="${p.showAt}" hidden>${esc(p.replay)}</button></figcaption>
