@@ -944,6 +944,26 @@ dialog::backdrop { background:#0d0c08d9 }
 .prose .spot figcaption { display:flex;flex-wrap:wrap;align-items:center;gap:.25em 1em;margin-top:.8em }
 .spot button { padding:.45em 0;font:inherit;text-decoration:underline;text-underline-offset:.2em }
 .spot button:hover { color:var(--hot) }
+
+/* Keep the opening scene and its playback controls together on a phone. */
+.compact .article-title { margin-top:clamp(26px,5vw,60px);max-width:680px }
+.compact .article-title h1 { font-size:clamp(2rem,10.2vw,5.1rem);line-height:1.065;margin:.28em 0 .32em }
+.compact .intro { font:515 clamp(1.125rem,4.75vw,1.44rem)/1.4 var(--type);letter-spacing:-.02em;text-wrap:pretty }
+.compact .byline { padding:1.1rem 0 1.4rem }
+.compact .prose > :first-child { margin-top:0 }
+.compact .spot { margin:1em 0 1.6em }
+.compact .spot figcaption { justify-content:space-between;font-size:clamp(.79rem,3vw,.91rem);margin-top:.5em;gap:.25em .5em }
+@media (max-width:600px) {
+  .compact .share { min-height:44px;font-size:.83rem;font-weight:630 }
+  @supports (grid-template-columns:subgrid) {
+    .compact .byline { display:grid;grid-template-columns:2.35rem 1fr auto;grid-template-rows:1fr 1fr;gap:0 .65rem;font-size:.92rem;line-height:1.3 }
+    .compact .byline [rel=author] { grid-area:1/1/3/3;display:grid;grid-template:subgrid/subgrid;gap:inherit;align-items:end;align-self:stretch }
+    .compact .avatar { grid-row:1/3;width:2.35rem;height:2.35rem;align-self:center }
+    .compact .byline time { grid-area:2/2;align-self:start;font-size:.8rem;color:#57544f }
+    .compact .share { grid-area:1/3/3/4 }
+  }
+}
+
 .days { display:grid;grid-template-columns:1fr 1fr;background:var(--ink);color:var(--paper);box-shadow:4px 4px var(--ink) }
 .days span { padding:.45em .8em }
 .days span+span { color:var(--acid) }

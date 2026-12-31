@@ -409,7 +409,7 @@ function article(s) {
     </nav>
   </header>
   <main>
-    <article>
+    <article${s.compact ? ' class="compact"' : ''}>
       <header class="article-title">
         <p class="mono kicker">${esc(s.section)}</p>
         <h1>${esc(s.title)}</h1>

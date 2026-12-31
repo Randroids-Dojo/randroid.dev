@@ -240,6 +240,15 @@ async function browserChecks(engine, width, height) {
       await open(file);
       if (file.startsWith('stories/')) assert.equal(await page.locator('.newsletter input[type=email]').count(), 1, file);
       if (await page.locator('.aquarium').count()) await checkVoice();
+      if (file === 'stories/skip-tutorial.html') {
+        // Check the opening before scrolling to the stills farther down the page.
+        await page.setViewportSize({ width: 360, height: 746 });
+        assert.ok(await page.locator('#spot').evaluate(el => {
+          const box = el.getBoundingClientRect();
+          return box.top >= 0 && box.bottom <= innerHeight && document.documentElement.scrollWidth <= innerWidth;
+        }), 'The interview and its cue fit on the first phone screen');
+        await page.setViewportSize({ width, height });
+      }
       // Each still opens the full frame, even when the article uses a crop.
       for (const still of await page.locator('.still img').all()) {
         await still.scrollIntoViewIfNeeded();

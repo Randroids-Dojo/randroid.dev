@@ -8,21 +8,20 @@
     <language>en-US</language>
     <lastBuildDate>Wed, 30 Dec 2026 00:00:00 GMT</lastBuildDate>
     <item>
-      <title>The question my nephew took 582 days to ask</title>
+      <title>“Is this the vibe coding thing?”</title>
       <link>https://randroid.dev/stories/skip-tutorial.html</link>
       <guid isPermaLink="true">https://randroid.dev/stories/skip-tutorial.html</guid>
       <pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate>
       <dc:creator>Randy Lutcavich</dc:creator>
-      <description>&lt;p&gt;My former intern sent me a clip of xQc checking on his AI interns.&lt;/p&gt;&lt;p&gt;In 2021, my oldest nephew Miguel spent nine weeks learning to make games with me. He was my intern and the first student at Randroid’s Dojo.&lt;/p&gt;
-        &lt;p&gt;Two minutes into our first video, we’re sitting on the couch and I ask him, “What is a software engineer?”&lt;/p&gt;
-        &lt;p&gt;&lt;a href=&quot;https://randroid.dev/stories/skip-tutorial.html#spot&quot;&gt;Watch Our first day at the Dojo · 2021 · 36 seconds&lt;/a&gt;&lt;/p&gt;
+      <description>&lt;p&gt;My oldest nephew, Miguel, sent me a clip of xQc making games with AI. Then he played my game, Option2.&lt;/p&gt;&lt;p&gt;On his first day as my intern in 2021, I asked Miguel to explain my job.&lt;/p&gt;
+        &lt;p&gt;&lt;a href=&quot;https://randroid.dev/stories/skip-tutorial.html#spot&quot;&gt;Watch Day one · 0:36&lt;/a&gt;&lt;/p&gt;
         &lt;blockquote&gt;“A person sitting at a computer having fun.”&lt;/blockquote&gt;
-        &lt;p&gt;Then he asks if it counts as an actual job.&lt;/p&gt;
-        &lt;p&gt;About a minute later &lt;a href=&quot;https://youtu.be/oGBEw6uym-0?t=183&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;I take a crack at it&lt;/a&gt;. I get into architects and doctors. I say it’s a career. I get stuck on whether it’s a craft. Listen closely at 3:20 and you can hear Miguel quietly feeding me the word I’m looking for.&lt;/p&gt;
+        &lt;p&gt;That was his definition of a software engineer. Then he asked if it counted as an actual job.&lt;/p&gt;
+        &lt;p&gt;A minute later &lt;a href=&quot;https://youtu.be/oGBEw6uym-0?t=183&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;I took a crack at it&lt;/a&gt;. I got as far as architects and doctors before I got stuck. Listen closely at 3:20 and you can hear Miguel quietly feeding me the word I was looking for.&lt;/p&gt;
         &lt;p&gt;“Profession.”&lt;/p&gt;
-        &lt;p&gt;We’re three minutes into his internship and he’s helping me through the interview.&lt;/p&gt;
+        &lt;p&gt;Three minutes into our first video, my intern was helping me through the interview.&lt;/p&gt;
         &lt;h2&gt;Office hours, subject to disc golf&lt;/h2&gt;
-        &lt;p&gt;Miguel had taken a semester of coding and tried Unity. He wanted more. I offered him tutorials, books, exercises and office hours, with the understanding that I had a day job and needed to make time for disc golf. I actually say that on camera.&lt;/p&gt;
+        &lt;p&gt;Miguel was the first student at Randroid’s Dojo. He’d tried Unity in a coding class and wanted more. I offered him tutorials, books and office hours, with the understanding that I had a day job and needed to make time for disc golf. I actually say that on camera.&lt;/p&gt;
         &lt;p&gt;By &lt;a href=&quot;https://youtu.be/iwf-o_6p05g?t=42&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;recap six&lt;/a&gt; we’ve figured out how to show you what he’s building. We hold a laptop up to the webcam. I think his little guy is standing on the moon. Miguel explains that it’s gravel.&lt;/p&gt;
         &lt;p&gt;Nine weeks, two books and a game jam later, we can finally show you a game by opening a browser. It’s running on Miguel’s own portfolio site.&lt;/p&gt;
         &lt;figure class=&quot;still&quot;&gt;
@@ -54,11 +53,13 @@
           &lt;a href=&quot;https://randroid.dev/assets/station/option2-band.webp&quot;&gt;&lt;img src=&quot;https://randroid.dev/assets/station/option2-band.webp&quot; width=&quot;1280&quot; height=&quot;720&quot; loading=&quot;lazy&quot; alt=&quot;Four characters in flared pants play guitar, drums and keyboards and sing in a wood-paneled room in Option2.&quot;&gt;&lt;/a&gt;
           &lt;figcaption&gt;The band at home base in Option2, from the footage we shot for the trailer.&lt;/figcaption&gt;
         &lt;/figure&gt;
-        &lt;p&gt;Miguel got his laptop out. After playing he wanted to know if he could come back whenever he wanted or if I had to be online.&lt;/p&gt;
+        &lt;p&gt;Miguel got his laptop out and joined me in Option2. After we played, he texted me.&lt;/p&gt;
+        &lt;p&gt;“Can I play this whenever or only when you are on?”&lt;/p&gt;
         &lt;p&gt;“Whenever.”&lt;/p&gt;
-        &lt;p&gt;It had been 582 days since I’d asked Miguel and Jessica when they were going to start vibe coding. Now Miguel had a question for me.&lt;/p&gt;
+        &lt;p&gt;Then, 582 days after I’d asked Miguel and Jessica when they were going to start vibe coding, another text came in.&lt;/p&gt;
         &lt;blockquote&gt;“Interesting is this the vibe coding thing?”&lt;/blockquote&gt;
-        &lt;p&gt;When I brought it up, I sent three links. When he brought it up, I gave him a thumbs-up.&lt;/p&gt;
+        &lt;p&gt;The first “this” was Option2. I think the second one was Miguel connecting the game to the xQc clip. Had I used AI agents to build the game we’d just played?&lt;/p&gt;
+        &lt;p&gt;I had. My first pitch took three links. This time I gave him a thumbs-up.&lt;/p&gt;
         &lt;p&gt;The best example I could’ve given him was sitting in our other group chat. It was his message about the backboard.&lt;/p&gt;
         &lt;p&gt;Give a coding agent Miguel’s exact words and ask it to change the game. Pick up the phone, flick the ball and see if the directions stay up long enough to help. If they don’t, tell it what happened and try again. That’s how we work on &lt;a href=&quot;https://randroid.dev/stories/the-last-roll.html&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Option2&lt;/a&gt;.&lt;/p&gt;
         &lt;p&gt;Miguel had already written a pretty good prompt. He’d just sent it to his uncle.&lt;/p&gt;
