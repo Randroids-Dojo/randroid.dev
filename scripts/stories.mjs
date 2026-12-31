@@ -14,8 +14,8 @@ export const spotlight = 'build-the-prison';
 // The trailer stays on 01. Each other channel is a clip from a published story.
 export const channels = [
   {
-    story: 'skip-tutorial', video: 'aq5dhZYw9rw', label: 'xQc Stole My Intern',
-    caption: 'Family chat  /  0:49', line: 'I was the tutorial.', name: 'xQc Stole My Intern',
+    story: 'skip-tutorial', video: 'jScplnc7QnM', label: 'I Needed xQc to Back Me Up',
+    caption: 'Dojo Short  /  0:54', line: 'One more game jam?', name: 'I Needed xQc to Back Me Up',
     picture: 'skip-tutorial-cover', alt: 'Randy grinning on the couch during the first Dojo recap in 2021.',
   },
   {
@@ -72,7 +72,6 @@ export const stories = [
       ['“It’s the current meta,” I told him. Then I sent them ', ['Vibe Coding Explained', 'https://www.youtube.com/shorts/KC81bGbGKYc'], '.'],
       'Miguel sent back a screenshot of a paragraph about AI and jobs that ended with “reorg of human output.” His review was “peak writing.”',
       ['I followed up with “The memes are good too” and ', ['one more link', 'https://www.youtube.com/shorts/1_rSrkXovOk'], '.'],
-      ['In my Short ', ['xQc Stole My Intern', 'https://www.youtube.com/shorts/aq5dhZYw9rw'], ', I cut Miguel’s replies down to two seconds of crickets. That’s a little unfair to my playtesters.'],
       'Jessica gave me editing notes. She wanted the pictures in my videos to match what I was saying. Miguel wrote me a small novel about the aiming line in my basketball game. He’d nearly doubled my high score before he figured out how to aim.',
       { heading: 'Then Miguel sent me a dev video' },
       ['The day after the Aberdeen photos, Miguel sent us ', ['38 seconds of xQc', 'https://youtu.be/1px6TSbWnhk?t=14041'], ' walking around a virtual office. He’s going from desk to desk checking on the AI agents building his games.'],
@@ -91,9 +90,11 @@ export const stories = [
       'I gave him a thumbs-up.',
       ['That’s when it clicked for Miguel. He’d seen xQc making games with AI agents the way ', spaceChakra, ' and I do. He’d watched his trip to Aberdeen turn into a secret passage in ', ['a game we could play together', 'https://randroid.dev/stories/the-last-roll.html'], '. This is what game development looks like now.'],
       'For two years I’d been sending him videos about how I make games. In one weekend he’d sent me a dev video and scouted a location for our game.',
+      ['I squeezed our 2021 game jam, the family texts and xQc’s office tour into a 54-second Short called ', ['I Needed xQc to Back Me Up', 'https://www.youtube.com/shorts/jScplnc7QnM'], '. I saved the last four seconds for Miguel.'],
+      '“Miguel, one more game jam? This time, AI’s the intern.”',
     ],
     links: [
-      ['Watch xQc Stole My Intern', 'https://youtu.be/aq5dhZYw9rw'],
+      ['Watch the Short', 'https://youtu.be/jScplnc7QnM'],
       ['Watch the first Dojo recap', 'https://youtu.be/oGBEw6uym-0'],
       ['See Miguel’s game', 'https://youtu.be/ELfDvVLX8_g?t=164'],
     ],
